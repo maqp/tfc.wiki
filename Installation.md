@@ -16,7 +16,7 @@ Download the signature verification key
 
     wget https://cs.helsinki.fi/u/oottela/tfc-pubkey.asc
 
-Download the digital signature
+Download the digitally signed SHA256 hash of installer
 
     wget https://raw.githubusercontent.com/maqp/tfc/master/hash.asc
 
@@ -28,7 +28,7 @@ Verify authenticity of signature verification key's fingerprint: View it with
 
     gpg --fingerprint TFC
 
-If signature verification key's fingerprint matches the one user has prior knowledge about, setup.py is verified with
+If signature verification key's fingerprint matches the one user has prior knowledge about, hash is verified with
 
     gpg --verify hash.asc
 
@@ -37,12 +37,12 @@ The output should contain the following message
     gpg: Signature made <09/22/2016 00.32.21 EEST> using RSA key ID 5330514E
     gpg: Good signature from "Markus Ottela (TFC signing key) <oottela@cs.helsinki.fi>"
 
-To verify the installer compare the hashes
+If the signature is good, verify the installer by comparing the hashes
 
     cat hash.asc
     sha256sum setup.py
 
-This is not the ideal way but it allows fully airgapped signing of setup.py.
+This is not the ideal way to verify installer but it allows fully airgapped signing of setup.py.
 
 ## Launch installer
 To launch interactive installer, run
