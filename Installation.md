@@ -18,7 +18,7 @@ Download the signature verification key
 
 Download the digitally signed SHA256 hash of installer
 
-    wget https://raw.githubusercontent.com/maqp/tfc/master/hash.asc
+    wget https://raw.githubusercontent.com/maqp/tfc/master/setup.py.asc
 
 Import the signature verification key
 
@@ -30,7 +30,7 @@ Verify authenticity of signature verification key's fingerprint: View it with
 
 If signature verification key's fingerprint matches the one user has prior knowledge about, hash is verified with
 
-    gpg --verify hash.asc
+    gpg --verify setup.py.asc
 
 The output should contain the following message
 
@@ -39,7 +39,7 @@ The output should contain the following message
 
 If the signature is good, verify the installer by comparing the hashes
 
-    cat hash.asc
+    cat setup.py.asc
     sha256sum setup.py
 
 This is not the ideal way to verify installer but it allows fully airgapped signing of setup.py.
