@@ -637,19 +637,19 @@ TxM/RxM/HWRNG configurations for TFC can now be installed with single line:
 
   TxM:
   
-    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc-nacl/master/setup.py && sudo python setup.py 1
+    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc/master/setup.py && sudo python setup.py 1
 
   RxM:
   
-    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc-nacl/master/setup.py && sudo python setup.py 2
+    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc/master/setup.py && sudo python setup.py 2
 
   NH:
   
-    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc-nacl/master/setup.py && sudo python setup.py 3
+    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc/master/setup.py && sudo python setup.py 3
 
   HWRNG (Raspbian) or Local testing (Ubuntu)
   
-    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc-nacl/master/setup.py && sudo python setup.py 4
+    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc/master/setup.py && sudo python setup.py 4
 
   The reason sudo echo is run is to not waste time writing sudo password
   after setup.py has been downloaded. While `sudo wget` would be equally
