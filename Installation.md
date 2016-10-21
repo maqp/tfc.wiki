@@ -18,7 +18,7 @@ Download the signature verification key
 
 Download the digital signature
 
-    wget https://raw.githubusercontent.com/maqp/tfc/master/setup.py.asc
+    wget https://raw.githubusercontent.com/maqp/tfc/master/hash.asc
 
 Import the signature verification key
 
@@ -30,12 +30,19 @@ Verify authenticity of signature verification key's fingerprint: View it with
 
 If signature verification key's fingerprint matches the one user has prior knowledge about, setup.py is verified with
 
-    gpg --verify setup.py.asc setup.py
+    gpg --verify hash.asc
 
 The output should contain the following message
 
-    gpg: Signature made <date> <time> using RSA key ID <ID>
+    gpg: Signature made <09/22/2016 00.32.21 EEST> using RSA key ID 5330514E
     gpg: Good signature from "Markus Ottela (TFC signing key) <oottela@cs.helsinki.fi>"
+
+To verify the installer compare the hashes
+
+    cat hash.asc
+    sha256sum setup.py
+
+This is not the ideal way but it allows fully airgapped signing of setup.py.
 
 ## Launch installer
 To launch interactive installer, run
