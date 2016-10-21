@@ -1,0 +1,1847 @@
+TFC 0.16.10 | Update log
+------------------------
+
+
+##Common
+
+From this version onwards, TFC-NaCl is the only version that gets new 
+feature updates. The reason for this is in part time constraints, in 
+part the goal to unify the userbase and ultimately integrate cascading
+ciphers. The 'NaCl' name will be dropped starting with this version.
+
+
+##Security
+
+###Encrypted databases and login screen
+Tx.py and Rx.py now feature an animated login screen built on curses, 
+mocking all the things cyber. When the programs are launched for first 
+time, user enters and confirms a master password. This password will be 
+combined with salt (created with /dev/urandom) in PBKDF2-HMAC-SHA256, 
+the iteration count of which is ensured to be within 2000..4000ms range,
+but with at least 65536 iterations. This means slow systems will suffer
+during login time; Security comes first. While the salt and long key
+derivation time are currently best practices, they offer negligible 
+protection against weak passwords. No magical crypto dust exists to
+protect from this so make sure to use strong passphrases and possibly 
+2FA with something like Yubikey, that remembers a static part of the 
+passphrase.
+
+The output of HKDF is the master key, the SHA3-256 hash of which is 
+stored together with the iteration count and salt to file 
+`.{tx,rx}_login_data`. Forgetting the password, tampering with, or 
+deleting the login data file renders all stored data useless: be 
+careful. Under the assumption password remains unbreakable by the 
+adversary, encrypted databases help against following problems:
+
+####Wear leveling:
+All data is encrypted before it touches the hard drive: These are 
+increasingly becoming SSDs that don't overwrite data the way magnetic 
+drives do.
+
+####Physical data exfiltration:
+In the case where adversary has not remotely exploited RxM with key
+logger that copies TFC master password, physical access where encrypted
+data is merely exfiltrated means attacker is unable to access sensitive
+data. Previously similar protection could be obtained with Full Disk 
+Encryption (FDE) and ensuring the encrypted disk is not mounted.
+TFC now keeps data secure even if FDE drive is mounted but TFC is not
+running. Since data is encrypted with authenticated encryption 
+(XSalsa20-Poly1305), any tampering can be detected as authentication of
+encrypted data fails with correct password.
+
+####Impersonation:
+In situations where TxM and RxM operating systems are left open 
+(something user should never do) but when TFC master password hasn't 
+been given, encryption of data prevents impersonating as the user.
+
+####File metadata:
+All fields in databases are padded prior to encryption. With groups and 
+contacts, there is now a maximum number of contacts adjustable by user. 
+Database is padded accordingly to hide the length of data in fields,
+number of contacts, groups, and members in each group.
+
+
+###Encrypted PSK:s
+When user creates a new PSK, in addition to contact details, Tx.py 
+generates a 256-bit salt, and prompts user to enter and confirm a 
+password that protects the PSK during transit. Encryption key is derived
+from the password and salt using PBKDF2-HMAC-SHA256 over 65536 
+iterations, and PSK is encrypted with that key using XSalsa20-Poly1305.
+The salt, nonce, ciphertext and tag are written to PSK file.
+
+Recipient who adds PSK to their RxM now uses command `/psk` that 
+replaces the old command `/rxkey`. Rx.py then parses salt, nonce, ct, 
+and tag from PSK file, and then asks user for password to decrypt the 
+PSK. If user enters correct password, the key and contact details are 
+added to RxM, keyfile is shredded and user is adviced to physically 
+destroy the transmission media.
+
+Delivery of PSK password and should be split over multiple medium.
+
+###Encrypted SSH password
+Tx.py now prompts user to enter and confirm the RPi SSH password the 
+first time the connection is established. The password length is 
+protected by padding it to the next 255 chars, before it's encrypted 
+with master key using XSalsa20-Poly1305. The resulting ciphertext is 
+stored into file `.ssh_login_data`.
+
+###Group trickle connection
+User can now select a group for trickle connection (must be created 
+before trickle connection is enabled from Tx.py configuration).
+
+###Multi-account support for user
+When user adds a contact, they must now specify account of user, 
+associated with the account of the contact. When combined with Tails
+configuration for NH and Tor-hidden service XMPP server, this can 
+effectively hide the metadata about group structure. For example,
+Alice could communicate to Bob and Charlie using separate accounts for
+both, and Bob and Charlie could do the same for the three. In such case
+the contact list itself does not leak metadata about the structure of
+of communicating parties' network.
+
+###All commands are now encrypted
+The last unencrypted command (screen clearing) is now encrypted to 
+prevent DOS of RxM in cases where NH is compromised. NH side screens are
+cleared with additional unencrypted command when trickle connection is 
+not enabled.
+
+###Shell escaping
+Enabled shell escaping for all shell-commands with variables. All inputs
+for shell commands come from user by design and are thus trusted. 
+Enabling it however prevents shell-injection of RxM by typing commands 
+to Tx.py. This is unlikely an issue as any physical attacker can type 
+commands on RxM screen.
+
+###Reset command
+Added command `/reset` that resets Tx.py, Rx.py and NH.py terminals. 
+Reset also clears the ephemeral message history of session for active 
+contact / group. All messages for that conversation that are not logged
+are lost for good; Use `/clear` for temporary screen clearing when you
+need clean table or if you detect non-threatening shoulder surfing and
+`/reset` when conversation needs to be removed.
+
+###Encrypted hash ratchet counter
+The hash ratchet counter is no longer an unauthenticated plaintext 
+counter, but XSalsa20-Poly1305 encrypted, eight byte value that is 
+prepended to packet. This removes metadata datagrams in IM client 
+without OTR-protocol would otherwise reveal about the number of sent 
+packets, and removes the DoS attack vector in RxM from third parties 
+(TFC is still vulnerable against frenemies, but they can be removed 
+altogether from TFC.)
+
+
+##Usability
+
+###Chat 'windows'
+Rx.py finally features separate windows or tabs for each conversation, 
+including one for issued commands. If message is received into inactive
+tab, either the message, or a notification about the message is 
+temporarily displayed. The duration of the notifications can be 
+controlled with setting `new_msg_notify_dur`. Information about commands
+are also temporarily displayed on screen before moved into command 
+window. This helps keep conversations free from clutter.
+
+Some warnings and notifications are not stored in temporary message log
+and they disappear when user changes window by selecting same or another
+conversation with `/msg` command, or by opening the command window with
+`/cmd` or `//`.
+
+User can check if they have messages on unread tabs by typing either
+command `/unread` or ` ` (single space).
+
+###Shorter public keys
+Moved from 72 hex char public keys to Bitcoin Wallet Import Format where
+keys are Base58 encoded and come with integrated SHA256 based checksum.
+Base58 encoding reduces length to 48-50 chars that do not look like one
+another (unlike in the case of Base64).
+
+###New group messaging
+
+####Group creation
+When Alice creates a group, her Tx.py asks her if she wants to send an
+invitation to group members. The invite will contain list of members she
+added to the group, and it is displayed by Rx.py of invited members. 
+Joining users must manually create a group with same name using their
+TxM, that will share the group with RxM.
+
+If Bob creates the same group and sends a list of members he added 
+to Alice and Charlie, Alice will get a notification "Bob has joined 
+group", while Charlie (who Alice did not add) will get an invitation to 
+group. Alice and Charlie will see that Bob has added the other to the
+group, so they know to add each other as contacts and later, to group.
+
+####Adding members to group
+When Alice adds new members to group, her Tx.py asks if she wants to 
+send list of added members to existing members, so they can synchronise 
+their side of the group. Members added to group will receive same 
+invitation that members who are invited to new group get.
+
+####Removing members from group
+When Alice removes Charlie and David from her group, her Tx.py asks if 
+she wants to send list of removed members to remaining members. That 
+way, the remaining members are aware that she is no longer receiving or
+sending messages to these contacts. Removed members never receive 
+notification about being removed. The only thing that happens is, 
+Alice's Tx.py stops sending messages to removed contacts, and her Rx.py
+stops showing messages from these members directed to the group's 
+conversation window. Removed users can still exchange private messages 
+with Alice. To block this, Alice should block the contacts in IM client.
+
+####Leaving the group
+When Alice removes the group, Tx.py asks if she wants to send members of
+group a notification that she's no longer sending messages to group or 
+receiving messages from them. If she sends the notification, Rx.py of
+receiving contacts also warns the contacts, that unless they themselves 
+remove Alice from their group, their Tx.py will keep sending group 
+messages to Alice, who could regardless of group exit message, still be
+decrypting and reading the group messages. All Alice needs to do is join 
+back to the group, and not send a notification about it.
+
+Preventing the user from doing this is comparable to sender based 
+control, something that is not just snake oil, but impossible to achieve
+with free and open source software. The only way to prevent user from 
+receiving and decrypting messages from contacts when the parties by 
+design share keys, is not to send messages to user in the first place.
+
+User can now enable logging and file reception for groups with commands
+
+    /logging on <group name>
+    /store on <group name>
+
+By default, the latter allows everyone in group to send a single file to
+the user. Automatic disabling of file reception can be disabled by 
+setting `auto_disable_store` to `False`.
+
+###Significantly improved local testing
+Local testing uses now uses Terminator, that is installed alongside TFC.
+Tx.py, Rx.py, NH.py (and dd.py) are launched from one of two desktop 
+entries:
+    `TFC`    (Standard TFC local testing layout)
+    `TFC DD` (TFC local testing layout with data diode simulators)
+
+
+###More sequenced key exchanges
+Rx.py now displays public keys after local key has been delivered to 
+RxM. Screens are cleared for each step to make them easier to follow.
+
+
+###Fallback for Tkinter file prompts
+When Tx.py/Rx.py is unable to show Tkinter dialogs (for example, when 
+Tx.py is is used as blacker over SSH from network that sits behind 
+TxM-NH data diode), Tx.py no longer demands use of default directories,
+but asks user to type desired path over CLI (tab-complete is supported).
+
+
+###Improved /names command
+`/names` command no longer shows ID, but instead, account, nick, key 
+exchange type (Curve25519 or PSK) and whether logging is enabled or
+disabled.
+
+###Easier contact choosing
+User can now directly select group from select contact command or use
+nick instead of account to select contact. Tab complete is supported.
+
+
+
+
+##Program design
+
+###Support for arbitrary length commands
+This means better synchronization with TxM and RxM data in the future. 
+It works even with trickle connection.
+
+###Changed naming of variables
+Most of the variables in configuration were changed to more descriptive.
+New static length naming is easier on eyes.
+
+###Improved user interface
+TxM/RxM/NH configurations for *buntu configurations now feature desktop
+entries and Terminator profiles. Each installation features their own
+layout and profile. Previously existing profiles will not be overwritten.
+
+Switched from `os.system("clear")` that caused issues with Ubuntu 16 
+scrollback to VT100 control codes that remove the problem.
+
+VT100 control codes are now also used to remove repeating questions 
+(removes clutter), to move key input guides below text, to auto-complete
+previous lines (nick, key exchange choices, y/n answers etc). 
+Notifications about file transfer and random delays when 
+`long_packet_rand_d` is enabled, also have much cleaner notifications.
+
+###Changed naming policy and functionality of database files
+
+Group files:
+    Group files have been removed. Instead, all groups and values in 
+    fields that contain list of members and log setting for the group is
+    stored in fully padded format to file `.tx_groups` or `.rx_groups`.
+
+Keyfiles:
+    The "Keys" folder and aside PSK delived to contact, all keyfiles 
+    have been removed. Keys are instead stored into contact database.
+
+Logfiles:
+    The "Logs" folder and log files have been removed. Instead, each all
+    messages for all contacts are stored in padded state into file
+    `.tx_logs` or `.rx_logs`. The logged data is not the assembled data,
+    but the plaintext form of each assembly packet. This prevents 
+    metadata leak from ciphertext. Messages are parsed from assembly 
+    packets when log file is viewed with command `/history` or exported 
+    with command `/export` (requires confirmation from user).
+
+Database files:
+    Database file is like group file, each field is padded separately
+    to hide contact specific plaintext lenght. The contact database
+    is padded with dummy contacts that contain dummy data. This protects
+    from adversary who gains physical access from deducing metadata
+    about the user. Database holds following information:
+        -account of contact
+        -account of user (TxM only)
+        -Nickname of user
+        -key for sent messages
+        -key for received messages (RxM only)
+        -hash ratchet header key for sent messages
+        -hash ratchet header key for received messages (RxM only)
+        -hash ratchet counter for sent messages
+        -hash ratchet counter for received messages (RxM only)
+        -logging setting for contact
+        -file reception setting for contact (RxM only)
+        -window notification privacy setting for contact (RxM only)
+
+The sampler program `hwrng-nacl.py` was renamed to `hwrng.py`.
+
+###Significantly improved and refactored code
+
+New input_validation function that gracefully exits and gives more 
+details:
+    Example:
+    
+        ERROR! Second parameter of function 'g_mgmt_print()':
+        Got <type 'list'> instead of <type 'str'>.
+
+The code for group management was improved significantly by changing 
+For-loops into set operations among other things (Tx.py and Rx.py).
+
+Simplified data type carrying in Tx.py.
+
+File packet loading and delivery time evaluation was completely 
+rewritten.
+
+Plaintext data fields are now separated using non-printable Unit 
+Separator character (0x1F). This reduces overhead, and greatly clarifies
+structure.
+
+Account name string on Rx.py no longer carries trailing .ld / .rx,
+but separate origin parameter (`u` for user and `c` for contact) is 
+passed to each function.
+
+Removed need for exit queue by adding periodical check if child 
+processes are alive, and exiting gracefully accordingly.
+
+Added even more unittests. Running unittests now warn about them 
+removing all TFC user-data, and ask for confirmation before running.
+
+###Improved serial interfacing
+
+####Transparent serial auto-configuration
+Removed need for interface configuration packets sent by Tx.py during 
+launch. NH.py now uses any packet to configure serial interface 
+directions before forwarding it to Pidgin and/or RxM.
+
+####Programs wait for adapters
+During start, Tx.py, Rx.py and NH.py wait until missing USB-to-RS232 
+adapters have been connected before proceeding.
+
+####Adapter disconnection handling
+Tx.py, Rx.py and NH.py no longer crash when USB-to-serial adapter is 
+removed. Tx.py won't send packet until adapter is reinserted. Rx.py 
+won't read packets until adapter has been reinserted. NH.py won't send 
+packets to NH until both interfaces have been reinserted and interface
+for TxM has been determined by any packet from TxM. All three programs 
+can remap interfaces regardless of device name assigned to it by the OS 
+(`/dev/ttyUSB#`, where `#` changes unpredictably). To ensure the mapping
+works, make sure there aren't additional USB-to-Serial adapters 
+connected to any of the computers TFC uses.
+
+####Reactive crossover resolving
+In situation where cables are crossed over, e.g. when user changes the 
+data diodes to opposing serial interfaces on NH (something the 
+unidirectional interfaces can't detect), NH assumes it's outputting to 
+RxM, while in fact it's sending messages to TxM. In such situations 
+packets will be lost until NH.py learns about the crossover by receiving
+a packet from TxM; NH.py listens to both interfaces for TxM data, and it
+automatically changes port to RxM to the other interface, resolving the
+issue.
+
+An exception to packet loss is during start, when NH.py doesn't yet know
+which interface connects to TxM. Process that outputs messages to RxM 
+therefore waits until user sends a packet from TxM. When that happens, 
+NH.py maps the interfaces, and the process then outputs sent and 
+received packets from queue to RxM in order.
+
+####Adjustable forward Error Correction with Reed-Solomon erasure codes
+Depending on quality of serial interfaces and data diodes, transmission
+errors might occur every now and then. TFC now uses Reed-Solomon error
+correction to detect and fix errors and missing data. A simple setting 
+`e_correction_ratio` is provided to users. This number describes the 
+maximum number of byte errors in transmission that can be recovered 
+from.
+
+####Faster default baudrate
+The reference datadiode design appears to remain stable with baudrates
+of 19200, this doubles the speed.
+
+####Raspbian Jessie -style serial interfacing.
+Changed the integrated serial interface of Raspbian to /dev/serial0.
+NOTE: While this makes it possible to run TFC on Raspberry Pi 3, these
+devices have wireless network interface embedded within the processor.
+This makes Raspberry Pi 3 impossible to physically airgap, thus using it
+is NOT secure.
+
+
+## Program specific updates
+
+
+##Tx.py
+
+###Improved sampling
+Tx.py now shows progress of key generation over SSH.
+
+TFC no longer loads multiple 256-bit keys, but instead specifies the
+amount of entropy that is required (varies between 256 and 768 bits). 
+This speeds up key generation, and multiple SSH connections are no 
+longer necessary.
+
+###Account validation
+Tx.py now checks accounts against regular expressions. This is generally
+bad practice with emails and XMPP accounts, so the rule set is just
+
+    <something>@<something>.<something>
+
+This check ensures user does not use reserved account name for dummy
+accounts that are used as padding in database.
+
+###Streamlined NH bypass
+Tx.py no longer asks for NH bypass during key exchange. This feature is
+mainly needed for local key delivery where remote exploitation of NH can
+be combined with keylogger or visual collection. If root local key is 
+compromised, all keys can be accessed from NH. It is therefore still 
+useful to send encrypted local key directly from TxM to RxM. NH bypass
+messages now halt Tx.py only twice during the entire procedure (second 
+time after confirmation code has been typed).
+
+###Improved file transmission
+Tx.py no longer encodes sent file to tmp file before reading it, but 
+reads data into memory and converts it there. This helps when sending 
+large files, but since file transfer is already slow due to design 
+limitations, it won't do much good. Tx.py now uses zlib to compress 
+(maximum compression setting) the file prior to encoding. This also 
+saves some time depending on entropy of sent data.
+
+Tx.py no longer appends hash of file data, but prior to encoding 
+generates a 256-bit key from /dev/urandom, that will be used to encrypt
+the file data. Encrypted data is then concatenated with the key.
+The benefit is, the decryption key will be sent to recipient in the one
+or two last packets, meaning if user cancels file transmission to e.g.
+wrong recipient, file can not be decrypted. Long messages are also 
+encrypted with additional layer and trailing key.
+
+The file packet estimation counter was completely rewritten, and is now 
+much more accurate. Delivery time estimation now scales up to 
+`29d 23h 59m 59s`.
+
+Tx.py also shows more detailed information about the preprocessing of 
+sent file e.g. loading, compression, encryption and delivery time 
+evaluation).
+
+Tx.py no longer allows sending files with `/file /path/to/file`. 
+Instead, file is selection is opened with command `/file`, after which 
+either GUI prompt (or if that's unavailable or disabled by setting
+`disable_gui_dialog` to `False`, tab-complete supported CLI prompt) is 
+displayed.
+
+###Simplified contact adding
+New contacts are from now on always added with command `/add`. Depending
+on which parameters user adds, Tx.py will interactively ask other ones:
+
+    /add alice@jabber.org bob@jabber.org alice ecdhe*    asks to use HWRNG (if avail.)
+    /add alice@jabber.org bob@jabber.org alice           also asks key exchange
+    /add alice@jabber.org bob@jabber.org                 also asks nickname
+    /add alice@jabber.org                                also asks user's account name
+    /add                                                 also asks contact's account name
+
+**Please note that you can't skip parameters!**
+Giving command
+    
+    /add alice@jabber.org bob@jabber.org ecdhe
+
+   assumes Bob wants to set nick as `ecdhe`, and asks for key exchange
+
+*Key exchange can be
+
+* `e` or `ecdhe` for Curve25519 elliptic curve Diffie-Hellman
+* `p` or `psk`   for pre-shared XSalsa20-Poly1305 keys.
+
+
+###Fixes
+
+* Fixed issue where long messages sent by Tx.py were not logged.
+
+* Fixed issue where Tx.py did not log any messages during trickle 
+connection.
+
+* Fixed issue where user can set contact's nickname as contact's account
+or as a name of a group during contact creation.
+
+* Fixed issue where canceling long msg/file transfer to group doesn't 
+cancel transmission to rest of contacts.
+
+* Added graceful exit for SSHError when IP is the same as TxM.
+
+* Added graceful exit for when hwrng.py is missing from Raspberry Pi's 
+home directory.  
+
+
+##NH.py
+
+###Support for multiple accounts
+NH can now send messages from multiple Pidgin accounts to contacts.
+
+
+###Fixes
+
+* NH.py no longer crashes if Pidgin is not started first. Instead, it 
+waits until DBus connection to enabled account in Pidgin is established,
+and then proceeds with startup. DBus has a time out however.
+
+* Fixed crash when NH.py is started while Pidgin is running but no 
+account is logged in.
+
+* Fixed issues with error printing.
+
+* Fixed issue where no serial-interface is available for Raspberry Pi
+NH.
+
+* Fixed crash when Tx.py sends clear screen command to NH.py with no 
+account selected. An example of such situation is when empty group is 
+selected.
+
+* Moved to single startup animation based on login screen's curses 
+animation. Animation scales according to terminal size and can be 
+skipped with CTRL+C.
+
+##Rx.py
+
+###Much cleaner message printing
+Messages for contact are now dynamically wrapped to screen according to
+window size. Nicknames are dynamically updated, and date changes are 
+displayed between messages. Messages are indented in front of time 
+stamp. Together these make a huge difference to usability compared to
+previous versions:
+
+Moved from confusing messaging layout
+
+    10:20 Me > Alice: Hi Alice
+    10:21      Alice: Hi Bob!
+    Changed alice@jabber.org nick to alice.
+to
+
+    10:20    Me: Hey Alice
+    
+    10:21 Alice: Hey Bob!
+
+    10:22    -!- Changed alice@jabbim.pl nick to alice.   // this message is displayed only temporarily
+
+that's easier on eyes as recipient's nick isn't always next to message. 
+The previous style was required, as all messages sent to all contacts 
+were displayed in same window, and user had to be able to tell to whom 
+their message was delivered to. `Me` is no longer allowed as a nick: 
+this is to prevent confusion about the author of message. RxM-side 
+logfiles use the same layout.
+
+The messages displayed are now word-wrapped and long messages have extra
+room between prints.
+
+###Better public key display
+When user initiates new ECDHE key exchange, Rx.py displays latest public
+key received from contact during the session. User no longer needs to 
+scroll RxM terminal up to find the public key.
+
+###Local key backlog clearing
+Rx.py now resets the terminal when local key encryption key is correctly
+input. This removes backlogs with the intention of hiding the sensitive
+key decryption key. If local testing is enabled and key was pasted to
+Rx.py from Tx.py, Rx.py clears the clip board.
+
+###Fixes
+
+* Fixed issue where maliciously crafted invalid file header would crash
+  Rx.py.
+
+* Fixed issues with nickname indentation with variable length encoding.
+
+
+##hwrng.py
+Renamed `hwrng-nacl.py` back to `hwrng.py` as CEV/OTP versions use their
+own file names, and as CEV/OTP versions are slowly removed/integrated.
+
+###Key size in parameter
+hwrng.py allows three key sizes to be loaded from GPIO-HWRNG: 256, 512 
+and 768 bits.
+
+
+##setup.py
+
+###Smarter configuration chooser
+setup.py now detects if OS is Raspbian or Ubuntu derivative and allows 
+user to choose between four configurations. Unsupported OSs exit setup.
+
+| Selection # | Raspbian |     Ubuntu    |
+|:-----------:|:--------:|:-------------:|
+|      1      |    TxM   |      TxM      |
+|      2      |    RxM   |      RxM      |
+|      3      |    NH    |       NH      |
+|      4      |   HWRNG  | Local testing |
+
+setup.py will also detect Tails installation configuration and 
+initialize the NH configuration setup automatically. Note that Tails
+installation configuration is not run as sudo.
+
+
+###Automatic signature verification key and signature download
+When setup.py is run, the TFC public key and digital signature for 
+setup.py are downloaded automatically. It is up to the user to choose
+whether to verify the signature first, or after installation by 
+importing the key and running 
+
+    gpg --verify setup.py.asc setup.py
+
+User shouldn't trust software downloaded from network is actually 
+downloading the correct public key. The only way to trust the signature
+verification key is by having **prior knowledge** of the authentic 
+fingerprint (never use the short version) from authentic source, e.g. 
+from face to face meeting with the developer or via trustworthy 
+Web-of-Trust.
+
+###Moved from apt-get to apt
+Apt shows download progress more clearly.
+
+###Shuffled dependency downloads
+Apt-commands and library downloads are now shuffled with CSPRNG when 
+selecting TxM/RxM configurations. As the window of opportunity to 
+remotely exploit TxM starts the second user downloads setup.py, this 
+only delays detection of installation of those users who have obtained 
+setup.py via sneakernet or different Tor session, where they weren't 
+deanonymized.
+
+TxM/RxM/HWRNG configurations for TFC can now be installed with single line:
+
+  TxM:
+  
+    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc-nacl/master/setup.py && sudo python setup.py 1
+
+  RxM:
+  
+    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc-nacl/master/setup.py && sudo python setup.py 2
+
+  NH:
+  
+    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc-nacl/master/setup.py && sudo python setup.py 3
+
+  HWRNG (Raspbian) or Local testing (Ubuntu)
+  
+    sudo echo && wget https://raw.githubusercontent.com/maqp/tfc-nacl/master/setup.py && sudo python setup.py 4
+
+  The reason sudo echo is run is to not waste time writing sudo password
+  after setup.py has been downloaded. While `sudo wget` would be equally
+  fast, running wget as root is not a good idea. setup.py should be run
+  as sudo because that way it has the permission to run 
+  `sudo ifconfig # down` for all network interfaces. Ethernet cable 
+  should be disconnected once installer tells the user to do so. All 
+  wireless network cards must be removed **before** TFC is installed on
+  TxM/RxM.
+
+HWRNG installation configuration now automatically sets RPi static IP 
+`192.168.1.2`.
+
+TxM configuration for *buntu asks user if they will connect to RPi HWRNG
+over SSH. If user does this, setup.py will wait until at least one 
+ethernet device is connected, and then asks user to enter the one to be
+used (tab-complete supported). It then enables static IP `192.168.1.3`
+for TxM, and restarts the network interface.
+
+###Smaller changes
+
+Setup.py now enables execution permissions on .py files so they can be 
+run with
+    
+    ./<program name>.py
+
+Setup.py now scales (if supported by terminal) the terminal to fit all 
+configurations in main menu.
+
+
+---
+
+
+TFC NaCl 0.16.05 | Update log
+---
+
+####Common changes
+* Removed `from x import y` style imports  to avoid conflicts in 
+namespace etc.
+
+* Refactored code here and there.
+
+* Added more unittests. test_tx.py and test_rx.py now evaluate 
+XSalsa20-Poly1305 implementation in PyNaCl using official test vectors 
+by djb. Unittests can now be run from RPi over SSH.
+
+* Improved CLI here and there.
+
+* Banner can now be skipped with keyboard interrupt                    
+
+
+####Tx.py
+
+* User can now send encrypted command to RxM with command `/rxkey` that 
+opens a file prompt. This allows user to load the PSK for contact 
+without turning off Rx.py.
+
+* Added setting `show_file_prompts` that by default opens a storage 
+prompt where user can store contact's PSK. When false, keys are stored 
+in `keys_to_contact`.
+
+* Resolved the `CTR mode needs counter parameter, not IV` issue with 
+Paramiko's SSH connection with AES CTR mode.
+
+* Disallowed `:` and `/` chars in accounts to fix crashes.
+
+* Reversed PSK and ECDHE key choice answer to more intuitive order.
+
+* Fixed issues when sending dotfiles.
+
+* Changed trickle delay's time's constant delay time exceeding from 
+critical error to soft warning. Raspberry Pi tends to send first packet 
+with greater delay. User will now be prompted to increase 
+`trickle_c_delay` if the problem persists.
+
+
+####Rx.py
+Opens a file prompt when `/rxkey` command is sent by TxM. This allows 
+user to load the PSK for contact without turning off Rx.py.
+
+Fixed issue where missing `rx.<account>.e` key on RxM crashes Rx.py when 
+`/logging on <account>` command is issued from TxM.
+
+Opens file prompts based on keyfile change commands.
+
+
+####setup.py
+
+Added preinstalled hashes of tested (not audited) crypto libraries.
+
+Improved SSH configuration during installation.
+
+Added NH installation configuration.
+
+Reduced window of compromise time to minimum: setup.py now first 
+downloads apt-packets. It then downloads and verifies crypto libraries 
+and TFC. Finally, the installer runs `sudo ifconfig down` on every 
+interface excluding `lo`, listed by `ifconfig -a`, before extracting and
+building libraries.
+
+Fixed issues with file permissions when running installer as superuser.
+
+
+####hwrng-nacl.py
+
+Renamed `hwrng.py` to `hwrng-nacl.py` in case multiple versions of TFC 
+(CEV/OTP) use same RPi to load entropy from HWRNG.
+
+####dd.py
+dd.py now automatically re-sizes terminal window to proper size.
+
+
+###TFC NaCl 0.16.01 | Update log
+
+####Local key transmission: Bootstrapping security
+
+In the initial bootstrap, Tx.py generates 256-bit local key and 256-bit 
+key encryption keys with separate processes, where 32-byte /dev/urandom 
+string is hashed with SHA3-256 (simplesha3 library), that is then passed
+through 25k iteration PBKDF2-HMAC-SHA256.
+
+If Tx.py is run on a Raspbian (Raspberry Pi), user can mix entropy from 
+free hardware design HWRNG, connected to GPIO 4 of the SoC board into 
+the PBKDF2 function. Entropy is sampled with 10Hz frequency and Von 
+Neumann whitened during sampling. Once the vN whitened samples have been
+collected, the 256-bit entropy is compressed using SHA3-256 hash 
+function.
+
+If Tx.py is run on a computer that has direct ethernet connection to 
+Raspberry Pi with GPIO HWRNG, Tx.py can SSH into that computer using 
+Paramiko library, and query entropy with program hwrng.py.
+
+The local key is padded to 254 bytes and encrypted with the key 
+encryption key using PyCrypto library's XSalsa20 stream cipher (192 bit 
+nonce), and 128-bit Poly1305 MAC. The signed ciphertext is transmitted 
+to RxM through data diode. User can choose whether to leave data diodes
+connected to NH and let signed ciphertext pass through, or whether they
+want to transmit keys directly from TxM to RxM by connecting serial 
+interfaces that way. Such configuration prevents adversary from 
+obtaining the signed ciphertext from NH in case it has been compromised
+at this point.
+
+RxM will then ask user to manually type the 64 hex char key decryption 
+key displayed by TxM. The key decryption key is concatenated with 8 hex 
+char checksum, that is the truncated SHA3-256 hash of the key decryption
+key.
+
+Once the 72 char hex key has been typed to Rx.py, the program decrypts
+the local key, adds it to database, and shows a two char hex code that
+lets TxM know local key delivery succeeded. This is a pre-requisite for
+the next step, where account data/keys are transmitted to RxM, encrypted
+with the local key.
+
+If RxM does not receive the encrypted local key, user can send the 
+packet again by typing "replay" instead of the device code. The local 
+key transmission can later be redone with command `/localkey`.
+
+####First contact
+
+User is guided when adding first contact. Tx.py first prompts for 
+account, e.g. `alice@jabber.org` and a nick. Empty nick uses nick 
+`Alice` (automatically parsed from account). Tx.py asks user to confirm
+account and nick (choosing no jumps to beginning of account creation). 
+After this Tx.py prompts user to choose key exchange method:
+
+    Use PSK instead of ECDHE (y/n)?
+
+PSK is explained later so here we choose `n` (=no) to start ECDHE key 
+exchange.
+
+
+####ECDHE Private key generation
+
+Tx.py generates a Curve25519 ECDHE private key by with PyNaCl's 
+PrivateKey.generate(), that has been modified to XOR in either bitstring
+of 256 zeroes, or if provided, 256 bits string of external entropy. 
+Tx.py always provides the external entropy:
+
+    ext_ent = PBKDF2-HMAC-SHA256(SHA3-256(32-bytes from /dev/urandom, salt)).
+
+If Raspbian with HWRNG is available, Tx.py will add the salt to 
+PBKDF2-mix:
+
+    salt = SHA3-256( Von Neumann whitening (HWRNG samples))
+
+The number of samples is dynamic and depends on results. This ensures 
+SHA3 always takes in 256 Von Neumann whitened samples. If HWRNG produces
+bad entropy i.e. chunk of just zeroes / ones, they are not added as 
+samples.
+
+PyNaCl's PrivateKey.generate()'s own entropy is loaded after external 
+entropy is provided, thus even if external entropy adds zero entropy, 
+it does not weaken the overall security, as in such case it would be the
+equal of XORing PyNaCl's entropy with bitstring of zeroes.
+
+Once the final entropy has been generated, PyNaCl will use it to create 
+a private key object.
+
+
+####ECDHE Public key delivery and verification of key authenticity
+
+Tx.py generates the ECDHE public key from the private key object, and 
+transmits it to the recipient's RxM. Once the 64 hex char public key of
+contact has been received by Rx.py the program shows it concatenated 
+with an eight char hex checksum like the one in local key. User must 
+manually type the 72 hex char string to TxM. Manual process ensures no 
+automated data channel from network can infect TxM after setup.
+
+Once key has been successfully entered, Tx.py will ask user to use 
+Signal by Open Whisper Systems to verify the authenticity of contact's 
+public key.
+
+MITM against OTR session is possible if the adversary has has 
+exfiltrated respective keys from end points of users. If users find out
+during Signal call that the public keys have been generated by a man in
+the middle, they do not have to throw in the towel. Instead, users can 
+read the public keys to each other over Signal, manually type in new 
+public key and effectively bypass the MITM in network. Once the public 
+key has been successfully typed, Tx.py will log the public keys for 
+later, higher assurance verification done face to face. This also 
+enables retrospective detection of MITM, if for some reason users are
+unable to verify authenticity of public keys during key exchange.
+
+
+####Shared secret derivation
+
+TxM is the only device that receives no automatically input data after 
+setup, so it is the only device trusted to generate secret keys. Tx.py 
+will generate two symmetric keys (one for encryption, one for 
+decryption) by concatenating ECDHE shared secret with one of the public 
+keys, and passing them through PBKDF2-HMAC-SHA256 (25 000 iterations). 
+This is mandatory for the forward secrecy to work. Forward secrecy is 
+obtained by passing the encryption keys through PBKDF2-HMAC-SHA256 
+(1 000 iterations) between every message. Were the ECDHE shared secret 
+used as symmetric key for communication in both directions, offset in 
+key derivation could lead to decryption of collected ciphertexts by
+iterating physically compromised key, that lacks behind in PBKDF2 
+iterations.
+
+Once the symmetric keys are generated, the account details are encrypted
+and signed with XSalsa20-Poly1305 using the local key, and transmitted 
+to RxM, where the contact is automatically added. While this packet 
+doesn't differ in any way from encrypted command, user can still choose
+to prevent NH from receiving the ciphertext by plugging the TxM's data
+diode directly to RxM once the public key of contact has been received
+to RxM. During this period any message sent by contacts is not received.
+Dropped packets do not cause de-synchronisation of keys, as each packet
+contains the number of times Tx.py has iterated the initial symmetric 
+encryption key with PBKDF2. This means both receiving devices can catch
+up with the Tx.py's key. If Rx.py detects dropped packets, it will 
+display the catch up progress. KeyID introduces a DoS attack vector 
+where packets with great keyID blocks Rx.py from operating. This would 
+however require a MITM attack against the OTR, or messing with the NH; 
+Such DoS would blow the cover of the high-strength attacker. A more 
+covert DoS can be mitigated from within the network or IM server, so 
+this attack is an unlikely problem. Were this evaluation incorrect, an 
+efficient fix would be to use a separate static MAC key that signs the 
+keyID. For now, it is not implemented. It should be mentioned that this
+DoS attack can also be mitigated by frenemies, but they are easy to 
+block from the IM client.
+
+Additional accounts can be added with commands
+
+    /dh <account>( <nick>)
+
+and
+
+    /add <account>( <nick>)
+
+
+####PSK keys
+
+While TFC-NaCl is all about convenient public key crypto with 
+exfiltration secure private keys, it's security will not hold in the 
+long run. Quantum computers are making their way albeit slowly, and in 
+the future any symmetric key agreed using Curve25519 ECDHE will be 
+broken. The only public key algorithm secure against Shor's quantum 
+algorithm is McEliece with Goppa Codes. Long term security would require
+users to type in 1 000 000 bit public keys, which is highly inconvenient
+regardless of encoding used. As an initial answer to quantum computing, 
+TFC-NaCl retains the possibility to create pre-shared symmetric keys for
+quantum-secure 256-bit XSalsa20-Poly1305:
+
+Answering yes to PSK question in the beginning will create symmetric 
+keys with PBKDF-HMAC-SHA256 (25 000 iterations), using 
+SHA3-256(urandom(32)) as password, and if HWRNG connected to Raspbian 
+(SSH or not) is available, by using SHA3-512(VN(256-bit HWRNG entropy))
+as salt.
+
+The contact's account, nick and the symmetric key for local decryption 
+is sent to RxM, encrypted with local key (again, NH doesn't have to be 
+in between if user so prefers). Tx.py then prompts user for his or her 
+account name.
+
+If Alice is adding `bob@jabber.org`as contact, a copy of her symmetric 
+key is generated for Bob, and conveniently placed inside folder "PSKs",
+under the name
+
+    rx.alice@jabber.org.e - Give this file to bob@jabber.org
+
+Alice must then take a never before used thumb drive, copy the PSK to 
+that and give it to Bob in a face-to-face meeting. Bob must also have 
+generated a PSK for Alice in advance. Once Alice has received the thumb 
+drive from Bob, she plugs it into her RxM (NOT TxM), and copies the
+
+    rx.bob@jabber.org.e - Give this file to alice@jabber.org
+
+keyfile to folder "keys". She must then restart Rx.py. Rx.py 
+automatically strips the trailing instruction from the keyfile and adds
+Bob as contact. Since keys for encrypting messages to Bob are already
+installed, once Bob has copied keyfile generated by Alice to his RxM, 
+they are ready to communicate.
+
+To ensure forward secrecy and privacy of messages, both parties MUST 
+ensure the thumb drive given by their contact is physically destroyed 
+immediately after keys have been added.
+
+If contacts have already been generated, new PSKs can be generated with 
+command
+
+    /psk <account>( <nick>)
+
+
+####Other updates over TFC 0.5.5:
+
+* Change of version style to 0.16.01 (0.YY.MM).
+* Fully PEP8 compliant coding style/variable naming.
+
+
+#####New local testing IPC
+
+Local testing of TFC with single computer now uses multiprocessing 
+sockets instead of files. This reduces IO errors also means less files 
+in TFC root directory.
+
+
+#####Data diode simulators
+
+Added dd.py program that emulates data diodes on screen. User needs to 
+enable dd_sockets boolean in Tx.py and NH.py with argument -d before 
+this can take place. Each dd.py program is launched with a set of 
+arguments so that they know which sockets to use and to what direction 
+data visually flows between terminals. An example set of commands that 
+launches TFC on *buntu is
+
+    gnome-terminal --title='TxM' --geometry=100x35+0+630  -x sh -c "python /dir/Tx.py -d -l"
+    gnome-terminal --title='NH'  --geometry=71x41+920+150 -x sh -c "python /dir/NH.py -d -l"
+    gnome-terminal --title='RxM' --geometry=100x20+0+0    -x sh -c "python /dir/Rx.py -l"
+    gnome-terminal --title='dd'  --geometry=25x12+740+630 -x sh -c "python /dir/dd.py txnhlr"
+    gnome-terminal --title='dd'  --geometry=25x12+740+425 -x sh -c "python /dir/dd.py nhrxlr"
+
+Setting keyboard shortcut or alias for each of these makes local test 
+startup fast.
+
+
+#####Serial interface auto-config
+
+User's device configuration is asked during installation. This will 
+configure Tx.py, NH.py and Rx.py to look for either integrated `ttyS#`
+(or `ttyAMA0`in the case of Raspbian) serial interface, or for a USB 
+interface `ttyUSB#` if user decides to use those. The serial interface 
+numbering is finally automatically detected, so if user accidentally 
+pulls out serial interface, user doesn't have to manually edit the 
+interface if OS remaps `/dev/ttyUSB0`to `/dev/ttyUSB1`.
+
+
+#####NH interface auto-flip
+
+Removed the need to run NH.py with `-f` flag to flip interfaces: Tx.py 
+will send a serial interface configuration packet to NH.py during start.
+In the event NH.py has mapped TxM and RxM in opposite interfaces, 
+initial listener processes detect Tx.py's configuration packet (or any 
+packet for that matter), and map correct interfaces to TxM and RxM.
+
+
+#####Organized files to folders
+
+Moved location of group files, keyfiles, received files and logfiles to 
+respective folders. Renamed `txc.tfc`and `rxc.tfc` to dotfiles 
+`.tx_contacts` and `.rx_contacts`. The only TFC files visible in 
+software root directory are .py files (and `syslog.tfc`once it's first 
+generated).
+
+
+#####Added some metadata about TFC to packet headers
+
+In future this prevents inter-operation with older versions of TFC. It 
+allows fingerprinting of users (**only** if NH is remotely exploited or 
+OTR is being MITM attacked / not used) but forces users to keep up with 
+security updates. New protocol uses more simple and mature separation of
+payload components.
+
+
+#####Re-designed trickle connection
+
+input_process() now prepares all data to packets with length in range 
+[0, 253] and puts the data into message or file queue. The queue is 
+periodically read by sender_process() that opens a thread that padds, 
+encrypts, signs, adds headers and outputs messages. XSalsa20-Poly1305 
+algorithms are designed to run constant time. The system time in ms is 
+recorded immediately before function starts; Once the function finishes, 
+the timestamp is passed to function trickle_delay() for evaluation. This
+function will then sleep the difference between Thread runtime and value
+`trickle_c_delay` to hide platform speed. Platforms should not introduce
+problems, as older Raspberry Pi (generation 2), only takes about 400ms 
+to encrypt a message, leaving 1600ms headroom for slower SoC boards.
+
+Changed random sleep to use /dev/urandom instead of Python math.random. 
+The CSPRNG prevents statistical attacks that might be able to calculate 
+internal state of math.random() to detect whether communication is 
+taking place. When print_ct_stats boolean is enabled, Tx.py shows the 
+statistics about how long the message/command output thread ran, how 
+long constant time sleep was added, and how well the constant time 
+matched trickle_c_delay: Average error in constant time delay was 2ms 
+so the CSPRNG based random sleep will hide the slight differences 
+effectively. Tx.py will gracefully exit if thread runtime exceeds 
+trickle_c_delay.
+
+The packet_delay used to prevent congestion / IM server spam with long 
+messages is now also constant time, to prevent slower data transmission 
+with slower devices. Default value is 500ms which should be enough to 
+hide metadata about TxM device performance and make hardware 
+fingerprinting harder. This also makes prediction of file transfer 
+duration easier.
+
+
+#####Improved logging
+
+Logging can now be enabled for individual contacts with command
+`/logging {on,off} <account>`. When logging is enabled, in addition to 
+automatic logging of public keys, Tx.py will also log messages sent to 
+contact. This allows the two users to manually audit whether malware has
+at some point infected RxM device(s) and substituted words in logfiles, 
+by cross-comparing the clean TxM logfile of Alice and purported RxM 
+logfile of Bob, and vice versa. Rx.py also stores information about 
+dropped packets. Malware that replaces received messages with 
+notification about dropped packet is harder to detect; offline record 
+keeping might be required.
+
+
+#####Tweakable checksums for data diode error detection
+
+Changed CRC32 checksums to truncated SHA-256 hashes (8 hex = 32 bits) so 
+data diode error detection accuracy can be tweaked at will by changing 
+variable checksum_len. The checksum doesn't have any effect on security:
+it only detects transmission errors inside datadiode.
+
+
+#####Newly written NH.py
+
+Converted classes to functions to fit with functional programming style.
+The program is now much more structured and easier to audit. Added
+processes that exchange data via queues. DBus / purple should no longer
+output error messages, nor should they drop packets. NH multiprocessing 
+now cleanly exits.
+
+
+#####Re-designed file transmission
+
+/file 1.txt still sends the .txt file from TxM directory. Absolute paths
+can also be defined. Non-TFC filenames in Tx.py directory are now 
+included in tab-complete list. Command "/file" opens a file dialog for 
+easy file selection. Tx.py will first encode file data to base64 and 
+load it to memory. It'll evaluate and display approximate amount of
+packets and time required for file transfer, based on delay settings.
+
+File data is prepended with a header that contains the name, extension, 
+file size and estimated number of packets and delivery time for 
+transfer. This information is displayed to recipient after first packet
+of file has been received. File reception must be enabled enabled.
+
+User can control global file reception by setting boolean `file_saving`
+to `True`.
+   `/store {on,off}` enables/disables file reception for all contacts
+   `/store on alice@jabber.org` enables file reception for just Alice
+
+By default boolean setting `a_close_f_recv` is True. This means file 
+reception for Alice is closed automatically after file has been 
+received. When the variable is false, file storage will remain open 
+until user enters
+    `/store off alice@jabber.org` or
+    `/store off`
+
+During trickle connection, messages and files can be cancelled with 
+commands `/cm` and `/cf`. Already sent data is out of control of user. 
+Rx.py will discard received data when it receives cancel packet / new 
+message/file, but this is a convenience feature, NOT a security feature.
+Sender-based control is snake oil: Nothing prevents receiver from 
+modifying their Rx.py to show/log partially transmitted data. The only 
+solution to this would be to offer closed source version of TFC, which 
+would defeat all security FOSS software is designed to offer.
+
+Since the base64 encoding of transmitted files depends on TxM of 
+contact, a frenemy could still send malware to user's RxM. Thus, the 
+entire manual decoding feature was removed. File is no longer generated
+with subprocess. This prevents shell injection with custom file names 
+that would have otherwise become possible.
+
+File data during trickle connection is loaded from separate queue that 
+has lower priority than message queue. This means that users can still 
+exchange messages during file transmission: file data is output to 
+contact when there are no messages to output. File data is 
+indistinguishable from messages to NH, IM client, IM server and any 
+adversary who might observe data from these systems. During trickle 
+connection, it is extremely hard to determine whether user is sending 
+noise data, messages or files. No guarantees can unfortunately be made. 
+Timing attacks are prone to side channel attacks anywhere from 
+NH/smartphone microphone to user moving the mouse on NH. Python is also 
+a high level language, which has it's own problems.
+
+
+#####Command line arguments
+
+Added arguments for Tx.py, Rx.py and NH.py to control many settings from
+command line. View arguments by launching program with `-h` or `--help`
+flag.
+
+
+#####Hard coded packet length
+
+Packet length was hard coded to 254 to ensure everyone uses same value,
+and to minimize chance for errors when sending encrypted commands.
+
+#####Unittesting
+
+Wrote unittests for Tx.py, Rx.py and NH.py to reduce the amount of bugs.
+Created custom error classes for some functions for this purpose as 
+well. Unittesting is a work in progress, so while TFC is more stable 
+than ever, no guarantees are made.
+
+
+#####New startup banner animation
+
+I want to thank Tom Wallroth for his awesome work. I had so much fun 
+editing his project to fit print_banner(). I'll leave the details of 
+style as a surprise, check it out.
+
+
+#####Made edits to installer
+
+Installer now uses SHA256 instead of SHA512. As collision resistance 
+against quantum computers is still 128 bits. The reason for this was 
+simplified import of file hashes when making changes.
+
+Even more authentication was added with Trust-on-first-use (that being 
+me) hashes for most downloaded libraries (PIP has no authentication). 
+Provided that you can verify the setup.py's authenticity, you can detect
+MITM against crypto library downloads.
+
+Added installation configuration for HWRNG Pi that TxM connects to over 
+SSH. Ensured support for *buntu 16.04 OS and fixed issues with 
+Lubuntu/Xubuntu in previous versions. Dropped NH support for Fedora and 
+OpenSUSE and added it to Raspbian Jessie. Ensured NH configuration works
+with latest release of Tails (2.2.1).
+
+Changed installer naming style, instead of `tfcOTPinstaller.py`, it's 
+just `setup.py` (run it as sudo).
+
+
+Legacy
+------
+
+###TFC 0.5.5 | Update log
+
+####Whitepaper
+
+* Updated abstract
+
+* Changed CEV description, added proof of security for cascading cipher 
+configuration
+
+* Added description of HMAC-SHA2-512 and SHA3-512 MAC
+
+* Upgraded network flow graph and attack graph
+
+* Updated key generation chapter
+
+####Manual
+
+* Updated abstract
+
+* Updated software settings
+
+* Updated software screenshots
+
+* Added URL source that helps user to connect Pidgin to Tor hidden 
+service (XMPP server)
+
+####CEV
+
+#####Security
+
+* Upgraded all hashes from Keccak-256 to Keccak-512.
+
+* Upgraded Keccak-CTR PRF from 256-bits to 512-bits.
+
+* Upgraded Keccak-CTR key length from 256-bits to 512-bits.
+
+* Upgraded cyclic hashing of keys to also use Keccak-512: This should 
+  ensure keys stay secure over time.
+
+* XSalsa20, Twofish-CTR and AES-GCM use only 256 first bits from 512-bit
+keys.
+
+* Added SHA2-512 HMAC and SHA3-512 MAC (Keccak). These two MACs are 
+concatenated to the cascaded ciphertext and GMAC, and are independently 
+verified using a constant time function. All three MACs need to be 
+correct before the decryption takes place.
+
+SHA-3 is immune against length extension attacks, thus the nested HMAC 
+construction is not needed. However, according to paper* by Mostafa Taha
+and Patrick Schaumont, the optimal length of Keccak MAC-key is as close 
+to (2 * rate - 1) as possible but not over the value. In the case of 
+Keccak-512, the optimal key size is
+
+    (2 * 576 - 1) = 1151 bits ~ 143 bytes (1144 bits).
+
+*http://rijndael.ece.vt.edu/schaum/papers/2013hosta.pdf
+
+* Added self-test functions for both MAC algorithms.
+
+* Upgraded key generation process:
+
+    1. Sampling speed is now set to 2000Hz: it no longer depends on RPi
+    clock speed.
+
+    2. getEntropy now works without KeyboardInterrupt: Program now loads
+1 500 000 samples over the period of ~15 minutes and exists.
+
+    3. Changed key generation process (pseudo-code):
+
+old construction:
+
+    entropy = (VN(VN(HWRNG samples))) ⊕ /dev/(u)random
+                    
+    Keccak256(common kb-entropy input + entropy)
+        > independent 256-bit key (Keccak-CTR)
+        > independent 256-bit key (XSalsa20)
+        > independent 256-bit key (Twofish-CTR)
+        > independent 256-bit key (AES(GCM))
+
+As Von Neumann whitening requires HWRNG sampling to be a Bernoulli 
+process, it was requested a single layer of compression with hash 
+function would be added between them. For faeces and jollies, added two,
+plus a third VN whitening pass. New construction:
+
+    entropy = 
+    (VN(Keccak512'(VN(Keccak512'(VN(HWRNG samples)))))) ⊕ /dev/(u)random
+    
+    Keccak512(kb1 + entropy) > independent 512-bit key (Keccak-CTR)
+    Keccak512(kb2 + entropy) > independent 512-bit key (XSalsa20)
+    Keccak512(kb3 + entropy) > independent 512-bit key (Twofish-CTR)
+    Keccak512(kb4 + entropy) > independent 512-bit key (AES(GCM))
+    
+    Keccak512(kb5 + entropy) > independent 512-bit key (HMAC-SHA2-512)
+    Keccak512(kb6 + entropy) > independent 512-bit key (SHA3-512-MAC #1)
+    Keccak512(kb7 + entropy) > independent 512-bit key (SHA3-512-MAC #2)
+    Keccak512(kb8 + entropy) > independent 512-bit key (SHA3-512-MAC #3)
+
+where
+    `kb1..8` is a separate input by user from keyboard.
+
+    The Keccak512' takes 1024 bits in and outputs 512 bits. This ensures
+    entropy of input is larger than output, unless HWRNG produces very 
+    bad entropy (4 bits / byte or less)).
+
+
+#####Usability
+
+* Added feature to launch tfcInstaller.py from Tx.py or Rx.py during 
+local testing if lack of dependencies causes the first crypto library 
+(XSalsa20) to causer import error.
+
+* Added option to Rx.py to print Noise packets / commands. This helps 
+debugging if user is unsure why incoming packets are not displayed.
+
+* Removed deskew.c and integrated VN-whitening to genKey.py
+
+* Added prompt to overwrite keys that already exist.
+
+####OTP
+
+#####Security
+
+* Added missing Keccak self-test function to startup self-test routine.
+
+####Stability
+
+* Removed unnecessary padding of one-time MAC
+
+* Added error handling and message when Rx.py runs out of keyfile.
+
+* Fixed issue where Tx.py not in local_testing mode aborted rx-side 
+keyfile change if keyfile was not also on TxM side folder.
+
+####Usability
+
+* Added toBytes C program (by G. Vazzana) that speeds up keyfile 
+conversion.
+
+####Common updates
+
+#####Security
+* Replaced KeccakError class and error raise with with graceful exits.
+
+* Fixed metadata leak in constant transmission mode: When sending long 
+packets, between each packet only one command packet would be sent with 
+probability of 1/2. This made detection of long packets possible with 
+statistical analysis. Tx.py now sends random amount of command packets 
+between each packet of long message.
+
+#####Auditability 
+
+* Clarified docstrings.
+
+* Changed software to only import what is needed from modules.
+
+* Edited white space, exterminated typos, renamed variables, rewrote 
+functions etc.
+
+* Changed `rx.local.e` filename globally to `me.local.e`. This allowed 
+  significantly cleaner code in genKey.py.
+
+* Changed references in documentation and variables from `xmpp` to 
+`account`.
+
+#####Stability
+
+* Keyfile rotation, overwriting, message encryption and keyID increase 
+is now handled using a thread. KeyboardInterrupts etc. no longer cause 
+errors in writing of key IDs and keys themselves.
+
+* Fixed issue where generated keys were not moved to instructive 
+folders.
+
+* Fixed issue where existence of keys to be overwritten is not checked 
+from instructive folders.
+
+* Fixed display of `me.` header in nick change command.
+
+* Fixed issue where temporary files were not removed after keyfile 
+generation.
+
+* Removed installation of Secure-Delete as isn't needed to run shred.
+
+* Added serial exception handling to Tx.py and Rx.py
+
+* Fixed issue where `,` caused problems with CSV files.
+
+* Fixed issue where illegal nick during contact creation was accepted.
+
+* Fixed issue where Tx.py did not remove temporary file if it was empty.
+
+#####Usability
+    
+* Added animated banner for TFC name and boolean setting `print_banner`
+to disable it.
+
+* Simplified self-test and key generation UI with acknowledgements that 
+are printed to same line after task is complete.
+
+* Added a boolean option to genKey.py to disable prompt to create 
+triplet from key.
+
+* Added command `/store {on,off}` for Tx.py that allows user to enable 
+file reception on RxM. The command is encrypted. Rx.py lets the user 
+know if file reception was (already) enabled / disabled.
+
+* Tx.py now shows useful printed commands when `clear_input_screen`is 
+set `True`. User just needs to press `<enter>` to continue.
+
+---
+
+###TFC 0.5.4 Hotfix
+
+####Security
+
+* Fixed metadata leak where 138 or 139 char long messages were padded to
+280 chars. Added check and graceful exit for padding function to ensure
+leaks will no longer happen.
+
+####Stability
+
+* Fixed crashes with long messages, files and multiple commands with bad
+parameters, rewrote contact selection functions. Fixed sliced logfile 
+names. Fixed notification for locally received messages being discarded
+not showing when it should and vice versa. 
+---
+
+###TFC 0.5.4 update log
+
+####Documentation
+
+#####Whitepaper
+
+* New pictures for chapter providing background.
+
+* Added more detailed analysis on leaks.
+
+* Added circuit for data diode with the flip flop circuit.
+
+* Added picture of data diode with the circuit.
+
+* Added TFC CEV properties to abstract
+
+* Added Added CEV to chapter on ciphers and self audit.
+
+#####Manual
+
+* Upgraded according to updates on software.
+
+####Software
+
+#####Common
+
+######Security
+
+* Updated Keccak library from 2.0 to 3.0 which has new padding scheme.
+
+* Every function now uses isistance() input type validation.
+
+* Every safety-critical error now causes a descriptive graceful exit.
+
+######Auditability
+
+* Added docstrings for most functions with descriptions on functionality
+and parameters.
+                
+* Improved structure and readability of source code in general, removed
+typos etc.
+
+#####Tx.py 
+
+######Security
+
+#####Common
+
+* Added threads that send constant stream of noise commands and messages
+randomly (1:1 ratio) to hide metadata about when communication or 
+command sending is actually taking place. The feature will exhaust OTP 
+keys rapidly so use of CEV version is recommended. Some XMPP servers 
+might ban users for 'spamming', so using low repeat rate is recommended.
+
+* `RandomSleep` variable also affects the constant transmission setting.
+
+* For now, paste mode, contact changing and multicasting of messages are
+disabled during constant transmission to protect users against timing 
+attacks against the system.
+
+#####CEV
+
+* Added self-test functions for Keccak hash function, Keccak CTR, 
+XSalsa20, Twofish CTR and AES-GCM
+
+* Fixed binascii.hex() NameError in cases where import of 
+Crypto.Random.random fails: AES-GCM nonce (512 bits) is now generated 
+using Kernel CSPRNG (/dev/urandom).
+
+* Removed code included in library of Twofish and Salsa20 encryption 
+functions.
+
+* Added double assertion for Twofish CTR that checks each IV used was 
+unique.
+
+* Changed Twofish IV generation from XORing nonce with hash of counter 
+to XORing nonce with zfilled counter which is closer to standard.
+
+
+#####OTP
+
+* Added self test functions for Keccak hash funcion, one-time pad and 
+one-time MAC funtion.
+
+* Fixed an infinitesimally unlikely vulnerability where after reducing 
+int('one time key') % M521, either of the MAC keys would be zero and 
+thus vulnerable. In the event this would occur (probability = 2/2^521), 
+Tx.py will now exit.
+
+* When changing keys, checks that keys have been shredded and new 
+keyfile is in place before reporting on successful key change.
+
+####Stability
+
+* Defined proper values for packet max and min size to prevent errors.
+
+####Auditability
+
+* Fixed the confusing xmpp variable to always mean the XMPP-address, 
+without tx. prefixes.
+
+* Improved code structure significantly: main loop is now much shorter 
+and functions are more autonomic.
+
+####Usability
+
+#####Common
+
+######Commands
+
+* `/group rm` without specified XMPP-addresses now overwrites and 
+deletes group file.
+
+* `/group <group name>` now shows specified group members.
+
+* `/msg <group name>` is used to select group.
+
+* `/group add <group name> <xmpp>` now asks to create new group if not 
+one already exists.
+
+* `/store list`command now asks RxM to display list of tmp files it has.
+
+* `/about`provides clickable URLs (for local testing as TCB has no 
+network connectivity.)
+
+######Others
+
+* User can now select contact by typing the recipient XMPP to contact 
+selection menu, tab-complete supported.
+                        
+* Automatically removes placement instruction for all tx.xmpp.e files.
+
+* Pressing `<Enter>` instead of giving nick now parses the name side 
+from XMPP-address and capitalizes it.
+
+####Rx.py 
+
+#####Security
+
+######Common
+
+* Added self-test functions for Keccak hash function, Keccak-CTR 
+XSalsa20, Twofish CTR and AES-GCM cascading crypto
+
+* Fixed failure to create proper log on replayed packets.	
+
+######CEV
+
+* Changed Twofish IV generation from XORing nonce with hash of counter 
+to XORing nonce with zfilled counter which is closer to standard.
+
+* Removed code included in library of Twofish and Salsa20 encryption 
+functions.
+
+* Added double assertion for Twofish CTR that checks each IV used was 
+unique.
+
+* Added an option to manually accept packets with sudden large increase
+in keyID to prevent crashing Rx.py with DoS attack. When rejected, Rx.py
+makes an automatic event log to `syslog.tfc`. User can also set the 
+value of how large difference is required to trigger this. For constant 
+transmission mode, this should be disabled.
+
+######OTP
+
+* Added self test functions for Keccak hash funcion, one-time pad, 
+one-time MAC and constant time MAC comparison function.
+
+#####Stability
+
+######Common
+
+* Fixed crash where missing keyfile `rx.xmpp.e` causes error in key ID 
+loading.
+            
+* Added clean exit when sending KeyboardInterrupt during contact nick 
+input.
+                    
+* Changed UnboudLocalError to graceful exit when there is no me.xmpp.e
+file for message sent by Tx.py.
+                
+* Fixed issue where malformed base64 padding caused TypeError and crash.
+Tampering event is now created.
+
+* Fixed issue where missing keyfile `rx.xmpp.e` caused get_key_id() to 
+unnecessarily gracefully exit Rx.py.  
+
+* Rx.py now prints a warning when it can't find keyfile or key ID in 
+`rxc.tfc`.
+
+* Removed double warning from MAC failure.
+
+* Fixed whitespace after time stamp in `syslog.tfc`.
+
+######CEV
+
+* Fixed issue where MAC fail crashes on Twofish input parameter type 
+error.
+
+#####Auditability
+
+* Moved handling of encrypted commands to a function reducing the length
+of main loop.
+
+#####Usability
+
+######Common
+
+* Warn about missing keyfile pair. Automatically removes placement 
+instruction for all `me.xmpp.e` and `rx.xmpp.e`files.
+
+* Pressing `<Enter>` instead of giving nick now parses the name side 
+from XMPP-address and capitalizes it.
+
+* Swapped Nick storing and loading from `rx.xmpp.e` to `me.xmpp.e` so 
+user can store the contact's nickname before receiving the `rx.xmpp.e` 
+PSK: The latter keyfile will be added automatically to `rxc.tfc`.
+
+* Rx.py now reports on encoded files not yet stored when file is 
+rejected or improper tmp file name is provided. (User can query Rx.py 
+for list of peding tmp files with command `/store list`.)
+
+* Automatically removes placement instruction for all `me.xmpp.e` and 
+`rx.xmpp.e` keyfiles.
+
+######CEV
+
+* Hides noise messages / commands sent by Tx.py programs automatically.
+
+######OTP
+
+* Fixed issue in Rx.py OTP where maliciously crafted packet with high 
+keyID causes an OverflowError and crash.           
+
+####NH.py
+
+#####Usability
+
+* NH.py now let's the user know which account TFC uses to send messages.
+User can change the account by dragging it as the topmost account in 
+'Manage Accounts' section in Pidgin.
+             
+####genKey.py
+    
+#####Security
+
+######OTP
+* Automatically analyses whitened entropy with Ent and does graceful 
+exit if obtained key data does not have high enough enough entropy 
+(7.85 bits / byte by default)
+
+######CEV
+* Increased sampling time from 30000 to 50000.
+
+#####Usability
+
+* genKey.py now takes parameters [FLAG] [CONTACT_XMPP] [USER_XMPP]
+
+* if user specifies both XMPP-addresses, genKey.py generates a triplet 
+of key for both TxM and RxM of user and RxM of contact.
+
+* If user does not specify one or either, genKey.py asks user to input 
+them manually (interactive) mode.
+
+* When key generation generates one key or triplet: `tx.xmpp.e` is given 
+instruction and moved to folder `move_to_TxM` unless Tx.py exists in 
+same directory as genKey.py.
+
+* `me.xmpp.e` is given instruction and moved to folder `move_to_RxM`
+unless Rx.py exists in same directory as genKey.py.
+
+* `rx.xmpp.e` is given instruction and it is moved to folder
+`contact_keys? .
+                
+* Tx.py and Rx.py automatically remove instructions from file names,
+user does not have to do that.
+
+* Giving the output file name `l` or `{,tx.,rx.}local{,.e}` now asks
+if user wants to generate `tx.local.e` and `rx.local.e` files as a pair.
+
+    -`tx.local.e` is given instruction and moved to fpöder `move_to_TxM`
+unless Tx.py exists in same directory as genKey.py.
+
+    -`rx.local.e` is given instruction and moved to fpöder `move_to_RxM`
+unless Rx.py exists in same directory as genKey.py.
+
+* Initilizing software with command 'python genkey [FLAG] 'l'
+or `{,tx.,rx.}local{,.e}` also switches to local.
+
+* Setting boolean `instructions`to `False`in genKey.py disables 
+generation of all instructions.
+
+####tfc{CEV,OTP}installer.py
+
+#####Security
+
+* Installer is now provided with pre-installed SHA512 hashes of latest 
+version that are used to verify integrity of files.
+
+* Created an RSA public key to sign the installer files, the public key
+is available at
+
+    https://cs.helsinki.fi/u/oottela/TFC-pub.key
+    https://pgp.mit.edu/pks/lookup?op=get&search=0x4064F05A4D17DE97
+
+* Since exfiltration of private signing key is a serious issue, this
+requires some transparencey:
+
+     1. The private key is handled only in unidirectionally separated
+     TCB, protected with cascading crypto and undisclosed tricks.
+
+     2. Installers to be signed are moved via data diode to RxM-like
+     environment, from which the signature is read as a QR-code before
+     it's decoded and uploaded to GitHub.
+                    
+    This will slow down the rate at which updates are publised
+    excluding cases where a vulnerability has been found.
+
+    Unfortunately, there is NO high assurance way for user to verify 
+    TLS-MITM didn't take place and that a nation state adversary didn't 
+    change the public signing key on fly to one the private pair of 
+    which was used to sign tampered files.
+
+#####Auditability
+
+* Created functions for each installation subroutine.
+
+#####Usability
+
+* Improved instructions that are provided.
+
+###TFC 0.4.13 update log
+
+* Added separate exit_with_message() function
+
+* Expaneded group management help codes
+
+
+###TFC 0.4.11 update log
+
+* Split into TFC-CEV and TFC-OTP
+
+
+###TFC 0.4.10 update log
+
+* file-transfer
+
+* OTP: One-time MACs
+
+* Multicasting of messages
+
+* Local testing
+
+* Help menu scales to terminal size
+
+* Attempt to relocate printable strings for easier translation
+
+
+###TFC 0.4.7 update log
+
+* Remove need to run TFC as superuser
+
+* Evaluate OTP keyfiles with DieHarder batter of tests
+
+* Combine TN.py and NR.py to NH.py
+
+###TFC 0.4.6 update log
+
+* UTF-8 encoding, OTP with XOR over binary data over modulo-arithmetics
+and printable ASCII
+
+* Long messages with multiple packets
+
+* Improved keygen
+
+###TFC 0.4.5 update log
+
+* Create installer
+
+* user manual
+
+* Swap OTP-keyfile with `/newkf`
+
+###TFC 0.4.4 Hotfix
+
+* Forward secrecy by overwriting of OTP keys after use.
+
+###TFC 0.4.4 update log
+
+* OTP encrypted Keccak MACs
+
+###TFC 0.4.3 update log
+
+* Counter for remaining messages
+
+###TFC 0.4.2 update log
+
+* ASCII OTP + OTP-encrypted CRC32 signature*
+
+*In retrospect this home-brew implementation was horrible but then 
+again, I had only started with crypto and didn't know what a MAC was.
+
+-------------------------------------------------------------------------------------------------
+
+Logged messages are padded and unless exported with command `/export`, 
+they are viewed through TFC with command `/history`.
