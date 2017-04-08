@@ -6,9 +6,7 @@ TFC is the first messaging tool designed to be run in hardware configuration tha
 
 [Threat model](https://github.com/maqp/tfc/wiki/Threat-model)<br>
 [FAQ](https://github.com/maqp/tfc/wiki/FAQ)<br>
-
-In depth<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Security design](https://github.com/maqp/tfc/wiki/Security-design)<br>
+[Security design](https://github.com/maqp/tfc/wiki/Security-design)<br>
 
 Hardware<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Hardware configurations](https://github.com/maqp/tfc/wiki/Hardware-configurations)<br>
