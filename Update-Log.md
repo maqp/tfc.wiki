@@ -1,3 +1,246 @@
+
+### TFC 0.17.04 Update log
+
+Code quality
+
+    * Rewritten in Python3: 3.6 for TCBs, 3.5 for NH because Tails 3 ships with it
+       and because some modules such as dbus have not yet been updated for 3.6.
+
+    * Split huge files to clean modules; This greatly reduces duplicate code. Some functions for
+       NH.py were duplicated to avoid the need to install crypto modules on NH's virtual env.
+
+    * As requested, TFC now features PEP484 type annotations for mypy static type checker.
+
+    * Enabled Travis CI and unittest coverage report.
+
+    * NH-side now has much clearer abstraction that makes writing plugins for other IM clients with IPC/sockets much easier.
+
+
+Crypto / Security
+
+    * TxM/RxM are Python 3.6 only as the version allows explicit use of os.getrandom that always
+       blocks when entropy of the kernel CSPRNG has less than 128 bits of entropy. This happens
+       for example during start of Live distros. As the 128 bits is kind if low, TFC startup
+       routine now waits for /proc/sys/kernel/random/entropy_avail to have at least 512 bits
+       of entropy before continuing. All this combined with the modernisation of kernel CSPRNG
+       in verion 4.8 of kernel to use ChaCha20 among other things, means HWRNG can safely be deprecated.
+
+    * As PyNaCl library finally includes getter for shared secret, a separate fork of the library
+        is no longer needed.
+
+    * As requested, PBKDF2-HMAC-SHA256 was replaced with state of the art Argon2 key-derivation function.
+       The used version is Argon2i as it is designed against local attacks.
+
+      There are two configurations for Argon2 parameters depending on use case:
+
+        TxM/RxM persistent database encryption
+            h - Number of threads in CPU
+            m - Amount of available RAM during creation of master password (at least 128MB as failsafe)
+            x - Number of round starts at 1 and is doubled for every test of key derivation under 3 seconds.
+
+            (Resource requirements are reduced by 50% during local testing to allow simultaneous login on TxM/RxM.
+             This is fine because local testing is not intended for secure use).
+
+        PSK password protection
+            h - 1 as number of threads on recipient's system is unknown
+            m - 128MB as amount of RAM on recipient's system is unknown
+            x - 16 to so that derivation is slow even on faster systems.
+                 SBCs like Raspberry Pi will suffer but the inconvenience
+                 is a one-time thing (assuming user makes no typos 
+                 when entering the password).
+
+    * Hash ratchet now uses a hash chain construction built from SHA3-256, Blake2s and SHA256.
+       The construction provides pre-image resistance and unpredictability as long as one of
+       the hash function implementations is not compromised. All libraries are built in to
+       Python 3.6.
+
+    * Fingerprints of public keys are now domain separated with the X25519 shared secret.
+       This prevents deanonymization of clients by cross-correlating public key delivered
+       over network (e.g. when no OTR is used or when it's defeated by compromising NH) 
+       with fingeprint compared over off-band channel that may not be anonymous and/or encrypted.
+
+
+Hardware design
+
+    * Major switch in NH and data diode design takes advantage of full-duplex capability of serial
+       interface meaning NH will only need one interface, but data diode designs will need to change
+       accordingly. This lowers the price of endpoint setup by ~$15..25. It also streamlines
+       NH-side code a great deal as auto-configuration of interface directions is no longer needed.
+
+    * New data diode design by Sancho_P uses USB-to-TTL adapters and Avago HCPL-7723 optocouplers
+        that raises speed from 19 200 bauds to 1-2 million bauds, requires less components, very
+        small amount of soldering and no batteries or external power supplies.
+
+                                                 Kudos!
+
+
+Stability
+
+    * As requested, any amount of errors Reed-Solomon corrects now raise a warning about possible
+       serial/data diode failure so users can detect and prevent problems before they become
+       unrecoverable.
+
+    * Sent group messages now include the Unix timestamp of the time assembly packet creation started.
+       This is a simple yet robust replacement to previous approach where a counter was used to determine
+       when all copies of group message had been received locally. Any unreceived packet would have caused
+       the counter to desynchronize creating issues in displaying the sent message on RxM. From now on,
+       RxM will display the first message it receives as the one sent to group and show only one of those
+       messages. The timestamp is not secret and since it's global, things like time zone of sender is not
+       revealed.
+
+    * Fixed bad screen reset design where if window change packet was dropped during transmission, cue for
+       active window on TxM would indicate that new window will get reset but in fact it would be the old
+       one still active on RxM. Reset commands now include UID of window to reset.
+
+    * NH and RxM now run a separate receiver process that does not handle Reed-Solomon decoding. Serial
+       interface's timeout was removed and inter-byte timeout now operates on external clock based on Python3's
+       time.monotonic() that ignores clock jumps. This allows much more reliable reception of data with
+       very tight inter-packet delays (that for the first time scale for very small baudrate settings such as
+       50..1200 that highest assurance data diodes based on LED-phototransistors / optoforks require).
+
+
+Usability
+
+    * New VT100 control-code based user interface is much more intuitive to use.
+
+    * Switched to Signal style base-10 fingerprints: The main issue with previously used
+       hexadecimals was that '3', 'b', 'c', 'd' and 'e' are pronounced very similarly in
+       at least the English language.
+
+    * Removed manual public key import feature: In the event fingerprints do not match
+       it's better users exchange PSKs than risk MITM in either channel when they are
+       clearly being targeted.
+
+    * Redesigned message output: TxM now always runs two processes. One reads input from
+       user, another outputs messages from queues. This means that when trickle connection
+       is disabled, different packets are being output based on their priority: Commands
+       have highest priority, followed by messages and finally files, that usually take
+       long time to transfer. This comes at the cost of losing the multi-line paste mode.
+       Trickle or no-trickle, messages/files for active contact/group are cancelled with
+        /cm
+        /cf
+
+    * Contacts are now added from interactive wizard that is launched with command
+        /add
+
+    * User can view on-going Pidgin-side file transmissions from file window with command
+        /fw
+
+    * RxM notifications now display to which group window contact sent message.
+
+    * Completely new way to send encrypted files with TFC. Use the file export command on TxM:
+        /fe
+
+        This encrypts file name and data with XSalsa20-Poly1305, outputs the ciphertext to NH that stores
+         it under name that constists of 32 random hex chars. Exported file can be sent to contact over
+         channel of user's choosing (email, cloud etc). The decryption key will be displayed on screen
+         and it must be sent over TFC manually to contacts receiving the file.
+
+      Recipient that receives the file with their NH, can issue file import command from TxM to NH:
+        /fi
+
+        This opens a file prompt on NH that allows user to select the encrypted file. NH will transmit the
+        file to RxM that prompts user to enter the decryption key, and after successful authentication and
+        decryption, file is stored on RxM. This obviously does not hide the fact that the user is sending
+        a file, but sometimes that is not a problem. The reason this is faster is because file doesn't have
+        to be encrypted in chunks, but also because there is no key rotation, database storage or similar.
+        It also handles errors much better because sender and receiver can redo the process independently
+        as many times with varying serial port speeds and error correction settings until ciphertext 
+        delivery over data diode succeeds.
+
+    * /names command now lists groups below contacts with wrapping member list. This deprecates following commands:
+        '/groups' 
+        '/group'
+
+    * Added commands that allows user to specify new master password for TxM or RxM from TxM:
+        /passwd tx
+        /passwd rx
+
+    * User can now view/export log of (n latest) messages of active recipient with commands
+        /history (n)
+        /export (n)
+
+    * Settings are now stored into an encrypted database. User can control settings on TxM/RxM with
+        /set <setting> <value>
+
+       Some settings only change when TFC is restarted; User is notified in such events. User must ensure
+        all computers receive new settings by making sure they display notifications, before restarting programs. 
+        Otherwise user must change settings back so that NH and/or RxM can again understand sender device. 
+        The major issue is that due to to encrypted settings database, if user enables/disables USB adapter and
+        does not have integrated or USB adapter available, they would be unable to send data to RxM. This is 
+        prevented by making RxM ask user to select between USB adapter and integrated interface at the beginning
+        of every session. It is annoying but can not be helped. Advanced users can comment out prompt trigger from 
+
+          src/common/db_settings.py (lines 108-110).
+
+    * Improved /help readability on narrow terminals.
+
+    * File data is now encoded using Ascii85 instead of Base64, meaning 5% increase in file transmission speed.
+
+    * Group management messages now display nicks of known contacts and accounts of unknown ones.
+
+    * Group management commands are displayed on active window after which they move into command window.
+
+    * Nicks are now unique identifiers and can be used during group commands, when removing contact etc.
+
+    * Removed noise packet logging. Logging excessive amounts of noise data just to hide metadata about
+       how much communication has taken place in total from an adversary who physically compromises
+       TxM is unlikely to offer meaningful protection. It is much more safe to not log any data in the
+       first place. Smaller log file size makes TFC more portable and easier to hide.
+
+
+Installing
+
+    * Installer is now a minimalistic shell script
+        
+        Type of installation is selected with argument (tcb, nhu, nht or lt)
+
+        The installer is run with one of the following one-liners that make authentication of installer with known GPG 
+        fingerprint easy. It also minimizes the race condition that would follow from manual installer authentication.
+
+        TxM/RxM on Ubuntu
+        gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
+
+        NH on Ubuntu
+        gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nhu
+
+        NH on Tails
+        gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nht
+
+        Local testing on ubuntu
+        gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
+
+        The trust chain works as follows: If the fingerprint in one-liner matches the one you know to be secure,
+        improted 4096-bit RSA public signature verification key will also be authentic. With authentic public key,
+        only install.sh with authentic digital signature is executed by the one-liner. The install.sh downloads
+        TFC files and checks their SHA256 hashes. Among these files are the requirements.txt and requirements-nh.txt
+        that contain pinned SHA512 hashes for dependencies downloaded over pip.
+
+        Installer creates virtual environments for Python3.6 (venv_tfc) and 3.5 (venv_nh) pip dependencies.
+        This avoids avoids littering the global Python environment.
+
+
+Databases
+
+    * Databases pad strings with unicode chars and encode the padded string using UTF-32. 
+       This ensures constant length fields regardless of used symbols. Each data type is
+       converted to constant length byte string in the most effective way that still has zero 
+       impact on security. This was actually done already in the previous version but the 
+       implementation was harder to evaluate as Python2 does not make clear distinction 
+       between bytes and (Unicode) strings. The encoding in previous version was UTF-8,
+       thus ciphertext length would vary when some field contained unicode chars that are 
+       encoded to longer strings.
+
+    * Split keys and hash ratchets into a separate keys-database managed by the sender
+       process. This ensures database IO of input process does not block sender process
+       and reveal use during trickle connection.
+
+    * Moved logging of packets to separate process. That way IO wait times when accessing 
+       the TxM logfile do not slow down sender_loop and reveal use during trickle connection.
+
+    * TxM side database now also stores file reception and notification settings that are displayed with '/names'.
+
+
 TFC 0.16.10 | Update log
 ------------------------
 
