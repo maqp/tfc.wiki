@@ -80,7 +80,7 @@ If fingerprint is correct, Receiver computer will receive necessary keys.
 PSK provides post-quantum security and is recommended in cases where users are able to meet. To choose the option, enter either `P` or  or `PSK` to the key exchange selection prompt
  and enter a password that you will deliver to contact through some secret channel (e.g. during / after key exchange meeting). The password should be strong to ensure attacker that is able to make a copy of the key key can not access the protected keys.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/1_psk.png?)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/1_psk_start.png)
 
 
 Next, select the directory for removable media to store the PSK in. Make sure the removable media is from sealed packaging.
