@@ -1,6 +1,6 @@
 ### 0. Prerequisites
 
-Refer to the article [hardware configurations](https://github.com/maqp/tfc/wiki/Hardware-configurations) for instructions on how to prep the hardware. Build the type of desired data diode and optionally the HWRNG.
+Refer to the article [hardware configurations](https://github.com/maqp/tfc/wiki/Hardware-configurations) for instructions on how to prepare the hardware and build the data diode.
 
 Refer to the article [Installation](https://github.com/maqp/tfc/wiki/Installation) for instructions on how to install TFC.
 
@@ -12,48 +12,36 @@ Use [this guide by The Intercept](https://theintercept.com/2015/07/14/communicat
 
 ### 2. Launch TFC on TxM, RxM and NH.
 
-TFC can be launched by double clicking `TFC` launcher on *buntu. On Rasbian, navigate into TFC installation folder and either run the program with e.g.
+TFC is launched from launchers that can be found form dash or menus under messaging.
 
-    ./Tx.py
-
-Or 
-
-    python Tx.py
-
-With local testing configurations on networked configuration, run either `TFC` or `TFC DD` launcher from the `tfc-localtest` directory. This launches all three main programs (and in the case of `TFC DD` also dd.py) using Terminator.
 
 ### 3. Enter and confirm master password
 
-The master password used in Tx.py and Rx.py protects all locally stored data including encryption keys, log files, contact lists and group data. Empty password is fine in the case FDE is used, using it regardless is highly recommended.
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/1.png)
+The master password used in Tx.py and Rx.py protects all locally stored data including encryption keys, log files, contact lists, group data and settings. Empty password is fine in the case FDE is used, using it regardless is highly recommended.
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/1_master_key.png)
 
-### 4. Enter master password to main menu
+### 4. Specify type of serial interface to use
 
-The master password must be entered to confirm user can log in.
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/2.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/2_TTL_conf.png)
+
 
 ### 5. Create local key
 
-If support for HWRNG was enabled in installer, choose whether to use it for local key generation.
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/3.png)
-
-If HWRNG is available over SSH, enter the SSH password to prompt.
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/4.png)
 
 To protect encrypted local key from NH, you can optionally bypass NH at this point
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/6.png)
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/nhbypass.png?)
 
-Next, enter the local key decryption key from TxM display to Rx.py. If you make a typo, you can press the `<up arrow>` to edit previously entered key.
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/7.png)
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/8.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/3_local_key_1.png)
 
-Enter the confirmation code from RxM display to Tx.py.
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/9.png)
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/10.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/4_nh_bypass_render.jpg)
 
-If NH was bypassed during local key delivery, remove the bypass now and press enter to continue.
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/11.png)
+Next, enter the local key decryption key from TxM display to Receiver program. If you make a typo, you can press the `<up arrow>` to edit previously entered key.
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/5_rxm_local_key.png)
+
+Enter the confirmation code from RxM display to Tx.py. If NH was bypassed during local key delivery, remove the bypass now and press enter to continue.
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/6_txm_localkey_complete.png)
+
 
 ### 6. Add new contact
 
@@ -61,73 +49,58 @@ The new contact wizard will prompt you for XMPP account of contact, your own XMP
 
 #### 6.1 ECDHE
 
-ECDHE key exchange is less secure but more convenient than pre-shared keys. To select ECDHE, type `E` or `ECDHE` to select it.
+Assuming contact initiates the key exchange, their public key will be displayed by Receiver program:
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/14.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/1_new_public_key.png)
 
-Next again, if HWRNG was available, select if it is used during key generation. Any password entered for local key generation will be remembered by TFC, otherwise it is prompted.
+ECDHE key exchange is less secure but more convenient than pre-shared keys. Enter contact's account, your account that is associated with
+contact's account, and select ECDHE key exchange by entering `E` or `ECDHE` as key exchange
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/15.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/2_x25519.png)
 
-When contact adds the user, their public key is sent to RxM and displayed by Rx.py:
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/16.png)
+Enter the public key of contact from Receiver computer. If you make a typo, you can press the `<up arrow>` to edit previously entered public key.
 
-Enter the public key of contact from Rx.py. If you make a typo, you can press the `<up arrow>` to edit previously entered public key.
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/3_import_pubkey.png)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/17.png)
+Confirm that the public key received over insecure Internet is the same as the one your contact sent to you, and not the one that was generated by a [man-in-the-middle](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) attacker. This is best done with [Signal by Open Whisper Systems](https://whispersystems.org/). First verify the two word short authentication string (SAS) to ensure no MITM attacker is present in the Signal call. Next, read and confirm the TFC public key fingerprint. Pay attention to the instructions on TxM: Each user must read their own public key, otherwise MITM present in Signal call is harder to detect, as the attacker only has to spoof the yes/no answer when users read the attacker's public key aloud and ask if it was authentic.
 
-Confirm that the public key received over insecure Internet is the same as the one your contact sent to you, and not the one that was generated by a [man-in-the-middle](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) attacker. This is best done with [Signal by Open Whisper Systems](https://whispersystems.org/). First verify the two word short authentication string (SAS) to ensure no MITM attacker is present in the Signal call. Next, read and confirm the TFC public key. Pay attention to the instructions on TxM: Each user must read their own public key, otherwise MITM present in Signal call is harder to detect, as the attacker only has to spoof the yes/no answer when users read the attacker's public key aloud and ask if it was authentic.
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/4_validate_fingerprint.png)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/18.png)
+If the public key was not correct, answer `n` or `no` to the prompt to abort key exchange. Consider trying again later or exchanging PSKs if attack persists.
 
-If the public key was not correct, answer `n` or `no` to the prompt. This indicates a man-in-the middle is present in either OTR encrypted Pidgin or Signal Call. If assurance by Signal is considered stronger, users can agree to type the correct hexadecimal public key to Tx.py manually. This key will come with a checksum and is trusted implicitly.
+If fingerprint is correct, Receiver computer will receive necessary keys.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/19.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/5_rxm_accepts.png)
 
-Whenever users have detected MITM in one channel, they should as soon as possible compare public keys face to face: public keys can be viewed with command `/pubkeys`.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/25.png?)
 
 #### 6.2 PSK
 
-PSK provides post-quantum security and is recommended in cases where users are able to meet. To choose the option, enter either `P` or  or `PSK` to the key exchange selection prompt.
+PSK provides post-quantum security and is recommended in cases where users are able to meet. To choose the option, enter either `P` or  or `PSK` to the key exchange selection prompt
+ and enter a password that you will deliver to contact through some secret channel (e.g. during / after key exchange meeting). The password should be strong to ensure attacker that is able to make a copy of the key key can not access the protected keys.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/26.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/1_psk.png)
 
-If HWRNG is available, choose if it will be used.
-
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/27.png)
-
-Next enter the password that you will deliver to contact through some secret channel (e.g. during / after key exchange meeting). The password should be strong to ensure attacker that is able to make a copy of the key key can not access the protected keys.
-
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/28.png)
 
 Next, select the directory for removable media to store the PSK in. Make sure the removable media is from sealed packaging.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/29.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/2_psk_store_prompt.png)
 
 After key exchange, select contact and insert the removable media of contact to your RxM. Open the prompt on RxM by giving Tx.py command `/psk`
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/30.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/3_psk_import_command.png)
 
 Navigate to the removable media on RxM and choose the PSK file.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/31.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/4_psk_import.png)
 
 Enter the password protecting the key (given to you by contact).
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/32.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/5_successful_import.png)
 
 As the warning instructs, physically destroy the transmission media to ensure no copies of key exist. This is crucial for forward secrecy to succeed.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/33.png)
-
-#### 6.3 Additional contacts
-
-Subsequent contacts can be added with command `/add`.
-
----
 
 ## 7. Commands
 
@@ -137,94 +110,87 @@ TFC is controlled by entering commands into message entry window of Tx.py.
 Display links to project home page and documentation.
 
 ### /add
-Add new contact and initialize key exchange. Depending on which parameters user gives with command Tx.py will interactively for the other ones:
-
-    /add alice@jabber.org alice ecdhe*     asks to use HWRNG (if avail.)
-    /add alice@jabber.org alice            also asks key exchange
-    /add alice@jabber.org                  also asks nickname 
-    /add                                   also asks account
-
-**Please note that you can't skip parameters!**
-Giving command
-    
-    /add alice@jabber.org ecdhe
-
-   assumes user wants to set nick as `ecdhe`, and asks for key exchange
-
-*Key exchange can be upper/lower case
-
-* `e` or `ecdhe` for Curve25519 elliptic curve Diffie-Hellman
-* `p` or `psk`   for pre-shared XSalsa20-Poly1305 keys.
-
+Add new contact and initialize contact creation and key exchange.
 
 ### /clear
 Clear screens on TxM, NH (when Trickle is disabled) and RxM.
 
 ### /cf
-Cancel file (trickle connection only).
+Cancel file.
 
 ### /cm
-Cancel multi-packet message (trickle connection only).
+Cancel multi-packet message.
 
-### /cmd
+### /cmd, '//'
 Display command tab on RxM.
 
 ### /exit
 Exit TFC on TxM, NH and RxM.
 
-### /export
-Export plaintext history on TxM/RxM for account or group. As this will write log files in plaintext to file, user must confirm the action by answering yes to the (y/n) question.
+### /export (n)
+Export (n most recent) plaintext messages on TxM/RxM for account or group. As this will write log files in plaintext to file, user must confirm the action by answering yes to the (y/n) question.
 
 ### /file
 Send file to contact or group.
 
+### /fe
+Compress, encrypt and export file from TxM. This can be used to move data from TxM to local RxM, or to send larger files to contacts over alternative methods. Decryption key should always be sent to contact over TFC.
+
+### /fi
+Upload file from NH to RxM and prompt for encryption key used during export.
+
+### /fingerprints
+Display public keys of user and contact on TxM.
+
+### /fw
+View active file transmissions from contacts.
+
 ### /help
 Display list of commands and descriptions.
 
-### /history
-Display log of sent messages on TxM and conversation log on RxM.
+### /history (n)
+Display log of (n most recent) messages sent from TxM / in RxM-side log.
 
 ### /localkey
 Reinitialize local key bootstrap procedure.
 
 ### /logging
 
-`/logging on` enables logging for active contact/group
+`/logging on` enables logging for active contact/group.
 
-`/logging off` disables logging for active contact/group
+`/logging off` disables logging for active contact/group.
 
-`/logging on all` enables logging for all contacts and groups
+`/logging on all` enables logging for all contacts and groups.
 
-`/logging off all` disables logging for all contacts and groups
+`/logging off all` disables logging for all contacts and groups.
 
 ### /msg
 
-`/msg Alice` selects contact with nick `Alice`
+`/msg Alice` selects contact with nick `Alice`.
 
-`/msg alice@jabber.org` selects contact with XMPP-account `alice@jabber.org`
+`/msg alice@jabber.org` selects contact with XMPP-account `alice@jabber.org`.
 
-`/msg myGroup` selects group `myGroup`
+`/msg myGroup` selects group `myGroup`.
 
 ### /names
-Displays list of contact XMPP-addresses, nicks, key exchange type and logging setting
+Displays list of contact XMPP-addresses, nicks, key exchange type and logging settings, plus groups their logging and notification settings plus list of group members.
 
 ### /nick
 `/nick Alice` changes nick of active contact `Alice`.
 
-### /paste
-Enables paste mode, to which user can enter or paste multi line messages. In this mode Enter button does not send messages. To send messages either press `Enter` followed by `CTRL + D` or press `CTRL + D` twice. To exit paste mode, press `CTRL + C`.
+### /passwd
+`/passwd tx` changes TxM master password.
+
+`/passwd rx` changes RxM master password.
 
 ### /psk
 Send encrypted command to RxM that opens a prompt for importing the PSK of contact.
-
-### /pubkeys
-Display public keys of user and contact on TxM.
 
 ### /reset
 Resets screens of TxM, NH and RxM, and erases the ephemeral message log for the active contact / group.
 
 ### /rm
-`/rm alice@jabber.org` removes the contact with associated XMPP-address.
+`/rm alice@jabber.org` removes the contact with associated XMPP-address. Contacts can also be removed by using the nick as selector.
 
 ### /store
 
@@ -239,23 +205,17 @@ Resets screens of TxM, NH and RxM, and erases the ephemeral message log for the 
 ### /unread
 displays list of windows for contacts and groups on RxM that have unread messages
 
-### /winpriv
+### /notify
 
-`/winpriv on` enables new message notification privacy for active contact/group
+`/notify on` enables new message notification privacy for active contact/group
 
-`/winpriv off` disables new message notification privacy for active contact/group
+`/notify off` disables new message notification privacy for active contact/group
 
-`/winpriv on all` enables new message notification privacy for all contacts and groups
+`/notify on all` enables new message notification privacy for all contacts and groups
 
-`/winpriv off all` disables new message notification privacy for all contacts and groups
+`/notify off all` disables new message notification privacy for all contacts and groups
 
-When the window notification privacy is enabled and a message is received to another window, it will not be printed temporarily, but instead a notification about receiving a message to that particular window is displayed.
-
-### /groups
-Lists available groups in TFC.
-
-### /group
-Lists members in active group.
+When the window notification is enabled and a message is received to another window, it will be displayed for a brief moment.
 
 `/group myGroup` lists members in group `myGroup`.
 
@@ -287,165 +247,12 @@ When group is removed, Tx.py of user if it should send a notification to existin
 
 ## 8. Settings
 
-The default value of setting is in parenthesis.
+Setting names, current and default values, and descriptions can be viewed with command
 
-### Tx.py
+    /settings
 
-##### l_ts ("%Y-%m-%d %H:%M:%S")
-This is the format of timestamp in logged messages. The format is explained in [Python documentation](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior)
+Settings can be changed with
 
-##### clear_input_screen (False)
-When set `True`, Tx.py will clear the screen after every command. In cases where command displayed by Tx.py itself, the program wait for user to press `Enter`.
+    /set <setting name> <setting value>
 
-##### nh_bypass_messages (True)
-When set `False`, the NH bypass messages during local key bootstrap process are not used.
-
-##### confirm_sent_files (True)
-When set `False`, Tx.py no longer asks for confirmation to send the packet after the transmission time is evaluated and displayed to user.
-
-##### disable_gui_dialog (False)
-When set `True`, the Tkinter GUI dialog window that pops up when file to send is loaded, or when directory for PSK must be specified is changed to tab-complete supported CLI prompt.
-
-##### double_space_exits (False)
-When set `True`, Tx.py will instead of clearing screens, send exit command to Rx.py and NH.py.
-
-##### trickle_connection (False)
-When set `True`, Tx.py will enable trickle connection for the selected group of contact.
-
-##### trickle_stat_delay (2.0)
-This value defines the static part of the constant time packet output. Do not edit this setting unless you know what you are doing.
-
-##### trickle_stat_delay (2.0)
-This value defines the random part of the constant time packet output. Do not edit this setting unless you know what you are doing.
-
-##### long_packet_rand_d (False)
-When set `True`, Tx.py will add long random delay to trickle connection or multi-packet transmissions. This helps in cases where XMPP server uses spam guard to limit user traffic.
-
-##### max_val_for_rand_d (10.0)
-Maximum value for long_packet_rand_d. The average length of additional delay is half of this value (5 seconds by default).
-
-##### txm_side_m_logging (False)
-When set `True`, enables TxM side logging for new contacts by default. The setting for each contact can be later changed with `/logging` command.
-
-##### log_noise_messages (False)
-When set `True`, noise packets sent to contact in trickle connection are also logged. The security benefit is adversary who physically compromises the computer can't learn from log file what percentage of communication was noise traffic. The convenience drawback is logfile will constantly grow during trickle connection. This not only takes more hardware space, but makes accessing actual content of logged file must slower.
-
-##### m_members_in_group (20)
-This integer value defines the maximum number of members in each group. This value can not be reduced for existing group database, only increased. Using large value on slow platform will slow down group management commands. The value must be same in Rx.py.
-
-##### m_number_of_groups (20)
-This integer value defines the maximum number of groups. This value can not be reduced for existing group database, only increased. Using large value on slow platform will slow down group management commands. The value must be same in Rx.py.
-
-##### m_number_of_accnts (20)
-This integer value defines the maximum number of contacts. This value can not be reduced for contact database, only increased. Using large value on slow platform will slow down any encrypted message, file and command sent by of Tx.py. The value must be same in Rx.py.
-
-##### local_testing_mode (False)
-When set `True`, this setting enables local testing mode for Tx.py. In practice, it will change the type of connection Tx.py uses to connect to NH.py from serial to [IPC](https://en.wikipedia.org/wiki/Inter-process_communication). The setting is handled by setup.py in normal use.
-
-##### data_diode_sockets (False) 
-When set `True`, this this setting changes sockets so that dd.py program can graphically display when messages are being delivered from Tx.py to NH.py
-
-##### serial_usb_adapter (True) 
-When set `False`, Tx.py will use integrated serial interface of TxM instead of a USB-to-serial adapter.
-
-##### serial_iface_speed (19200)
-This integer value defines the speed ([baudrate](https://en.wikipedia.org/wiki/Baud)) of Tx.py serial adapter. Using higher value might cause transmission errors if user uses a data diode. Must be same as NH.py and Rx.py.
-
-##### e_correction_ratio (5)
-This integer value defines the maximum number of byte errors / missing bytes in serial transmission from which TFC can recover from. Value must be the same in NH.py and Rx.py
-
-##### broadcom_gpio_port (4)
-When Tx.py is run natively on Raspberry Pi, this integer value defines the [Broadcom GPIO port](https://superpiboy.files.wordpress.com/2014/07/raspberry-pi-rev2-gpio-pinout.jpg) Tx.py samples HWRNG from.
-
-##### ssh_hwrng_sampling (False)
-When set `True`, Tx.py will depending on platform prompt user to use either native HWRNG, or attempt an SSH connection to hwrng.py on Raspberry Pi that can handle the sampling for Tx.py.
-
-##### hwrng_host ("192.168.1.2")
-When SSH connection is established to Raspberry Pi, this setting defines the IP-address of the Raspberry Pi. Setup.py automatically configures this IP for the Raspberry Pi, thus this setting probably doesn't need configuring.
-
-##### hwrng_user ("pi")
-During the SSH connection to Rasberry Pi, this is the user account of Raspbian OS. It needs to be changed only if user has selected custom user name.
-
-
-### NH.py
-
-##### t_fmt ("%m-%d / %H:%M:%S")
-This is the timestamp format of packets NH.py displayes it has relayed.
-
-##### show_curses_banner (True)
-When set `False`, NH.py no longer displays the animated curses banner during startup.
-
-##### local_testing_mode (False)
-When set `True`, this setting enables local testing mode for NH.py. In practice, it will change the type of connection NH.py uses to connect to Tx.py and Rx.py from serial to IPC. The setting is handled by setup.py in normal use.
-
-##### data_diode_sockets (False)
-When set `True`, this this setting changes sockets so that dd.py program can graphically display when messages are being delivered from between Tx.py and Rx.py.
-
-##### relay_to_im_client (False)
-When set `False`, NH.py stops relaying sent messages to Pidgin (useful for one-sided demo purposes especially when XMPP queue gets full).
-
-##### serial_iface_speed (19200)
-This integer value defines the speed ([baudrate](https://en.wikipedia.org/wiki/Baud)) of NH.py serial adapter. Using higher value might cause transmission errors if user uses a data diode. Must be same as Tx.py and Rx.py.
-
-##### e_correction_ratio (5)
-This integer value defines the maximum number of byte errors / missing bytes in serial transmission from which TFC can recover from. Value must be the same in Tx.py and Rx.py
-
-##### total_usb_adapters (2)
-This integer defines the number of USB-to-serial adapters used in NH; Some hardware still features integrated serial port that can be used together with single USB-to-serial adapter by setting the value to 2. If two integrated serial interfaces are present, setting can also be set to 0.
-
-
-### Rx.py
-
-##### l_ts ("%Y-%m-%d %H:%M:%S")
-This is the format of timestamp in logged messages. The format is explained in [Python documentation](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).
-
-##### l_message_incoming (True)
-When set `False`, Rx.py no longer displays when contact is sending a long message to user.
-
-##### disp_opsec_warning (True)
-When set `False`, no operational security warning about handling received files is displayed to user when a file is received.
-
-##### n_m_notify_privacy (True)
-This boolean setting defines the default privacy setting for "new message from contact". When set False, messages from new contacts will preview the message instead of just displaying a notification that a message was received from the contact. This setting can later be changed for each contact with `/winpriv` command.
-
-##### new_msg_notify_dur (1.0)
-This value defines the display duration of temporary notifications in Rx.py.
-
-##### disable_gui_dialog (False)
-When set `True`, the Tkinter GUI dialog window that pops up when PSK is to be imported is changed to tab-complete supported CLI prompt.
-
-##### store_file_default (False)
-This boolean setting defines the default setting for file saving for new contacts. When set `True`, all new contacts will have file reception enabled by default. (Note that `auto_disable_store` still overrides this setting if it's enabled). This setting can later be changed for each contact with `/store` command.
-
-##### store_copy_of_file (False)
-When set `True`, Rx.py will store a copy of file sent to contact.
-
-##### auto_disable_store (True)
-When set False, Rx.py will no longer disable file reception after each received file from the contact.
-
-##### rxm_side_m_logging (False)
-When set `True`, enables RxM side logging for new contacts by default. The setting for each contact can be later changed with `/logging` command.
-
-##### log_noise_messages (False)
-When set `True`, Rx.py will log every noise packet contacts with trickle connection send to it. This protects from attackers who physically compromises the end point from figuring out how much actual communication has taken place.
-
-##### m_members_in_group (20)
-This integer value defines the maximum number of members in each group. This value can not be reduced for existing group database, only increased. Using large value on slow platform will slow down group management commands. The value must be same in Tx.py.
-
-##### m_number_of_groups (20)
-This integer value defines the maximum number of groups. This value can not be reduced for existing group database, only increased. Using large value on slow platform will slow down group management commands. The value must be same in Tx.py.
-
-##### m_number_of_accnts (20)
-This integer value defines the maximum number of contacts. This value can not be reduced for contact database, only increased. Using large value on slow platform will slow down any encrypted message, file and command sent from NH.py. The value must be same in Tx.py.
-
-##### local_testing_mode (False)
-When set `True`, this setting enables local testing mode for Rx.py. In practice, it will change the type of connection Rx.py uses to connect to NH.py from serial to [IPC](https://en.wikipedia.org/wiki/Inter-process_communication). The setting is handled by setup.py in normal use.
-
-##### serial_usb_adapter (True) 
-When set `False`, Rx.py will use integrated serial interface of TxM instead of a USB-to-serial adapter.
-
-##### serial_iface_speed (19200)
-This integer value defines the speed ([baudrate](https://en.wikipedia.org/wiki/Baud)) of Rx.py serial adapter. Using higher value might cause transmission errors if user uses a data diode. Must be same as Tx.py and NH.py.
-
-##### e_correction_ratio (5)
-This integer value defines the maximum number of byte errors / missing bytes in serial transmission from which TFC can recover from. Value must be the same in Tx.py and NH.py
+Note that settings that affect serial interface require all TFC programs to be restarted. Make sure each command displays notification that settings will take effect on restart. Changing trickle_connection setting requires user to restart Transmitter program.
