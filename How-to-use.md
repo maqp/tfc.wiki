@@ -1,8 +1,6 @@
 ### 0. Prerequisites
 
-Refer to the article [hardware configurations](https://github.com/maqp/tfc/wiki/Hardware-configurations) for instructions on how to prepare the hardware and build the data diode.
-
-Refer to the article [Installation](https://github.com/maqp/tfc/wiki/Installation) for instructions on how to install TFC.
+Refer to the article [Installation](https://github.com/maqp/tfc/wiki/Installation) for instructions on how to prepare the hardware and how to install TFC.
 
 ### 1. Setup end-to-encrypted conversation between networked computers
 
