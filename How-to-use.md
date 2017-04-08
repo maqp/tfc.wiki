@@ -17,7 +17,7 @@ TFC is launched from launchers that can be found form dash or menus under messag
 
 ### 3. Enter and confirm master password
 
-The master password used in Tx.py and Rx.py protects all locally stored data including encryption keys, log files, contact lists, group data and settings. Empty password is fine in the case FDE is used, using it regardless is highly recommended.
+The master password used in Transmitter and Receiver programs protects all locally stored data including encryption keys, log files, contact lists, group data and settings. Empty password is fine in the case FDE is used, using it regardless is highly recommended.
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/1_master_key.png)
 
 ### 4. Specify type of serial interface to use
@@ -38,7 +38,7 @@ Next, enter the local key decryption key from TxM display to Receiver program. I
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/5_rxm_local_key.png)
 
-Enter the confirmation code from RxM display to Tx.py. If NH was bypassed during local key delivery, remove the bypass now and press enter to continue.
+Enter the confirmation code from RxM display to Transmitter program. If NH was bypassed during local key delivery, remove the bypass now and press enter to continue.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/6_txm_localkey_complete.png)
 
@@ -87,7 +87,7 @@ Next, select the directory for removable media to store the PSK in. Make sure th
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/2_psk_store_prompt.png)
 
-After key exchange, select contact and insert the removable media of contact to your RxM. Open the prompt on RxM by giving Tx.py command `/psk`
+After key exchange, select contact and insert the removable media of contact to your RxM. Open the prompt on RxM by giving Transmitter program command `/psk`
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/3_psk_import_command.png)
 
@@ -104,7 +104,7 @@ As the warning instructs, physically destroy the transmission media to ensure no
 
 ## 7. Commands
 
-TFC is controlled by entering commands into message entry window of Tx.py.
+TFC is controlled by entering commands into message entry window of Transmitter program.
 
 ### /about
 Display links to project home page and documentation.
@@ -225,23 +225,23 @@ When the window notification is enabled and a message is received to another win
 
 `/group create myGroup alice@jabber.org charlie@jabber.org` creates group `myGroup` on TxM/RxM with members listed in creation.
 
-When a new group is created, Tx.py will ask if an invitation will be sent to new members. The invite will contain a list of all members user added to group. All willing participants must manually create a group with same name. Any differences between group configurations will be displayed in invitation or group join notifications.
+When a new group is created, Transmitter program will ask if an invitation will be sent to new members. The invite will contain a list of all members user added to group. All willing participants must manually create a group with same name. Any differences between group configurations will be displayed in invitation or group join notifications.
 
 ### /group add
 
 `/group add myGroup david@jabber.org` adds the account to the group.
 
-When new member is added to existing group, Tx.py will ask if an invitation will be sent to existing members so that they can synchronize their groups. New members will receive an invitation as if new group was created.
+When new member is added to existing group, Transmitter program will ask if an invitation will be sent to existing members so that they can synchronize their groups. New members will receive an invitation as if new group was created.
 
 ### /group rm
 
 `/group rm myGroup david@jabber.org` removes the account from the group.
 
-When existing member(s) are removed from group, Tx.py will ask if user wants to send list of removed members to existing members. Removed members never receive notification about them being removed. What happens during removal is, Tx.py of user stops sending messages to that contact, and Rx.py of user stops displaying messages redirected by the contact to the group window. This does not prevent contact removed from group from sending private messages to user (this can be blocked by removing the contact from TFC and IM client).
+When existing member(s) are removed from group, Transmitter program will ask if user wants to send list of removed members to existing members. Removed members never receive notification about them being removed. What happens during removal is, Transmitter program of user stops sending messages to that contact, and Receiver program of user stops displaying messages redirected by the contact to the group window. This does not prevent contact removed from group from sending private messages to user (this can be blocked by removing the contact from TFC and IM client).
 
 `/group rm myGroup` removes group `myGroup`.
 
-When group is removed, Tx.py of user if it should send a notification to existing group members about leaving the group. If a contact sends the user a notification about leaving the group, they must themselves remove the contact from group to prevent the contact from secretly reading messages user sends to group. This can not be prevented as the encryption key is the same used for private messages. 
+When group is removed, Transmitter program of user if it should send a notification to existing group members about leaving the group. If a contact sends the user a notification about leaving the group, they must themselves remove the contact from group to prevent the contact from secretly reading messages user sends to group. This can not be prevented as the encryption key is the same used for private messages. 
 
 --
 
