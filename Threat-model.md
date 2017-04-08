@@ -27,7 +27,7 @@ If the transmitter computer (TxM) is compromised before or during setup, it can 
 
 ### 3. Compromise of receiver computer with 0-day exploit against serial interface drivers
 
-Excluding public keys, Rx.py authenticates all received packets using Poly1305-AES MACs. Despite best efforts, it's impossible to guarantee receiver computer (RxM) can not be infected by a sophisticated attacker, who in such case will have the capability to
+Excluding public keys, Receiver program authenticates all received packets using Poly1305-AES MACs. Despite best efforts, it's impossible to guarantee receiver computer (RxM) can not be infected by a sophisticated attacker, who in such case will have the capability to
 
 1. Destroy data: This is unavoidable because secure messaging requires the ability to receive data from network. Thus no platform will ever provably fix this issue.
 
