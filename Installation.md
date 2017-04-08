@@ -37,3 +37,14 @@ TxM/RxM and NH installations on Ubuntu require user to reboot the system so that
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/3_tcb_installed.png)
 
+The local testing installation creates four launchers
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/5_lt_dash.png)
+
+The TFC-LR and TFC-RL are for standard local testing with TxM, RxM and NH side programs.
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/6_LT-RL.png)
+
+The TFC-DD-LR and TFC-DD-RL run additional data diode socket simulators that display how data is carried between the devices.
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/7_LT-DD-RL.png)
