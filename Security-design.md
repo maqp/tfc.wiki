@@ -263,10 +263,10 @@ By enabling setting `long_packet_rand_d`, a wider range of random delay (loaded 
 ## Attacks against TFC
 
 ### TxM pre-compromise
-Compromise of TxM completely undermines the security of TFC. To protect the user, the setup.py can be authenticated with public key and signature setup.py downloads when it is started. User should not implicitely trust the downloaded public key. Instead, they must verify the fingerprint of the public key. If setup.py is authentic, it'll contain the pinned hashes of most downloaded library and TFC files. TFC automatically cuts all network connections as soon as all dependencies have been downloaded to minimize the window of opportunity to compromise the system. If user is targeted by a nation state during setup and TxM is compromised, **no security can be achieved**. This is the case for all secure communication tools that are obtained from network. The compromise can however be detected to limited extent: The amount of .pcap -data to audit is finite, and as TxM never knows what’s on the reception side of the data diode, the receiving end can be plugged into spectrum analyzers. These devices can see hidden signals, because no information is missed: the displayed output is the result of FFT calculations.
+Compromise of TxM completely undermines the security of TFC. To protect the user, the installer `install.sh` is authenticated with 4096-bit RSA signature the verification key of which is imported from key server based on pinned key fingeprint that is embedded to the one-liner. The installer automatically cuts all network connections as soon as all dependencies have been downloaded to minimize the window of opportunity to compromise the system. If user is targeted by a nation state during setup and TxM is compromised, **no security can be achieved**. This is the case for all secure communication tools that are obtained from network. The compromise can however be detected to limited extent: The amount of .pcap -data to audit is finite, and as TxM never knows what’s on the reception side of the data diode, the receiving end can be plugged into spectrum analyzers. These devices can see hidden signals, because no information is missed: the displayed output is the result of FFT calculations. Since optocouplers are not analogue, analyzing the output from optocoupler's Rx side should also reveal covert channels as any signal that turns the Tx-side LED on enough to activate Rx-side photo diode, will raise the Rx-side V_OUT to VCC (5V).
 
 ### RxM remote exploitation
-Even though Rx.py does it's best to drop invalid packets and authenticate all ciphertexts prior to decryption, the device has constant window of opportunity to be exploited by a carefully crafted packet. The malware delivered as payload might then show arbitrary messages. These messages are however very likely out of context, as there is no way for adversary to obtain knowledge about the content of plaintexts. Additionally, if the Bob's Rx.py showed forged messages and logging is enabled by both parties, the attack can be detected by cross-comparing TxM side log of Alice with RxM side log of Bob and vice versa. To detect malware that displays different messages than it logs, an extended audit stage -- where messages are either videotaped or observed in real time -- is needed.
+Even though Receiver program does it's best to drop invalid packets and authenticate all ciphertexts prior to decryption and handling, the device has constant window of opportunity to be exploited by a carefully crafted packet. The malware delivered as payload might then show arbitrary messages. These messages are however very likely out of context, as there is no way for adversary to obtain knowledge about the content of plaintexts. Additionally, if the Bob's Rx.py showed forged messages and logging is enabled by both parties, the attack can be detected by cross-comparing TxM side log of Alice with RxM side log of Bob and vice versa. To detect malware that displays different messages than it logs, an extended audit stage -- where messages are either videotaped or observed in real time -- is needed.
 
 ### RxM covert channel exfiltration
 In cases where RxM is exploited via serial interface, any covert channels (e.g. wireless, optical or mechanical) could be used to exfiltrate data from RxM. For example:
@@ -282,17 +282,16 @@ In cases where RxM is exploited via serial interface, any covert channels (e.g. 
 * USB HID devices could exfiltrate data from system ([Veres-Szentkirályi](https://techblog.vsza.hu/posts/Leaking_data_using_DIY_USB_HID_device.html))
 * USB cable could be used as an antenna to exfiltrate data ([USBee](https://thehackernews.com/2016/09/usbee-airgap-computer.html))
 * Monitor's LED indicator could exfiltrate data ([Sepetnitsky, Guri, Elovici](http://ieeexplore.ieee.org/document/6975588/))
+* HDD LEDs could exfiltrate the data by blinking ([LED-it-GO](https://arxiv.org/pdf/1702.06715.pdf))
 
 
 ### Shoulder surfing
-TFC allows users to quickly clear all screens by pressing space button twice, followed by enter. After this, messages can be returned with command `/msg <account>`. If user wishes to clear ephemeral message log, they can issue the command `/reset`. Finally user can enable the setting `double_space_exits` from Tx.py to enable panic exit functionality. With the setting on, command `/clear` can still be used to clear TFC screens.
+TFC allows users to quickly clear all screens by pressing space button twice, followed by enter. After this, messages can be returned with command `/msg <account>`. If user wishes to clear ephemeral message log, they can issue the command `/reset`. Finally user can enable the setting `double_space_exits` on Transmitter program to enable panic exit functionality. With the setting on, command `/clear` can still be used to clear TFC screens.
 
 Display clear/reset is disabled on NH and Pidgin during trickle connection because command needs to be transmitted in encrypted form to RxM to prevent NH from figuring out commands are being issued. During trickle connection, the command packet containing the clear command will depend on command packet queue length. Also depending on delay settings, it might take a while before the screen clearing command is delivered to RxM.
 
 ### Malicious file delivery
 TFC by default requires user to enable file reception for group/contact(s) with command `/store on`. Rx.py does it's best to show user what kind of packet is being delivered but this information is gentlemen's agreement and can trivially be spoofed by the sender. GNU/Linux offers robust security and requires user to manually execute the file, but zero days might still cause problems: Malware sent by frenemies can again, cause data loss or make Rx.py show arbitrary messages.
-
-Rx.py has setting `auto_disable_store` enabled by default. What this means is, each contact is allowed to send only one file before file reception is disabled. To deal with sender side transmission errors, file reception is not disabled if user cancels packet and sends another one. If user does not wish to receive the file they can reject received packets and ignore future ones by disabling file reception with command `/store off`.
 
 ### CT-only attack
 
@@ -312,26 +311,26 @@ The average user is unable to provide high assurance EMSEC to their end points a
 ## Error tolerance
 
 ### Serial interface data transmission errors
-Tx.py and NH.py add adjustable Reed-Solomon erasure code to all datagrams sent over serial interface. This allows reconstruction of packet even in the case of significant errors during transmission.
+Transmitter program and NH.py add adjustable Reed-Solomon erasure code to all datagrams sent over serial interface. This allows reconstruction of packet even in the case of significant errors during transmission.
 
-Whereas short transmissions can be trivially resent, long transmissions have to be canceled first. Recipient should notify sender if errors occur between their NH and RxM, so that the sender can restart the transmission. The physical architecture of TFC makes automation of packet re-transmission impossible. While not currently implemented, would users experience major issues, packets could be sent e.g. using (3,1) repetition code.
+Whereas short transmissions can be trivially resent, long transmissions have to be canceled first. Recipient should notify sender if errors occur between their NH and RxM, so that the sender can restart the transmission. The physical architecture of TFC makes automation of packet re-transmission impossible. While not currently implemented, would users experience major issues, packets could be sent e.g. using (3,1) repetition code. The larger the file, the more likely it is that an unrecoverable transmission error will occur. The largest files in TFC can be sent with `/fe` file export command. This will automatically compress data, encrypt it using a random key, and output the ciphertext to NH. User must then manually send the file to contact using e.g. anonymous file hosting service. Recipient must then import the file using `/fi` file import command and enter the file decryption key the recipient has manually sent to contact over TFC.
 
 ## Code security
 
-#### Input validation
-Since python does not use static types, all functions that take parameters first run isinstance(parameter, type) validation that terminates processes and gracefully exits the program in case the packet type is invalid. (This error is most likely be raised by typos in the actual code rather than erratic conditions during runtime.)
+#### Type validation
+TFC uses type annotations for mypy static type checking and is developed on PyCharm IDE that enables type-checking during development.
 
 #### Error conditions
 TFC uses balanced mix of EAFP and LBYL error handling, that in any unrecoverable situation raises CriticalError, that terminates processes and gracefully exits the program. 
 
 #### Pinnned library hashes
-TFC installer (setup.py) contains a list of pinned SHA256 hashes of libraries and TFC's programs and files that are downloaded during install. Dependencies downloaded over APT are verified only with associated certificates. Issues with small key sizes and private key security in APT are unfortunately unfixable by us, but TFC downloads APT dependencies first to minimize the reaction time for [MOTS](https://en.wikipedia.org/wiki/Man-on-the-side_attack)/MITM attacks and to minimize the transmission time. The order in which APT-dependencies are installed are shuffled using /dev/urandom to make fingerprinting TFC installation a bit harder (no pun intended).
+TFC installer (install.py) contains a list of pinned SHA256 hashes for files in TFC's GitHub repository. These include the PIP `requirements*.txt` files that have pinned SHA512 hashes for dependencies. Dependencies downloaded over APT are verified only with associated certificates. Issues with small key sizes and private key security in APT are unfortunately unfixable by us, but TFC downloads APT dependencies first to minimize the reaction time for [MOTS](https://en.wikipedia.org/wiki/Man-on-the-side_attack)/MITM attacks and to minimize the transmission time. The order in which APT-dependencies are installed are shuffled using /dev/urandom to make fingerprinting TFC installation a bit harder (no pun intended).
 
 #### PGP signed installer and private key security
-TFC installer (setup.py) is PGP-signed using 4096-bit RSA key. This public key will be the root of trust for the project. The private key is generated, and the code is signed with permanently airgapped system to ensure security of code.
+TFC installer (install.sh) is PGP-signed using 4096-bit RSA key. This public key's fingerprint will be the root of trust for the project. The private key is generated, and the code is signed with permanently airgapped system to ensure security.
 
 #### Unittests
-Significant amount of functions are unittested. Cryptographic functions are tested with official test vectors where available (unfortunately none were found for PBKDF2-HMAC-SHA256).
+TFC uses Travis CI with unittest coverage report (work in progress) to ensure proper operation. Cryptographic functions are tested with official test vectors where available (unfortunately Argon2 bindings do not allow all inputs for KAT test).
 
 #### Shell-injection immune code
 All `subprocess.Popen()` function calls load their variables via `pipes.quote()` to prevent shell injection from user's TxM. Functions used in processing received packets from contacts never contain Popen calls.
