@@ -202,7 +202,7 @@ Resets screens of TxM, NH and RxM, and erases the ephemeral message log for the 
 
 `/store off all` disables file reception for all contacts and groups
 
-### /unread
+### /unread, ' '
 displays list of windows for contacts and groups on RxM that have unread messages
 
 ### /notify
