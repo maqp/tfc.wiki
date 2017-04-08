@@ -112,7 +112,7 @@ Display links to project home page and documentation.
 ### /add
 Add new contact and initialize contact creation and key exchange.
 
-### /clear
+### /clear, '  '
 Clear screens on TxM, NH (when Trickle is disabled) and RxM.
 
 ### /cf
