@@ -42,4 +42,4 @@ Ensure that the capacitors only touch the pins 1 and 4 or 5 and 8 of the optocou
 
 Connect the lower right TTL-adapter to TxM, upper right to RxM and the one on the left to NH.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/10_dd.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/10_dd.png?)
