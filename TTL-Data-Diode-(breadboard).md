@@ -27,7 +27,7 @@ Start by pressing the TTL board against bread board with pins and solder then to
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/3_dd.JPG)
 
-Solder the switch to 5V setting. Be careful not to bridge the 3.3V side with center
+Solder the voltage selector to 5V setting. Be careful not to bridge the 3.3V side with center
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/4_dd.JPG)
 
