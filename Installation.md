@@ -7,19 +7,19 @@ TFC is installed by executing one of the one-liners presented below. It is highl
 
 * TxM/RxM on Ubuntu
     
-      gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
+      gpg --keyserver pgp.mit.edu --recv 26CA684ADB71CFD82C15491165DAD0E65330514E && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
 
 * NH on Ubuntu
     
-      gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nhu
+      gpg --keyserver pgp.mit.edu --recv 26CA684ADB71CFD82C15491165DAD0E65330514E && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nhu
 
 * NH on Tails
     
-      gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nht
+      gpg --keyserver pgp.mit.edu --recv 26CA684ADB71CFD82C15491165DAD0E65330514E && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nht
 
 * Local testing (TxM+RxM+NH on single computer) on Ubuntu
     
-      gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
+      gpg --keyserver pgp.mit.edu --recv 26CA684ADB71CFD82C15491165DAD0E65330514E && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
 
 The one liner first runs `echo` as sudo. This is just a trick that allows user to type sudo password before downloading anything (like the PGP key) from network. If the correct key was obtained, the one-liner will automatically download the installer and it's digital signature, and only if the signature verifies the installer is authentic, will the one-liner execute it with bash. The installer has been designed to offer maximum authentication with minimal user interaction.
 
