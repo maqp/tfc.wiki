@@ -23,8 +23,6 @@ TFC is installed by executing one of the one-liners presented below. It is highl
 
 The one liner first runs `echo` as sudo. This is just a trick that allows user to type sudo password before downloading anything (like the PGP key) from network. If the correct key was obtained, the one-liner will automatically download the installer and it's digital signature, and only if the signature verifies the installer is authentic, will the one-liner execute it with bash. The installer has been designed to offer maximum authentication with minimal user interaction.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/1_tcb_oneliner.png)
-
 For TxM/RxM configurations once everything has been downloaded from network, the installer will turn down network interfaces for the system. This will appear to user as `Disconnected - you are now offline` message in top right corner of Ubuntu. Disconnect the Ethernet cable at this point. NH and Local testing installation configurations are not supposed to be disconnected.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/2_tcb_disconnected.png)
