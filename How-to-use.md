@@ -16,6 +16,7 @@ TFC is launched from launchers that can be found form dash or menus under messag
 ### 3. Enter and confirm master password
 
 The master password used in Transmitter and Receiver programs protects all locally stored data including encryption keys, log files, contact lists, group data and settings. Empty password is fine in the case FDE is used, using it regardless is highly recommended.
+
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/howtouse/1_master_key.png)
 
 ### 4. Specify type of serial interface to use
