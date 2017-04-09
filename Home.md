@@ -8,6 +8,9 @@ TFC is the first messaging tool designed to be run in hardware configuration tha
 [FAQ](https://github.com/maqp/tfc/wiki/FAQ)<br>
 [Security design](https://github.com/maqp/tfc/wiki/Security-design)<br>
 
+Hardware<Br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Data diode (breadboard)](https://github.com/maqp/tfc/wiki/TTL-Data-Diode-(breadboard))<br>
+
 Software<Br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Installation](https://github.com/maqp/tfc/wiki/Installation)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[How to use](https://github.com/maqp/tfc/wiki/How-to-use)<br>
