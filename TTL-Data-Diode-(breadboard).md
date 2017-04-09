@@ -1,6 +1,6 @@
 The hardware data diode is a device that physically blocks covert return channels in compromised firmware of serial interfaces. This document is based on [USB-TTL-USB Data Diode (version 16.10.a) by pseudonym Sancho_P](https://imgur.com/a/5Cv19), and material is used under GNU FDL v1.3.
 
-## Required parts (for two units)
+## Required parts
 
 | PCS | Item                                        |
 |-----|---------------------------------------------|
