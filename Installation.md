@@ -6,20 +6,20 @@ Before you install TFC on TxM/RxM, make sure the devices have been stripped from
 TFC is installed by executing one of the one-liners presented below. It is highly recommended that you obtain a trustworthy copy of the PGP public signature verification key's fingerprint before you execute the one-liner. The fingerprint is the root of trust for the entire project, and unless you can verify the PGP fingerprint, no assurance besides GitHub's TLS (which is excellent but not designed against nation state adversaries) can be provided. TFC has four different installation configurations
 
 * TxM/RxM on Ubuntu
-    
-      gpg --keyserver pgp.mit.edu --recv 26CA684ADB71CFD82C15491165DAD0E65330514E && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
+
+      gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
 
 * NH on Ubuntu
     
-      gpg --keyserver pgp.mit.edu --recv 26CA684ADB71CFD82C15491165DAD0E65330514E && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nhu
+      gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nhu
 
 * NH on Tails
     
-      gpg --keyserver pgp.mit.edu --recv 26CA684ADB71CFD82C15491165DAD0E65330514E && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nht
+      gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nht
 
 * Local testing (TxM+RxM+NH on single computer) on Ubuntu
     
-      gpg --keyserver pgp.mit.edu --recv 26CA684ADB71CFD82C15491165DAD0E65330514E && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
+      gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
 
 The one liner first runs `echo` as sudo. This is just a trick that allows user to type sudo password before downloading anything (like the PGP key) from network. If the correct key was obtained, the one-liner will automatically download the installer and it's digital signature, and only if the signature verifies the installer is authentic, will the one-liner execute it with bash. The installer has been designed to offer maximum authentication with minimal user interaction.
 
