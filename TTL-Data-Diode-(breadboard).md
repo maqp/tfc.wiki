@@ -6,7 +6,7 @@ The hardware data diode is a device that physically blocks covert return channel
 |-----|---------------------------------------------|
 | 1   | Pin connector strip with 15 contact points  |
 | 3   | USB-to-TTL adapter                          |
-| 3   | USB 2.0 A - Mini-B cable                    |
+| 3   | USB 2.0 A - Mini-B cable                    |
 | 2   | HCPL-7723 optocoupler                       |
 | 4   | 0.01-0.1μF capacitor                        |
 | 1   | Breadboard                                  |
