@@ -4,11 +4,14 @@ The hardware data diode is a device that physically blocks covert return channel
 
 | PCS | Item                                        |
 |-----|---------------------------------------------|
+| 1   | Pin connector strip with 15 contact points  |
 | 3   | USB-to-TTL adapter                          |
 | 2   | HCPL-7723 optocoupler                       |
 | 4   | 0.01-0.1μF capacitor                        |
-| 1   | Perfboard                                   |
+| 1   | Breadboard                                  |
 |     | jump wiring                                 |
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/0.jpg)
 
 As optocoupler is an integrated circuit the internal functionality of which is hard to audit, to avoid [interdiction by nation states](http://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/), users should avoid buying components online.
 
@@ -18,28 +21,33 @@ The circuit diagram for single direction data diode is as follows
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/8_dd.png)
 
+Start by cutting the pin connector strip into three pieces with five contact points each.
+You can use optocouplers and breadboard to support the USB-TTL adapter when soldering.
 
-Start by pressing the TTL board against bread board with pins and solder then to board.
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/1.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/1_dd.JPG)
+Solder pin connector strip to TTL adapter. Also solder the voltage selector to 5V setting. Be careful not to bridge the 3.3V side with center (pointed in red).
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/2_dd.JPG)
-
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/3_dd.JPG)
-
-Solder the voltage selector to 5V setting. Be careful not to bridge the 3.3V side with center
-
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/4_dd.JPG)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/2.jpg)
 
 ---
 
-Assemble the components on data diode as follows. Note that the optocouplers' orientation marks point to opposite directions.
+Start assembly of the data diode by placing the optocouplers on the bread board as depicted. Notice the orientation marks of optocouplers (highlighted in blue) point to opposite directions.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/5_dd.JPG)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/3.jpg)
 
-Ensure that the capacitors only touch the pins 1 and 4 or 5 and 8 of the optocoupler.
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/6_dd.JPG)
+Ensure the width of capacitor leads is four pins.
 
-Connect the lower right TTL-adapter to TxM, upper right to RxM and the one on the left to NH.
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/4.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/10_dd.png?)
+Connect the capacitors and wires to breadboard as follows.
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/5.jpg)
+
+Connect the USB-to-TTL adapters to breadboard.
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/6.jpg)
+
+Connect the data diode to TxM, RxM and NH.
+
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/10_dd.png)
