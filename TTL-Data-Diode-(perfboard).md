@@ -51,11 +51,14 @@ Solder the two remaining socket connector strips on the opposite side of the per
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/6.jpg)
 
-Solder the capacitors one by one to breadboard
+Solder the capacitors one by one to breadboard:
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/7.jpg)
+---
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/8.jpg)
+---
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/9.jpg)
+---
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/10.jpg)
 
 Solder the 5V VCC wire between NH side socket strip and the lead of the nearest capacitor so that current can flow to pin 1 of upper IC socket (and using the previous jump wire, to pin 8 of lower IC socket).
