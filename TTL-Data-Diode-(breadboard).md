@@ -16,11 +16,13 @@ The hardware data diode is a device that physically blocks covert return channel
 
 As optocoupler is an integrated circuit the internal functionality of which is hard to audit, to avoid [interdiction by nation states](http://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/), users should avoid buying components online.
 
-## Building
+## The Circuit
 
 The circuit diagram for single direction data diode is as follows 
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/8_dd.png)
+
+## Building
 
 Start by cutting the pin connector strip into three pieces with five contact points each.
 You can use optocouplers and breadboard to support the USB-TTL adapter when soldering.
