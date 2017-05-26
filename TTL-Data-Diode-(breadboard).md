@@ -53,4 +53,4 @@ Connect the USB-to-TTL adapters to breadboard.
 
 Connect the data diode to TxM, RxM and NH.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/10_dd.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/9.jpg)
