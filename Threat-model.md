@@ -1,41 +1,41 @@
-Security is a process, not a product. No system is secure against all attacks. The question is whether a process is secure against some specific type of attacker that has a set of capabilities, privileges, and a certain amount of budget, time and motivation. Given enough of these resources, security of any process will fail. The only way to ensure security is to make the attack too expensive. This page aims to explain the full threat model TFC is designed against, so that you (the user) can make an informed decision on whether the tool and processes around it are secure enough **for your needs**.
+### Understanding security
+
+Security is a process, not a product. No system is secure against all attacks. The question is whether a process is secure against some specific type of attacker that has a set of capabilities, privileges, and a certain amount of budget, time and motivation. Given enough of these resources, security of any process will fail. Security is ensured by making attack more expensive than what attacker gains from it. Against adversaries with massive budgets, no single system can be made secure enough. However, when widely deployed, systems that can not be compromised with automated attacks can force attacker to pick targets, thus eliminating mass surveillance. This page aims to explain the full threat model TFC is designed against, so that you (the user) can make an informed decision on whether the tool and processes around it are secure enough **for your needs**.
 
 
-## What TFC is secure against
+### What TFC is secure against
 
-### 1. Passive eavesdropping
-[Passive eavesdropping](https://en.wikipedia.org/wiki/Upstream_collection) of the backbone of the Internet is the most common form of surveillance. TFC is end-to-end encrypted with 256-bit XSalsa20-Poly1305, a state of the art symmetric cipher that will not be broken even by a [universal quantum computer](https://en.wikipedia.org/wiki/Quantum_Turing_machine) running [Grover's algorithm](https://en.wikipedia.org/wiki/Grover%27s_algorithm). The weak link is however the key exchange. Quantum computers running so called [Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm) will eventually be able to break the X25519 key exchange used in TFC, leading to retrospective decryption of such conversations.
+#### 1. Passive eavesdropping
+[Passive eavesdropping](https://en.wikipedia.org/wiki/Upstream_collection) of the backbone of the Internet is the most common form of surveillance. TFC is end-to-end encrypted with 256-bit XSalsa20-Poly1305, a state of the art symmetric cipher that will not be broken even by a [universal quantum computer](https://en.wikipedia.org/wiki/Quantum_Turing_machine) running [Grover's algorithm](https://en.wikipedia.org/wiki/Grover%27s_algorithm). The weak link is however the key exchange. Quantum computers running so called [Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm) will eventually be able to break the X25519 key exchange used in TFC, leading to retrospective decryption of such conversations. If such threats are part of the threat model, TFC also has support for password-protected pre-shared keys (PSK) that can not be broken by a quantum computer.
 
-If such threats are part of the threat model, TFC also has support for password-protected pre-shared keys (PSK) that can not be broken by a quantum computer.
-
-### 2. Compromise of server-side logs
+#### 2. Compromise of server-side logs
 TFC is native software running on top of a native IM client that communicates via XMPP servers. Private keys or plaintexts are never uploaded to any third party in network.
 
-### 3. MITM attacks against end-to-end encryption
-Man-in-the middle attacks against the end-to-end encryption can be detected by comparing the public key fingerprints via end-to-end encrypted off-band channel, preferably over [Signal call](https://whispersystems.org/). Another way to ensure keys are actually exchanged with contact is to use PSKs that are given to the correct contact in person.
+#### 3. MITM attacks against end-to-end encryption
+Man-in-the middle attacks against the end-to-end encryption can be detected by comparing the public key fingerprints via end-to-end encrypted off-band channel, preferably over [Signal call](https://whispersystems.org/) or face to face meeting that also works for sharing the post-quantum secure pre-shared keys.
 
-### 4. Computer Network Exploitation (CNE) after setup
+#### 4. Computer Network Exploitation (CNE) after setup
 After setup, TFC can not be remotely compromised, as the hardware data diode physically blocks either insertion of malware, or exfiltration of keys/plaintexts with inserted malware. TFC is currently the **only** tool that offers such protection. CNE might sound like a non-issue as it has traditionally been considered targeted surveillance, but it turns out nation states are rapidly automating it, meaning it will become the [mass](https://theintercept.com/2014/03/12/nsa-plans-infect-millions-computers-malware/) [surveillance](http://www.wired.co.uk/article/how-spies-will-circumvent-encryption-anyway) [of](https://theintercept.com/document/2015/06/11/sidtoday-interview-sid-hacker/) [tommorrow](https://www.washingtonpost.com/world/national-security/us-spy-agencies-mounted-231-offensive-cyber-operations-in-2011-documents-show/2013/08/30/d090a6ae-119e-11e3-b4cb-fd7ce041d814_story.html).
 
-## What TFC is probably secure against
+### What TFC is probably secure against
 
-### 1. TLS-MITM attack against installer using private keys of server / CA
-As long as user has a way (face to face meeting with developer or [web of trust](https://en.wikipedia.org/wiki/Web_of_trust)) to obtain authentic fingerprint of the PGP key used to sign the installer, installation is mostly secure against MITM attacks: TFC is installed with a one-liner that authenticates both the PGP public signature verification key by it's SHA-1 fingerprint, and the installer with a 4096-bit PGP/RSA signature. If the attacker has a universal quantum computer that is capable of running Shor's algorithm, authenticity of installer can not be reliably guaranteed with PGP signatures. The installer `install.sh` comes with pinned SHA256 hashes of all files downloaded from GitHub repository. This includes the `requirements*.txt` files that contain the SHA512 hashes for dependencies downloaded over PIP (Argon2, PyNaCl, Pyserial, virtualenv etc..). However, TFC requires dependencies that are downloaded with APT, and while the related public key is pinned to the OS, security of private keys of third parties can not be guaranteed.
+#### 1. TLS-MITM attack against installer using private keys of server / CA
+As long as user has a way (face to face meeting with developer or [web of trust](https://en.wikipedia.org/wiki/Web_of_trust)) to obtain authentic fingerprint of the PGP key used to sign the installer, installation is mostly secure against MITM attacks: TFC is installed with a one-liner that authenticates both the PGP public signature verification key by it's SHA-1 fingerprint, and the installer with a 4096-bit PGP/RSA signature. If the attacker has a universal quantum computer that is capable of running Shor's algorithm, authenticity of installer can not be reliably guaranteed with PGP signatures. The installer `install.sh` comes with pinned SHA256 hashes of all files downloaded from GitHub repository. This includes the `requirements*.txt` files that contain the SHA512 hashes for dependencies downloaded over PIP (Argon2, PyNaCl, Pyserial, virtualenv etc.). However, TFC requires dependencies that are downloaded with APT, and while the related public key is pinned to the OS, security of private keys of third parties can not be guaranteed.
 
-## What TFC is not secure against
+### What TFC is not secure against
 
-### 1. Key/plaintext exfiltration with malware installed remotely before/during setup
-If the transmitter computer (TxM) is compromised before or during setup, it can later covertly transmit private keys through serial interface to malware on NH that forwards keys to adversary in the network. The risk is real, but in comparison, all end-to-end encrypted protocols such as Signal's double ratchet and OTR are vulnerable to key exfiltration attacks **all the time**, as operation of these tools requires that the system remains connected to the Internet. The length of window of opportunity to compromise keys of TFC is a groundbreaking improvement to **all** other secure communication tools.
+#### 1. Key/plaintext exfiltration with malware installed remotely before/during setup
+If the transmitter computer (TxM) is compromised before or during setup, it can later covertly transmit private keys through serial interface to malware on NH that forwards keys to adversary in the network. The risk is real, but in comparison, all other end-to-end encrypted protocols such as Signal's double ratchet and OTR are vulnerable to key exfiltration attacks **all the time**, as operation of these tools requires that the system remains connected to the Internet. The length of window of opportunity to compromise keys of TFC is a groundbreaking improvement to **all** other secure communication tools.
 
-### 3. Compromise of receiver computer with 0-day exploit against serial interface drivers
+#### 3. Compromise of receiver computer with 0-day exploit against serial interface drivers
 
 Excluding public keys, Receiver program authenticates all received packets using Poly1305-AES MACs. Despite best efforts, it's impossible to guarantee receiver computer (RxM) can not be infected by a sophisticated attacker, who in such case will have the capability to
 
 1. Destroy data: This is unavoidable because secure messaging system has to receive data from network, and because the so called [security problem](http://www.cs.bris.ac.uk/history/teaching/algorithms/chapter5.html) `Given a security scheme for an operating system, test whether it can be broken, just by using normal commands` is an unsolvable problem similar to [halting problem](https://en.wikipedia.org/wiki/Halting_problem).
 
-2. Display arbitrary messages. This is also part of the security problem, but luckily it is extremely hard, as the attacker has no way to learn actual content of conversation. Therefore, the displayed message is highly unlikely to be out of context. If the forged messages are logged, the attack can be detected by cross-comparing TxM side log of Alice with RxM side log of Bob and vice versa. To increase assurance against malware substituting content in displayed messages, users need an extended audit period during which displays of both devices are either recorded, or observed simultaneously.
+2. Display arbitrary messages. This is also part of the security problem, but luckily it is extremely hard, as the attacker has no way to learn actual content of on-going conversation. Therefore, the displayed message is highly unlikely to be out of context. If the forged messages are logged, the attack can be detected by cross-comparing TxM side log of Alice with RxM side log of Bob and vice versa. Assurance against malware substituting content in displayed messages, can be increased with an extended audit period during which displays of both devices are either recorded, or observed simultaneously.
 
-### 4. Key / plaintext exfiltration over any covert channel user has not addressed. For example,
+#### 4. Key / plaintext exfiltration over any covert channel user has not addressed. For example,
 
 * User might reuse removable media used to deliver PSKs. In such case RxM could infect TxM, that could then exfiltrate sensitive data.
 
@@ -55,18 +55,18 @@ Excluding public keys, Receiver program authenticates all received packets using
     * HDD LEDs could exfiltrate the data by blinking ([LED-it-GO](https://arxiv.org/pdf/1702.06715.pdf))
 
 
-### 5. Close proximity surveillance and house intrusion
-TFC is designed to protect against **remote** data exfiltration. It does not prevent someone from eavesdropping on unintended [RF-emissions of your monitor's / keyboard's cables](https://en.wikipedia.org/wiki/Tempest_(codename)) or [GPIO wiring](http://arstechnica.com/security/2015/08/funtenna-software-hack-turns-a-laser-printer-into-a-covert-radio/). It goes without saying, TFC also does not prevent anyone from installing key loggers or spy cameras or to physically observe your screen/keyboard.
+#### 5. Close proximity surveillance and house intrusion
+TFC is designed to protect against **remote** data exfiltration. It does not prevent someone from eavesdropping on unintended [RF-emissions of your monitor's / keyboard's cables](https://en.wikipedia.org/wiki/Tempest_(codename)) or [GPIO wiring](http://arstechnica.com/security/2015/08/funtenna-software-hack-turns-a-laser-printer-into-a-covert-radio/). It goes without saying, TFC also does not prevent anyone from installing key loggers or spy cameras in space TFC is operated in, or to physically observe your screen/keyboard.
 
 TFC encrypts personal data to prevent impersonation and simple forms of physical data exfiltration, but weak password and keyloggers remotely installed on RxM can still compromise persistent data if system is later physically compromised. 
 Use of [full-disk-encryption (FDE)](https://en.wikipedia.org/wiki/Disk_encryption#Full_disk_encryption) is highly recommended, but protection against bootkits and [evil maid attacks](https://en.wikipedia.org/wiki/Rootkit#bootkit) are out of scope for TFC.
 
 TFC does not heal keys automatically, thus if symmetric keys are stolen and master password is broken, all future conversations can be decrypted. To recover from such an attack (assuming the attack won't repeat), user has to replace the TxM (now assumed to be infected) and generate new keys. The risk of close-proximity implants might render future setups insecure, thus recovery while user is under targeted attack might be impossible.
 
-### 6. Interdiction of hardware
+#### 6. Interdiction of hardware
 Nation state adversaries have been caught [installing malicious implants into hardware ordered online](http://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/). If hardware such as computers / optocouplers user has bought is pre-compromised to the point it actively undermines the security of user, TFC (or any other tool for that matter) is unable to provide security.
 
-# Will TFC hide my metadata?
+### Will TFC hide my metadata?
 
 Not by default. Metadata reduction requires user to add more layers to IM client's network connection. Because this computer can be remotely compromised, no absolute guarantees regarding metadata can be made. Below is a table that shows how adding different layers helps user hide different types of metadata:
 
@@ -77,7 +77,7 @@ Not by default. Metadata reduction requires user to add more layers to IM client
 | + Tor         | Maybe*    | Yes                  | Yes         | Yes**            | No                        | No                        | Max-len rounded up to next 254B | Probably not***      |No                                  |
 | + Trickle     | Yes       | Yes                  | Yes         | Yes**            | Yes                       | Yes                       | Yes                             | No****               |No                                  |
 
-*TFC makes it hard to distinguish between sent messages and files, but high density bursts of messages can be assumed to mean file transmission.
+*TFC makes it hard to distinguish between sent messages and files, but high density bursts of messages can be assumed to mean file transmission. TFC is unable to mask type of data when encrypted files are exported with separate `/fe` command.
 
 **Keeping identity of user secret depends on user registering and exclusively using the XMPP-account through Tor, and not storing any identifying data on NH (preferably, user should run NH on Tails live CD, with no persistent hard drives installed). Additional layer of anonymity can be obtained by connecting to a random public access point using a long range parabolic/Yagi antenna.
 
