@@ -197,11 +197,11 @@ Installing
     The installer is run with one of the following one-liners that make authentication of installer with known GPG 
     fingerprint easy. It also minimizes the race condition that would follow from manual installer authentication.
 
-* TxM/RxM on Ubuntu
+* TxM/RxM on Ubuntu/Mint (64-bit only)
     
       gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
 
-* NH on Ubuntu
+* NH on Ubuntu/Mint (64-bit only)
     
       gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nhu
 
@@ -209,7 +209,7 @@ Installing
     
       gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nht
 
-* Local testing on ubuntu
+* Local testing on Ubuntu/Mint (64-bit only)
     
       gpg --keyserver pgp.mit.edu --recv 861BD0CE1E47A9D29F03C4F54064F05A4D17DE97 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
 
