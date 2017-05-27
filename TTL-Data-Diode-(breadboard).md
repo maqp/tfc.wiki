@@ -47,7 +47,7 @@ Connect the capacitors and wires to breadboard as follows.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/5.jpg)
 
-Connect the USB-to-TTL adapters to breadboard.
+Connect the USB-to-TTL adapters to breadboard. The blue dots in image above represent the holes the adapter leads are connected to.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/6.jpg)
 
