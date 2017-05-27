@@ -153,7 +153,7 @@ What about agreeing with the local key using public key cryptography? This also 
 
 Delivering unencrypted local key over a separate, trusted serial interface between TxM and RxM again causes issues with serial interface and/or cable mapping where NH and RxM fool user, or RxM accepts malicious key from NH.
 
-The only secure choice left is to deliver the local key in an encrypted form via same serial link (NH can be bypassed for extra security but is not critical). But this only moves the problem: how should the key that encrypts the local key be delivered to RxM?
+The only secure choice left is to deliver the local key in an encrypted form via same serial link (NH can be bypassed for extra security but is not critical). But this only moves the problem: how should the key that encrypts the encrypted local key be delivered to RxM?
 
 To solve the problem, the implicitly trusted TxM generates three keys: (1) the local key, (2) local header encryption key (used to encrypt local key's hash ratchet counter), and (3) a key encryption key (KEK). Transmitter computer generates all three keys by whitening 256-bit blocks from `/dev/urandom` with hash chain.
 
@@ -324,7 +324,7 @@ TFC uses type annotations for mypy static type checking and is developed on PyCh
 TFC uses balanced mix of EAFP and LBYL error handling, that in any unrecoverable situation raises CriticalError, that terminates processes and gracefully exits the program. 
 
 #### Pinnned library hashes
-TFC installer (install.py) contains a list of pinned SHA256 hashes for files in TFC's GitHub repository. These include the PIP `requirements*.txt` files that have pinned SHA512 hashes for dependencies. Dependencies downloaded over APT are verified only with associated certificates. Issues with small key sizes and private key security in APT are unfortunately unfixable by us, but TFC downloads APT dependencies first to minimize the reaction time for [MOTS](https://en.wikipedia.org/wiki/Man-on-the-side_attack)/MITM attacks and to minimize the transmission time.
+TFC installer (install.sh) contains a list of pinned SHA256 hashes for files in TFC's GitHub repository. These include the PIP `requirements*.txt` files that have pinned SHA512 hashes for dependencies. Dependencies downloaded over APT are verified only with associated certificates. Issues with small key sizes and private key security in APT are unfortunately unfixable by us, but TFC downloads APT dependencies first to minimize the reaction time for [MOTS](https://en.wikipedia.org/wiki/Man-on-the-side_attack)/MITM attacks and to minimize the transmission time.
 
 #### PGP signed installer and private key security
 TFC installer (install.sh) is PGP-signed using 4096-bit RSA key. This public key's fingerprint will be the root of trust for the project. The private key is generated, and the code is signed with permanently airgapped system to ensure exfiltration security of PGP private key.
