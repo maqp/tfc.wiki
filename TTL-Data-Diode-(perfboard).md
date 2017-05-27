@@ -27,7 +27,7 @@ The circuit diagram for single direction data diode is as follows
 ## Building
 
 Start by cutting the pin connector strip into three pieces with five contact points each.
-You can use IC sockets and perfboard to support the USB-TTL adapter when soldering.
+You can use IC sockets and perfboard to support the USB-TTL adapter when soldering. Blu-tack is helpful as a temporary adhesive but becomes slightly difficult to remove if it gets hot during soldering.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/2.jpg)
 
@@ -43,11 +43,11 @@ Start by placing a jump wire on breadboard, place the IC sockets as depicted so 
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/4.jpg)
 
-Cut the socket connector strip into three pieces with five contact points each. Solder one of the pieces to perfboard from the fifth pin that will not be connected.
+Cut the socket connector strip into three pieces with five contact points each. Solder one of the pieces to perfboard from the fifth pin that will not be connected to anything else.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/5.jpg)
 
-Solder the two remaining socket connector strips on the opposite side of the perfboard.
+Solder the two remaining socket connector strips on the opposite side of the perfboard from pins that will not be connected to anything else.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/6.jpg)
 
@@ -101,7 +101,7 @@ Solder the TxM's ground wire between the TxM side socket strip and pin 4 of the 
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/20.jpg)
 
-Connect the optocouplers to the IC sockets. Make sure that the orientation marks point to opposite directions (highlighted with blue circles). Connect the USB-to-TTL adapters to the data diode
+Connect the optocouplers to the IC sockets. Make sure that the orientation marks point to opposite directions (highlighted with blue circles). Connect the USB-to-TTL adapters to the data diode.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/21.jpg)
 
