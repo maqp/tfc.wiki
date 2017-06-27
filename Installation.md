@@ -4,19 +4,19 @@ TFC is installed by executing one of the one-liners presented below. It is highl
 
 * TxM/RxM on Ubuntu/Mint (64-bit only)
 
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done; && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
+      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
 
 * NH on Ubuntu/Mint (64-bit only)
     
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done; && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nhu
+      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nhu
 
 * NH on Tails 3.0 and newer
     
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done; && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nht
+      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nht
 
 * Local testing (TxM+RxM+NH on single computer) on Ubuntu/Mint (64-bit only)
     
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done; && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
+      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
 
 This one liner allows user to type sudo password before downloading anything (like the PGP key) from network. The `while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done;` section checks and waits until APT releases lock before proceeding with key download. If the correct key was obtained, the one-liner will automatically download the installer and it's digital signature, and only if the signature verifies the installer is authentic, will the one-liner execute it with bash. The installer has been designed to offer maximum authentication with minimal user interaction.
 
