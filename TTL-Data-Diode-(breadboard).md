@@ -14,7 +14,9 @@ The hardware data diode is a device that physically blocks covert return channel
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/0.jpg)
 
-As optocoupler is an integrated circuit the internal functionality of which is hard to audit, to avoid [interdiction by nation states](http://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/), users should avoid buying components online.
+As optocoupler is an integrated circuit the internal functionality of which is hard to audit, to avoid 
+[interdiction by nation states](http://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/), 
+users should avoid buying components online.
 
 ## The Circuit
 
