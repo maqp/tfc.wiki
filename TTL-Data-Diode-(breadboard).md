@@ -18,18 +18,18 @@ As optocoupler is an integrated circuit the internal functionality of which is h
 
 ## The Circuit
 
-The circuit diagram for single direction data diode is as follows 
+The circuit diagram for the data diode is as follows 
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/8_dd.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/7.png)
 
 ## Building
 
 Start by cutting the pin connector strip into three pieces with five contact points each.
-You can use optocouplers and breadboard to support the USB-TTL adapter when soldering.
+You can use the optocouplers and breadboard to support the USB-TTL adapter when soldering.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/1.jpg)
 
-Solder pin connector strip to TTL adapter. Also solder the voltage selector to 5V setting. Be careful not to bridge the 3.3V side with center (pointed in red).
+Solder a pin connector strip to each TTL adapter. Also solder the voltage selector to 5V setting. Be careful not to bridge the 3.3V source (pointed in red) with center.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/2.jpg)
 
