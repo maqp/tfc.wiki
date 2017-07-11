@@ -4,7 +4,7 @@ By far the most popular question and comment. Yes, libpurple has had vulnerabili
 
 **The reasons Pidgin is used:**
 
-* It is the only one that comes with usable API to automate message input and output from nh.py via IPC.
+* It is the only messaging client that comes with usable API to automate message input and output from nh.py via IPC.
 * It comes pre-installed with [Tails live OS](https://tails.boum.org/).
 * It supports [OTR](https://otr.cypherpunks.ca/) that helps obfuscate use of TFC from IM-server.
 
