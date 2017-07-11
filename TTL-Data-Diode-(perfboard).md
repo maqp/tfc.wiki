@@ -16,18 +16,22 @@ The hardware data diode is a device that physically blocks covert return channel
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/0.jpg)
 
-As optocoupler is an integrated circuit the internal functionality of which is hard to audit, to avoid [interdiction by nation states](https://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/), users should avoid buying components online.
+As optocoupler is an integrated circuit the internal functionality of which is hard to audit, to avoid 
+[interdiction by nation states](https://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/), 
+users should avoid buying components online.
 
 ## The Circuit diagram
 
-The circuit diagram for single direction data diode is as follows 
+The circuit diagram for the data diode is as follows 
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/8_dd.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/7.png)
 
 ## Building
 
 Start by cutting the pin connector strip into three pieces with five contact points each.
-You can use IC sockets and perfboard to support the USB-TTL adapter when soldering. Blu-tack is helpful as a temporary adhesive but becomes slightly difficult to remove if it gets hot during soldering.
+You can use IC sockets and perfboard to support the USB-TTL adapter when soldering. 
+Blu-tack is helpful as a temporary adhesive but becomes slightly difficult to remove if it 
+gets hot during soldering.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/2.jpg)
 
@@ -35,7 +39,7 @@ Ensure the width of capacitor leads is four pins.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/1.jpg)
 
-Solder pin connector strip to TTL adapter, and solder the voltage selector to 5V setting. Be careful not to bridge the 3.3V side with center (pointed in red).
+Solder pin connector strip to TTL adapter, and solder the voltage selector to 5V setting. Be careful not to bridge the 3.3V source (pointed in red) with center.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/3.jpg)
 
