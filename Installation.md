@@ -1,6 +1,23 @@
-Before you install TFC on TxM/RxM, make sure the devices have been stripped from all covert channels: 3G/LTE/WIFI/Bluetooth network cards, speakers (including the one in motherboard), microphones, webcams, mechanical fans (if possible), mechanical hard drives, ROM-drives, and that hardware LEDs are covered. Connect the computer to network with Ethernet cable; Use USB-to-Ethernet adapter if the computer has no Etherhet port. Make sure the Ubuntu/Mint installation is fresh and that full-disk-encryption (not just encryption of home directory) was enabled.
+## 0. Prepare hardware
 
-TFC is installed by executing one of the one-liners presented below. It is highly recommended that you obtain a trustworthy copy of the PGP public signature verification key's fingerprint before you execute the one-liner. The fingerprint is the root of trust for the entire project, and unless you can verify the PGP fingerprint, no assurance besides GitHub's TLS (which is excellent but not designed against nation state adversaries) can be provided. TFC has four different installation configurations
+Before you install TFC on TxM/RxM, make sure the devices have been stripped from all covert channels: 
+
+* 3G/LTE/WIFI/Bluetooth network cards
+* speakers (including the one in motherboard)
+* microphones
+* webcams (covering is enough)
+* mechanical fans (if possible)
+* vibration elements
+* mechanical hard drives
+* ROM-drives
+* hardware LEDs (covering is enough)
+
+Connect the computer to network with Ethernet cable; Use USB-to-Ethernet adapter if the computer has no Etherhet port. Make sure the Ubuntu/Mint installation is fresh and that full-disk-encryption (not just encryption of home directory) has been enabled.
+
+
+## 1. Install TFC
+
+TFC is installed by executing one of the one-liners presented below. It is highly recommended that you obtain a trustworthy copy of the PGP public signature verification key's fingerprint before you execute the one-liner (or at least review what the installer script in GitHub does). The fingerprint is the root of trust for the entire project, and unless you can verify the PGP fingerprint, no assurance besides GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation state adversaries) can be provided. TFC has four different installation configurations; Below is a one-liner for each:
 
 * TxM/RxM on Ubuntu/Mint (64-bit only)
 
@@ -18,7 +35,25 @@ TFC is installed by executing one of the one-liners presented below. It is highl
     
       while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
 
-This one liner allows user to type sudo password before downloading anything (like the PGP key) from network. The `while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done` section checks and waits until APT releases lock before proceeding with key download. If the correct key was obtained, the one-liner will automatically download the installer and it's digital signature, and only if the signature verifies the installer is authentic, will the one-liner execute it with bash. The installer has been designed to offer maximum authentication with minimal user interaction.
+#### Breakdown of the one-liner
+
+Read this if you want further information about what the command does.
+
+`while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done` allows user to enter the sudo password and wait until background installation processes of APT have completed before downloading the public key from network.
+
+`&&` between each command means that the next command is executed only if first command did not encounter errors.
+
+`gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4` downloads ands imports the public signature verification key for TFC installer from PGP keyserver at pgp.mit.edu using `gpg`. Error is raised if correct key is not found.
+
+`wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q` downloads the TFC installer `install.sh` and it's digital signature `install.sh.asc` from GitHub. `-q` means quiet mode. Error is raised if download fails.
+
+`gpg --verify install.sh{.asc,}` verifies the installer using the digital signature and the imported signature verification key. Error is raised if installer is not authentic.
+
+`bash install.sh lt` executes the installer for TFC using `bash`. The trailing `tcb`, `nh`, `nht` or `lt` is the installation configuration for TFC that is specified for the installer during launch.
+
+## 2. Installation process
+
+The installer has been designed to offer maximum authentication with minimal user interaction.
 
 For TxM/RxM configurations once everything has been downloaded from network, the installer will turn down network interfaces for the system. This will appear to user as `Disconnected - you are now offline` message in top right corner of Ubuntu. Disconnect the Ethernet cable at this point. NH and Local testing installation configurations do not show this warning and are not supposed to be disconnected.
 
@@ -32,7 +67,7 @@ TxM/RxM and NH installations on Ubuntu require user to reboot the system so that
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/3_tcb_installed.png)
 
-The local testing installation creates four launchers
+The local testing installation creates four launchers.
 
 ![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/5_lt_dash.png)
 
