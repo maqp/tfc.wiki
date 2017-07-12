@@ -17,7 +17,7 @@ Connect the computer to network with Ethernet cable; Use USB-to-Ethernet adapter
 
 ## 1. Install TFC
 
-TFC is installed by executing one of the one-liners presented below. It is highly recommended that you obtain a trustworthy copy of the PGP public signature verification key's fingerprint before you execute the one-liner (or at least review what the installer script in GitHub does). The fingerprint is the root of trust for the entire project, and unless you can verify the PGP fingerprint, no assurance besides GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation state adversaries) can be provided. TFC has four different installation configurations; Below is a one-liner for each:
+TFC has four different installation configurations. The desired configuration is installed by executing one of the one-liners presented below. It is highly recommended that you obtain a trustworthy copy of the PGP public signature verification key's fingerprint before you execute the one-liner (or at least review what the installer script in GitHub does). The fingerprint is the root of trust for the entire project, and unless you can verify the PGP fingerprint, no assurance besides GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation state adversaries) can be provided.
 
 * TxM/RxM on Ubuntu/Mint (64-bit only)
 
@@ -41,9 +41,9 @@ Read this if you want further information about what the command does.
 
 `while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done` allows user to enter the sudo password and wait until background installation processes of APT have completed before downloading the public key from network.
 
-`&&` between each command means that the next command is executed only if first command did not encounter errors.
+`&&` between each command means that the next command is executed only if running command did not encounter errors.
 
-`gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4` downloads ands imports the public signature verification key for TFC installer from PGP keyserver at pgp.mit.edu using `gpg`. Error is raised if correct key is not found.
+`gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4` downloads ands imports the public signature verification key for TFC installer from PGP keyserver at pgp.mit.edu using `gpg`. Error is raised if key with matching fingerprint is not found.
 
 `wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q` downloads the TFC installer `install.sh` and it's digital signature `install.sh.asc` from GitHub. `-q` means quiet mode. Error is raised if download fails.
 
