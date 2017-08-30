@@ -1,3 +1,171 @@
+### TFC 1.17.08 Update log
+
+#### TFC is looking good
+
+To summarize
+
+* Protocol looks complete
+* TFC uses complete suite of latest and greatest ciphers and algorithms:
+    - X25519
+    - XSalsa20-Poly1305
+    - Argon2d
+* Hardware layout has improved a great deal since the project started.
+* Test have 99.71% coverage (98.18% with no ignores).
+* Mypy static type checking is complete, only typeshed related warnings are displayed
+* 100% of user data at rest is encrypted and padded to the extent the only metadata that leaks is the maximum number of contacts/groups and maximum number of logged messages.
+* Installer has a built in authentication mechanism.
+
+That being said, after four years, it's a great pleasure to announce the system is ready enough to have it's major version number bumped to one. There's still room for improvement. In future TFC will hopefully ditch Pidgin as it's underlying ciphertext delivery mechanism and switch to native Tor Onion Service routing. Routing via Tor Onion Services [can already be done with Pidgin](https://www.calyxinstitute.org/education/how-to-using-jabber.calyxinstitute.org-server-via-its-tor-hidden-service-with-pidgin-and-off-the-record) but it's not the default. Cipher choices also leave some room for improvement: X448 with ChaCha20-Poly1305 is something to aim towards if/once they become available. 
+
+
+#### Security
+
+* Fixed security issue where during traffic masking (proper term that replaces "trickle connection") user could change GUI dialog setting so that it would show on NH, revealing use of TFC.
+
+* Switched from argon2 0.1.10 to argon2_cffi 16.3.0 library that is better maintained and tested. Since there are no shared users or remote access to TxM/RxM, switched from Argon2i to Argon2d that provides more security against GPUs/ASICs.
+
+* Updated PyNaCl to version 1.1.2 that comes as a wheel and is much faster to install.
+
+* Updated pycparser to 2.18
+
+* Updated cffi to 1.10.0
+
+* Updated pyserial to 3.4
+
+* Added kernel version check that ensures TFC only runs on systems with kernel 4.8 or later. This ensures that kernel CSPRNG uses the new ChaCha20 compressor.
+
+* Reset command now clears TxM screen before running the slightly laggy reset command. This gives a few milliseconds faster protection against shoulder surfers.
+
+* `/exit` command will now reset terminals prior to exit in case terminal stays open when exiting. This helps especially when the setting `double_space_exits` is enabled.
+
+* Added `/whisper` command that allows user to bypass enabled logging setting of recipient. This is purely a an agreement based (nothing prevents recipient from editing their client), but in situation where the recipient can be trusted, this feature is useful for sending e.g. decryption keys for files that the recipient will import with `/fi` command, as well as "off-the-record" messages (nothing to do with OTR-protocol), if users agree they generally want to log messages but sometimes not.
+
+* Added `/wipe` command that resets terminals, overwrites and removes all encrypted user data and powers off TxM, RxM and NH. on NH TFC will also shred `$HOME/.purple` to hide metadata about what accounts user was using and communicating with. With standard hard-disks (i.e. not SSDs) and DDR3, this should be sufficiently secure against cold-boot attacks that try to recover user data.
+
+* Removal of contact with `/rm` command now removes their ephemeral message log from all windows.
+
+* Fixed issues with notify setting for contacts / groups not hiding messages for contact properly.
+
+* Installer now uses SHA512 instead of SHA256 for pinned hashes of downloaded TFC files.
+
+* Moved to support only Ubuntu 17.04 as it comes with APT 1.4 that
+    * deprecates Ubuntu's 13 year old, 1024-bit DSA key (only a more recent, 4096-bit RSA key is used)
+    * doesn't support repositories that use signatures that rely on SHA-1
+    * is 10-20% faster (meaning shorter window of exposure for TxM)
+    * eliminates need for additional repositories for Python3.6 and Terminator
+    * has latest version (9.0.1) of `pip` in it's repository
+
+* TCB configuration now installs net-tools that does not come with 17.04. This allows the use of current network interface disabling function.
+
+* Added priority queue for encrypted TxM to RxM commands (and local keys). This ensures that NH sends all queued commands between every assembly packet (and public key) received from contacts. Prioritized commands over public keys on RxM to prevent DoS for command loading.
+
+* Removed `log_file_placeholder_data` setting. It's pointless to store file placeholder data to hide file transmission, as adversary can easily tell file was transmitted from the burst packets. The only situation where that's not the case, is with traffic masking.
+
+    Noise packet logging was streamlined. Now, regardless of traffic masking setting, nothing gets logged if active contact/group hasn't got logging enabled. TFC now has a single setting, `logfile_masking`, that when enabled logs all authenticated and decrypted packets during traffic masking. Received files, ephemeral group management / whispered messages as well as traffic masking noise packets are logged as placeholder data. Additionally, on receiving side, if e.g. file transmission is canceled and packet is never decrypted, logfile masking logs placeholder data instead.
+
+* Randomized keys that are not meant to be used, in case they due to some bug they would be loaded for encryption/decryption purpose.
+
+* Changed 8-byte group message time stamp to 16-byte random value. This hides system time from recipients making some TxM fingerprinting by frenemies harder. The field length was doubled to deal with randomized nature, that would have otherwise caused a collision with 50% probability for every 2^32 messages. The probability now requires 2^64 messages which is the lifetime of the key (limited by the hash ratchet counter field).
+
+* There was a slight chance adversary that would compromise NH, could first send a public key and then inject imported file. If contact were to use the public key from adversary to decrypt it, that adversary could import a possibly malicious file to RxM. File decryption keys now use testnet format instead of mainnet format, keys so wrong keys entered in confusion will raise checksum error.
+
+
+#### Stability
+
+* Fixed crash when accessing group's log containing a group management packet
+* Fixed crash when viewing logs for removed contact
+* Fixed crash when reloading group window containing removed contact
+* Fixed crash when giving empty command ('/ ')
+* Fixed errors resulting from editing sequence during enumeration
+* Fixed issue where message sent to group was only logged once
+* Fixed issue where local testing window would not open to active workspace.
+* Fixed issue where `/notify off all` would disable command messages
+* Fixed issue where file import decryption key's input widget drops when valid but incorrect key is given
+* Added `-e` flag to installer to exit script if any error occurs
+* Fixed exit codes for programs
+* Fixed corner cases for some setting values
+* Fixed laggy `/cm` and `/cf` commands
+* Fixed concurrency issues for NH management commands with low baudrates. All commands now work from 50 to 2M bauds.
+
+
+#### Usability
+
+* Added command `/rmlogs {account,nick,group}` that can remove log entries for specified accounts or groups. If all logs for accounts that are members in a group are removed, messages will also be removed from that group. However, if messages are removed from group, private messages will not be removed from log file.
+
+* Transmitter will prompt user to remove TxM/RxM logs for user when contact is removed with `/rm` command.
+
+* Transmitter will prompt user to remove TxM/RxM logs for group when group is removed with `/group rm` command.
+
+* Renamed references to `ECDHE` to `X25519`.
+
+* Setting names are no longer constant length atrocities.
+
+* Changed behavior of notifications. All notifications are now enabled by default but only number of unread messages is displayed. Added setting `new_message_notify_preview` that when changed from default value of False to True enables preview of messages.
+
+* Receiver program now shows temporary notification about received messages in start window that is now command window until user selects window using TxM.
+
+* One-liners and installer now automatically wait until APT's `/var/lib/dpkg/lock` is released.
+
+* Combined local testing launchers to one with alternative layouts in right-click context -menu.
+
+* Base58 representation of X25519 Public keys is now exact implementation of Bitcoin's Wallet Import Format. It uses SHA256d instead of hash chain, and prepends mainnet or testnet byte depending on for what key is used. The goal here is to reduce fingerprinting capability of TFC public keys in case users for some reason read public keys displayed by their RxM instead of fingerprints.
+
+The effect of this is all public keys are slightly longer than before, but always 51 chars long. Local testing still displays the key as one easy to copy string, but in normal use the keys are displayed in 17 substrings of three chars (which feels like the right size for the humans' working memory), with lettering from A to Q that helps check position when typing the key:
+
+         A   B   C   D   E   F   G   H   I   J   K   L   M   N   O   P   Q
+        5Ka 52G yNz vjF nM4 2jw Duu rWo 7di zgi Y8g iiy yGd 78L cCx mwQ mWV
+
+* Updated description on Signal fingerprint verification prior to E2EE call, since [SAS has been replaced with Signal's standard fingerprint](https://whispersystems.org/blog/signal-video-calls-beta/).
+
+* Receiver program's message preview notifications will now always include the type of window the message was received in. For private messages it notifies that the window in question was private window, and for groups it'll notify that it was a group window and also include the name of the group.
+
+* RxM no longer shows group management messages for added/removed members or group exit notifications if group does not exist on Receiver program, or if contact is not member of the existing group. Invitation / join messages will still be displayed as they should.
+
+* TxM and RxM now print and export history in the same format as normal chats do.
+
+* Valid but incorrect local key decryption key no longer exits local key bootstrap phase (first time when setting up).
+
+* Added minimum value for notifications so that user does not hide them by setting delay very small.
+
+* New column based transmission window now shows percentage of completeness instead of progress bar
+
+* Added alias `join` for group creation to make use more intuitive. Following commands do the exact same thing
+
+        /group join team alice@jabber.org charlie@jabber.org
+        /group create team alice@jabber.org charlie@jabber.org
+
+* Receiver program no longer just shows that logging, notification or file reception setting was changed, it also tells if the setting changed or if it was already at that value.
+
+* Disabled factory from launchers using gnome-terminal. This prevents launching TFC accidentally twice.
+
+* Added `resend` command to public key input so user can easily resend their public key to contact.
+
+
+#### Code quality
+
+* Changed the majority of magic numbers and strings to descriptive static values
+* Rewrote many modules
+* Removed serial interface detection for Raspbian until the OS can be fully featured
+* Removed unused command class stub and terminal resize function
+* Removed duplicate code from tx.commands and nh.misc
+* Removed debug message printed when packet is cancelled during traffic masking
+* Refactored tests, switched to proper setUp and tearDown logic for most tests
+* Refactored terminator config file
+* Increased test coverage to 99.71%
+* Fixed rest of the mypy warnings (third party libraries are ignored)
+* Added missing type annotations
+* Tons of small improvements here and there
+
+
+#### Directory structure
+
+* Renamed `src/common/errors.py` to `src/commons/exceptions.py`
+* Renamed `src/rx/window.py` to `src/rx/windows.py`
+* Renamed `src/tx/tx_loop.py` to `src/rx/input_loop.py`
+* Renamed `src/rx/rx_loop.py` to `src/rx/output_loop.py`
+* Renamed `src/tx/trickle.py` to `src/tx/traffic_masking.py`
+* Removed `src/tx/messages.py`
+
 
 ### TFC 0.17.04 Update log
 
