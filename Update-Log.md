@@ -110,6 +110,8 @@ That being said, after four years, it's a great pleasure to announce the system 
 
 * Base58 representation of X25519 Public keys is now exact implementation of Bitcoin's Wallet Import Format. It uses SHA256d instead of hash chain, and prepends mainnet or testnet byte depending on for what key is used. The goal here is to reduce fingerprinting capability of TFC public keys in case users for some reason read public keys displayed by their RxM instead of fingerprints.
 
+* Base58 keys from contract that would decode to zero public key are now rejected. Previously this would have crashed TxM, and not lead to zero shared key.
+
 The effect of this is all public keys are slightly longer than before, but always 51 chars long. Local testing still displays the key as one easy to copy string, but in normal use the keys are displayed in 17 substrings of three chars (which feels like the right size for the humans' working memory), with lettering from A to Q that helps check position when typing the key:
 
          A   B   C   D   E   F   G   H   I   J   K   L   M   N   O   P   Q
