@@ -10,7 +10,7 @@ By far the most popular question and comment. Yes, libpurple has had vulnerabili
 
 **The reason vulnerabilities in Pidgin do not matter:**
 
-The networked computer (NH) that Pidgin is running on never has access to private keys or plaintext messages. NH is not part of the trusted computing base (TCB), it's part of the network relaying ciphertexts. The same way compromising the software email-server uses to route end-to-end encrypted PGP-emails, compromise of NH relaying ciphertexts doesn't compromise confidentiality of TFC messages.
+The networked computer (NH) that Pidgin is running on never has access to private keys or plaintext messages. NH is not part of the trusted computing base (TCB), it's part of the network relaying ciphertexts. The same way compromising email-server does not compromise end-to-end encrypted PGP-emails sent through it, compromise of NH relaying ciphertexts doesn't compromise confidentiality of TFC messages.
 
 ### Why Python?
 
