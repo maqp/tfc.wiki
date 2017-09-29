@@ -25,7 +25,7 @@ TFC has three different installation configurations. The desired configuration i
 
 * NH on Ubuntu 17.04 64-bit / Tails 3.0+
     
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nh && sudo mv /etc/dbus-1/im.pidgin.purple.PurpleService.conf /etc/dbus-1/im.pidgin.purple.PurpleService.conf1 2>/dev/null
+      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nh && sudo mv /etc/dbus-1/session.d/im.pidgin.purple.PurpleService.conf /etc/dbus-1/session.d/im.pidgin.purple.PurpleService.conf1 2>/dev/null
 
 * Local testing (TxM+RxM+NH on single computer) on Ubuntu 17.04 (64-bit only)
     
