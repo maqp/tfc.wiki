@@ -258,7 +258,7 @@ While PSKs are not practical for all cases (especially if the contact lives acro
 
 The PSK exchange protocol is as follows
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/secdes/9.jpg)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/secdes/9_1.jpg)
 
 1. TxM generates message key **K<sub>M</sub>**, header key **K<sub>H</sub>** and salt **S**.
 
@@ -266,15 +266,15 @@ The PSK exchange protocol is as follows
 
 3. TxM derives the key encryption key **K<sub>KE</sub>** from the password and the salt **S** with Argon2d.
 
-4. TxM encrypts **K<sub>M</sub>** and **K<sub>H</sub>** using **K<sub>KE</sub>** to create **PSK** and prompts user to insert a `clean` never before used removable media, into which it stores PSK and salt under file name
+4. TxM encrypts **K<sub>M</sub>** and **K<sub>H</sub>** using **K<sub>KE</sub>** to create ciphertext **CT<sub>PSK</sub>** and prompts user to insert a `clean` never before used removable media, into which it stores the ciphertext and salt under file name
 
         <user account>.psk - Give this to <recipient account>
 
-5. TxM encrypts contact data, **K<sub>M</sub>** and **K<sub>H</sub>** using local key **K<sub>L</sub>** to create **CT**.
+5. TxM encrypts contact data, **K<sub>M</sub>** and **K<sub>H</sub>** using local key **K<sub>L</sub>** to create **CT<sub>RxM</sub>**.
 
-6. TxM outputs **CT** to RxM via NH.
+6. TxM outputs **CT<sub>RxM</sub>** to RxM via NH.
 
-7. RxM decrypts **CT** using **K<sub>L</sub>** and stores contact data, **K<sub>M</sub>** and **K<sub>H</sub>** to contact and key databases.
+7. RxM decrypts **CT<sub>RxM</sub>** using **K<sub>L</sub>** and stores contact data, **K<sub>M</sub>** and **K<sub>H</sub>** to contact and key databases.
 
 8. Users exchange removable media in a physical meeting. The password protecting the PSK should somehow be exchanged before/during/after meeting.
 
@@ -284,7 +284,7 @@ The PSK exchange protocol is as follows
 
 10. RxM derives the key decryption key **K<sub>KE</sub>** from contact's password and salt.
 
-11. RxM decrypts PSK using key decryption key and stores contact's **K<sub>M</sub>** and **K<sub>H</sub>** to RxM's contact and key databases.
+11. RxM decrypts **CT<sub>PSK</sub>** using key decryption key and stores contact's **K<sub>M</sub>** and **K<sub>H</sub>** to RxM's contact and key databases.
 
 Once the keyfile is imported from removable media, it is overwritten with tool `shred`, and the user is advised to physically destroy the media to ensure no data leaves RxM. This must be done because the contact's removable media might have contained malware that exfiltrated sensitive keys and/or logs. User should assume any device connected to RxM steals all data. Therefore the device must never be returned to contact. **It is the responsibility of the contact to know they can not have their device back.**
 
