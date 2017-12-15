@@ -25,7 +25,7 @@ TFC has three different installation configurations. The desired configuration i
 
 * NH on Ubuntu 17.04 64-bit / Tails 3.0+
     
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nh && sudo mv /etc/dbus-1/session.d/im.pidgin.purple.PurpleService.conf /etc/dbus-1/session.d/im.pidgin.purple.PurpleService.conf1 2>/dev/null
+      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nh && sudo rm /etc/dbus-1/session.d/im.pidgin.purple.PurpleService.conf 2>/dev/null
 
 * Local testing (TxM+RxM+NH on single computer) on Ubuntu 17.04 (64-bit only)
     
@@ -47,7 +47,7 @@ Read this if you want further information about what the command does.
 
 `bash install.sh lt` executes the installer for TFC using `bash`. The trailing `tcb`, `nh`, or `lt` is the installation configuration for TFC that is specified for the installer during launch.
 
-In NH installation, `sudo mv /etc/dbus-1/im.pidgin.purple.PurpleService.conf /etc/dbus-1/im.pidgin.purple.PurpleService.conf1` is a workaround for [Tails blocking DBus for Pidgin](https://labs.riseup.net/code/issues/14612). `2>/dev/null` hides error messages displayed by Ubuntu (it doesn't have the policy file).
+In NH installation, `sudo rm /etc/dbus-1/im.pidgin.purple.PurpleService.conf` is a workaround for [Tails blocking DBus for Pidgin](https://labs.riseup.net/code/issues/14612). `2>/dev/null` hides error messages displayed by Ubuntu (it doesn't have the policy file).
 
 ## 2. Installation process
 
