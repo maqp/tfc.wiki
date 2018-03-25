@@ -258,7 +258,7 @@ While PSKs are not practical for all cases (especially if the contact lives acro
 
 The PSK exchange protocol is as follows
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/secdes/9_1.jpg)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/secdes/9.jpg)
 
 1. TxM generates message key **K<sub>M</sub>**, header key **K<sub>H</sub>** and salt **S**.
 
