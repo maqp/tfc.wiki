@@ -55,24 +55,24 @@ The installer has been designed to offer maximum authentication with minimal use
 
 For TxM/RxM configurations once everything has been downloaded from network, the installer will turn down network interfaces for the system. This will appear to user as `Disconnected - you are now offline` message in top right corner of Ubuntu. Disconnect the Ethernet cable at this point. NH and Local testing installation configurations do not show this warning and are not supposed to be disconnected.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/2_tcb_disconnected.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/1_tcb_disconnected.png)
 
 TxM/RxM and NH installations on Ubuntu require user to reboot the system so that user's access to dialout group and thus, serial devices becomes active. The default user in Tails 3 is already in dialout group, thus no restart is required.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/3_tcb_installed.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/2_tcb_installed.png)
 
 ## 3. Launching TFC
 
 TFC is launched from one of the launchers in dash / or in menu under `Internet` in Tails.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/5_desktop_icons.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/3_desktop_icons.png)
 
 `TFC-TxM`, `TFC-RxM` are for normal TCBs on Ubuntu, `TFC-NH` is for NH (Ubuntu and Tails). The `TFC-LR` is for local testing on Ubuntu. Dragging the `TFC-LR` desktop icon to launcher allows selection of different layouts by right-clicking the icon. 
 
 `TFC-LR` and `TFC-RL` open the standard window:
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/6_LT-RL.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/4_LT-RL.png)
 
 `TFC-DD-LR` and `TFC-DD-RL` run additional data diode socket simulators that display how data is carried between the devices:
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/7_LT-DD-RL2.png)
+![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/5_LT-DD-RL.png)
