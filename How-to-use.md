@@ -23,14 +23,14 @@ TFC is launched from launchers that can be found from dash or menus under messag
 
 The master password used in Transmitter and Receiver programs protects all locally stored data including encryption keys, log files, contact lists, group data and settings. Empty password can be used but unless FDE is in use, it is not advised.
 
-![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/howto/1_passwords.png)
+![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/how_to_use/1_passwords.png)
 
 ### 4. Specify type of serial interface to use
 
 Choose `Yes` if you're using USB-to-TTL adapter. 
 Choose `No` if you're using integrated serial interfaces with suitable RS232 data diode.
 
-![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/howto/2_adapter.png)
+![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/how_to_use/2_adapter.png)
 
 Note that this prompt does not appear if local testing configuration is being used.
 
@@ -46,7 +46,7 @@ When local key setup starts, Trasmitter program prompts you to bypass NH and it 
 
 After pressing Enter, encrypted local key is sent to RxM. Transmitter program will then prompt for confirmation code that can be obtained from Receiver program once you give it the local key decryption key presented by Transmitter program. The moment you press Enter on TxM, the Receiver program will display that it has `Received encrypted local key`, and that you must enter local key decryption key from TxM. If you make a typo while entering it, you can press the `<up arrow>` to edit previously entered key. If for some reason (e.g. loose / invalid connection) the local key is not received, instead of confirmation code, you can type `resend` to Transmitter program to resend the ciphertext. Once you enter the correct key decryption key, you will be presented with the confirmation code (`59` in this case). Type the confirmation code into Transmitter program. If the code was correct, Transmitter program will advice to remove the NH bypass. If you bypassed NH at the start of local key exchange, remove it now. In any case, press enter to proceed to contact creation.
 
-![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/howto/3_localkey.gif)
+![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/how_to_use/5_localkey.gif)
 
 ---
 
@@ -62,7 +62,7 @@ Confirm that the public key received over insecure Internet is the same as the o
 
 If the public key was not correct, answer `n` or `no` to the prompt to abort key exchange. Consider trying again later or exchanging PSKs if attack persists. If fingerprint is correct, Receiver computer will receive copies of keys and notify it has added the contact. If you were not able to verify fingerprints at the the time, you can later view them with command `/fingerprints`.
 
-![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/howto/4_x25519.gif)
+![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/how_to_use/6_x25519.gif)
 
 ---
 
@@ -78,7 +78,7 @@ Open the prompt on RxM by giving Transmitter program command `/psk`. Navigate to
 
 ### WARNING! Always assume the PSK transmission media received from contact steals sensitive data from RxM. Never give the media back to contact. It is the responsibility of the contact to know they can't have their device back. As the warning instructs, physically destroy the transmission media to ensure no data escapes RxM.
 
-![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/howto/5_psk.gif)
+![](https://www.cs.helsinki.fi/u/oottela/tfcwiki/how_to_use/7_psk.gif)
 
 ---
 
