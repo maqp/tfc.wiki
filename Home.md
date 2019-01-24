@@ -39,7 +39,7 @@ How to use<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Setup master password](https://github.com/maqp/tfc/wiki/Master-Password)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Local key setup](https://github.com/maqp/tfc/wiki/Local-Key-Setup)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Launch Onion Service](https://github.com/maqp/tfc/wiki/Onion-Service-Setup)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[X448 key exchange]()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[X448 key exchange](https://github.com/maqp/tfc/wiki/X448)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Pre-shared keys]()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Commands]()<br>
 
