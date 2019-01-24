@@ -1,78 +1,70 @@
-## 0. Prepare hardware
+## 0. Preparation of hardware
 
-Before you install TFC on TxM/RxM, make sure the devices have been stripped from all covert channels: 
+Before the user installs TFC on Source/Destination Computer, they must make sure both have been stripped from all devices that malware might use to covertly leak data:
 
-* 3G/LTE/WIFI/Bluetooth network cards
-* speakers (including the one in motherboard)
+* 3G/LTE/WIFI/Bluetooth/NFC interfaces and antennas
+* speakers (including the one on the motherboard)
 * microphones
-* webcams (covering is enough)
+* webcams (covering with thick tape is enough)
 * mechanical fans (if possible)
 * vibration elements
 * mechanical hard drives
-* ROM-drives
-* hardware LEDs (covering is enough)
+* CD/DVD/BR-drives
+* hardware LEDs (covering with thick tape is enough)
 
-Connect the computer to network with Ethernet cable; Use USB-to-Ethernet adapter if the computer has no Ethernet port. Make sure the Ubuntu 17.04 x64 installation is fresh and that full-disk-encryption (not just encryption of home directory) has been enabled.
+The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The Ubuntu 18.04 (or preferably newer) installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
 
 
-## 1. Install TFC
+## 1. Installation
 
-TFC has three different installation configurations. The desired configuration is installed by executing one of the one-liners presented below. It is highly recommended that you obtain a trustworthy copy of the PGP public signature verification key's fingerprint before you execute the one-liner (or at least review what the installer script in GitHub does). The fingerprint is the root of trust for the entire project, and unless you can verify the PGP fingerprint, no assurance besides GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation state adversaries) can be provided.
+When obtaining software online, there is usually a long and complicated PGP-verification system where the user needs to import keys, verify key fingerprints, download software and signature, verify the software with the signature and then install the software if everything was ok.
 
-* TxM/RxM on Ubuntu 17.04 (64-bit only)
+TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above. It does everything except one thing: The signature verification key's SHA-1 fingerprint `EA8F38BA674B242E9944845C981370E9725A0FBA` or preferably the SHA256 fingerprint `20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f` used in the one-liner must be compared with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is the root of trust for the entire project.
 
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh tcb
+If the user does not have a way to verify the fingerprint, they should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning they will detect an attack if the key fingerprint changes prematurely. Additionally, they are protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
 
-* NH on Ubuntu 17.04 64-bit / Tails 3.0+
+TFC has three different installation configurations, and each configuration has a dedicated one-liner, which is identical except for the first statement. 
+
+
+* Source/Destination Computer running Ubuntu 18.04 (or newer)
+
+      c='tcb'; h='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; fp='EA8F38BA674B242E9944845C981370E9725A0FBA': f='tfc_key.asc'; ks='hkp://jirk5u4osbsr34t5.onion'; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && gpg --keyserver $ks --recv $fp && gpg --export -a $fp > $f && if sha256sum $f | grep -Eo '^\w+' | cmp -s <(echo $h); then rm $f && torify wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh $c; else rm $f; echo "ERROR: Signing key had invalid SHA256 hash"; fi; 
+
+
+* Networked Computer running Ubuntu 18.04 (or newer) / Tails Debian Buster (or newer)
     
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh nh && sudo rm /etc/dbus-1/session.d/im.pidgin.purple.PurpleService.conf 2>/dev/null
+      c='relay'; h='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; fp='EA8F38BA674B242E9944845C981370E9725A0FBA': f='tfc_key.asc'; ks='hkp://jirk5u4osbsr34t5.onion'; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && gpg --keyserver $ks --recv $fp && gpg --export -a $fp > $f && if sha256sum $f | grep -Eo '^\w+' | cmp -s <(echo $h); then rm $f && torify wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh $c; else rm $f; echo "ERROR: Signing key had invalid SHA256 hash"; fi; 
 
-* Local testing (TxM+RxM+NH on single computer) on Ubuntu 17.04 (64-bit only)
-    
-      while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4 && wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh lt
 
-#### Breakdown of the one-liner
+* Local testing (on a single computer) on Ubuntu 18.04 (or newer)
 
-Read this if you want further information about what the command does.
+      c='local'; h='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; fp='EA8F38BA674B242E9944845C981370E9725A0FBA': f='tfc_key.asc'; ks='hkp://jirk5u4osbsr34t5.onion'; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && gpg --keyserver $ks --recv $fp && gpg --export -a $fp > $f && if sha256sum $f | grep -Eo '^\w+' | cmp -s <(echo $h); then rm $f && torify wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q && gpg --verify install.sh{.asc,} && bash install.sh $c; else rm $f; echo "ERROR: Signing key had invalid SHA256 hash"; fi; 
 
-`while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done` allows user to enter the sudo password and wait until background installation processes of APT have completed before downloading the public key from network.
 
-`&&` between each command means that the next command is executed only if running command did not encounter errors.
+   **What is local testing?**
 
-`gpg --keyserver pgp.mit.edu --recv A09C267DFAF98EBE11503718D26BABC80F8632F4` downloads ands imports the public signature verification key for TFC installer from PGP keyserver at pgp.mit.edu using `gpg`. Error is raised if key with matching fingerprint is not found.
+   Local testing configuration is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single computer. It is intended for developers and users who want to try out and study the system before buying additional computers and building the data diode. **Note that this configuration does not provide endpoint security.** It can be used as a secure replacement for Signal/Ricochet however under similar threat model.
 
-`wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q` downloads the TFC installer `install.sh` and it's digital signature `install.sh.asc` from GitHub. `-q` means quiet mode. Error is raised if download fails.
+For a complete explanation on what the one-liner does, see [this]() wiki article.
 
-`gpg --verify install.sh{.asc,}` verifies the installer using the digital signature and the imported signature verification key. Error is raised if installer is not authentic.
-
-`bash install.sh lt` executes the installer for TFC using `bash`. The trailing `tcb`, `nh`, or `lt` is the installation configuration for TFC that is specified for the installer during launch.
-
-In NH installation, `sudo rm /etc/dbus-1/im.pidgin.purple.PurpleService.conf` is a workaround for [Tails blocking DBus for Pidgin](https://labs.riseup.net/code/issues/14612). `2>/dev/null` hides error messages displayed by Ubuntu (it doesn't have the policy file).
 
 ## 2. Installation process
 
-The installer has been designed to offer maximum authentication with minimal user interaction.
+The installer is fully automatic. For TCB (Source and Destination Computer) configurations, once everything has been downloaded from the network, the installer will turn down network interfaces for the system. TFC will notify the user about this and wait for the user to hit a key before continuing. The user can confirm network goes down from the GNOME menu, where the network interface message `Wired Connected` disappears. To guarantee system stays offline, the user should disconnect the Ethernet cable permanently at this point. Other installation configurations do not show this behavior as they are not supposed to be disconnected from the network.
 
-For TxM/RxM configurations once everything has been downloaded from network, the installer will turn down network interfaces for the system. This will appear to user as `Disconnected - you are now offline` message in top right corner of Ubuntu. Disconnect the Ethernet cable at this point. NH and Local testing installation configurations do not show this warning and are not supposed to be disconnected.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/0.png)<br>
+[Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/0.png)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/1_tcb_disconnected.png)
+----
 
-TxM/RxM and NH installations on Ubuntu require user to reboot the system so that user's access to dialout group and thus, serial devices becomes active. The default user in Tails 3 is already in dialout group, thus no restart is required.
+For TCB and Relay configurations, the installer will prompt the user to insert the USB-to-serial/TTL adapter if they intend to use such for the computer. If the interface is not plugged at this point, serial permissions can not be set for the session, and the user must restart their computer before they can use their serial port. Note that in the case of Tails configuration, the user is already in the dialout group, thus no restart is required.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/2_tcb_installed.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)<br>
+[Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)
 
-## 3. Launching TFC
+---
 
-TFC is launched from one of the launchers in dash / or in menu under `Internet` in Tails.
+The installer will notify the user when the installation completes. The user can close the installer by hitting any key.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/3_desktop_icons.png)
-
-`TFC-TxM`, `TFC-RxM` are for normal TCBs on Ubuntu, `TFC-NH` is for NH (Ubuntu and Tails). The `TFC-LR` is for local testing on Ubuntu. Dragging the `TFC-LR` desktop icon to launcher allows selection of different layouts by right-clicking the icon. 
-
-`TFC-LR` and `TFC-RL` open the standard window:
-
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/4_LT-RL.png)
-
-`TFC-DD-LR` and `TFC-DD-RL` run additional data diode socket simulators that display how data is carried between the devices:
-
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/install/5_LT-DD-RL.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)<br>
+[Message about completed installation](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)
