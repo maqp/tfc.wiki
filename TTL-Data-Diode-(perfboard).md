@@ -1,4 +1,5 @@
-The hardware data diode is a device that physically blocks covert return channels in compromised firmware of serial interfaces. The design of the data diode and this document are based on [USB-TTL-USB Data Diode (version 16.10.a) by pseudonym Sancho_P](https://imgur.com/a/5Cv19). The design is modified and used under [GNU FDL v1.3](https://www.gnu.org/licenses/fdl-1.3.html).
+The hardware data diode is a device that physically blocks covert return channels in compromised serial interfaces. The design of the data diode and this document are based on [USB-TTL-USB Data Diode (version 16.10.a) by pseudonym Sancho_P](https://imgur.com/a/5Cv19). The design is modified and used under [GNU FDL v1.3](https://www.gnu.org/licenses/fdl-1.3.html).
+
 
 ## Required parts
 
@@ -9,107 +10,135 @@ The hardware data diode is a device that physically blocks covert return channel
 | 3   | USB-to-TTL adapter                            |
 | 3   | USB 2.0 A - Mini-B cable                      |
 | 2   | HCPL-7723 optocoupler                         |
-| 2   | 8 Pin IC socket                               |
+| 2   | 8 Pin DIP socket                              |
 | 4   | 0.01-0.1μF capacitor                          |
 | 1   | Perfboard                                     |
 |     | jump wiring                                   |
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/0.jpg)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/0.jpg)
+[Required parts](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/0.jpg)
 
-As optocoupler is an integrated circuit the internal functionality of which is hard to audit, to avoid 
-[interdiction by nation states](https://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/), 
-users should avoid buying components online.
+As optocoupler is an integrated circuit the internal functionality of which is hard to audit, to avoid [interdiction by nation states](https://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/), the user should avoid buying the component online.
 
-## The Circuit diagram
+
+## The circuit diagram
 
 The circuit diagram for the data diode is as follows 
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_bb/7.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/1.jpg)
+[The circuit diagram](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/1.jpg)
+
 
 ## Building
 
-Start by cutting the pin connector strip into three pieces with five contact points each.
-You can use IC sockets and perfboard to support the USB-TTL adapter when soldering. 
-Blu-tack is helpful as a temporary adhesive but becomes slightly difficult to remove if it 
-gets hot during soldering.
+Start by cutting the pin connector strip into three pieces with five contact points each. [Solder](https://www.youtube.com/watch?v=AqvHogekDI4) one pin connector strip to each USB-to-TTL adapter. You can use the DIP sockets and the perfboard to support the adapter when soldering. Blu-tack is helpful as a temporary adhesive but becomes slightly difficult to remove if it gets hot during soldering.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/2.jpg)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/2.jpg)
+[Aligning TTL adapter with pin connector strip](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/2.jpg)
 
-Ensure the width of capacitor leads is four pins.
+ After soldering the pins, solder the voltage selector to the 5V setting. Pay attention to the picture below to see which sections the solder covers. Be careful not to bridge the V-shaped gap between the 3.3V source (pointed in red) with the center lead.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/1.jpg)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/3.jpg)
+[Pins to solder](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/3.jpg)
 
-Solder pin connector strip to TTL adapter, and solder the voltage selector to 5V setting. Be careful not to bridge the 3.3V source (pointed in red) with center.
+Ensure the width of the capacitor leads is four pins. Use needle nose pliers to bend the leads if necessary.
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/3.jpg)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/4.jpg)
+[Proper capacitor lead width](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/4.jpg)
 
-Start by placing a jump wire on breadboard, place the IC sockets as depicted so that the jump wire goes under it. Solder the jump wire to pin 1 of upper IC socket and pin 8 of lower IC socket.
+Start the assembly by placing a jump-wire on the perfboard. Place the DIP sockets as depicted so that the jump wire goes under it. Pay attention to the orientation of the notches in the sockets: The notches should point in opposite directions to act as a guide for optocoupler orientation. Measuring and cutting the jump wiring takes a surprising amount of time. Use [this](https://www.youtube.com/watch?v=ver-Av8vr1Q) handy guide if necessary. You can also buy ready-made [kits](https://www.amazon.com/uxcell-Breadboard-Board-Jumper-Cable/dp/B00W8YFSPI/). 
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/4.jpg)
+Solder the jump wire to pin 1 of upper DIP socket and pin 8 of lower DIP socket.
 
-Cut the socket connector strip into three pieces with five contact points each. Solder one of the pieces to perfboard from the fifth pin that will not be connected to anything else.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/5.jpg)
+[Assembly step 1](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/5.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/5.jpg)
+Cut the socket connector strip into three pieces with five contact points each. Solder one of the pieces to the perfboard from the fifth pin that will not be connected to anything else.
 
-Solder the two remaining socket connector strips on the opposite side of the perfboard from pins that will not be connected to anything else.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/6.jpg)
+[Assembly step 2](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/6.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/6.jpg)
+Solder the two remaining socket connector strips on the opposite side of the perfboard from the pins that will not be connected to anything else.
 
-Solder the capacitors one by one to breadboard:
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/7.jpg)
+[Assembly step 3](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/7.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/7.jpg)
+Solder the capacitors one by one to the perfboard:
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/8.jpg)
+[Assembly step 4](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/8.jpg)
+
 ---
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/8.jpg)
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/9.jpg)
+[Assembly step 5](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/9.jpg)
+
 ---
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/9.jpg)
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/10.jpg)
+[Assembly step 6](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/10.jpg)
+
 ---
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/10.jpg)
 
-Solder the 5V VCC wire between NH side socket strip and the lead of the nearest capacitor so that current can flow to pin 1 of upper IC socket (and using the previous jump wire, to pin 8 of lower IC socket).
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/11.jpg)
+[Assembly step 7](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/11.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/11.jpg)
+Solder the 5V VCC wire between Networked Computer side socket connector strip and the lead of the nearest capacitor so that current can flow to pin 1 of upper DIP socket (and using the previous jump wire, to pin 8 of lower DIP socket).
 
-Solder the ground wire between the NH side socket strip and the hole between the IC sockets. This makes it easy to bridge pin 4 of upper and pin 5 of lower IC socket to NH side ground.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/12.jpg)
+[Assembly step 8](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/12.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/12.jpg)
+Solder the ground wire between the Networked Computer side socket connector strip and the hole between the DIP sockets. The placement makes it easy to bridge pin 4 of upper and pin 5 of lower DIP socket to Networked Computer side ground.
 
-Solder the NH's Tx-wire between NH side socket strip and Pin 2 of upper IC socket.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/13.jpg)
+[Assembly step 9](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/13.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/13.jpg)
+Solder the Networked Computer side Tx-wire between Networked Computer side socket connector strip and Pin 2 of upper DIP socket.
 
-Solder the NH's Rx-wire between NH side socket strip and pin 6 of lower IC socket.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/14.jpg)
+[Assembly step 10](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/14.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/14.jpg)
+Solder the Networked Computer side Rx-wire between Networked Computer side socket connector strip and pin 6 of lower DIP socket.
 
-Solder the RxM's 5V VCC wire between RxM side socket strip and the lead of the nearest capacitor so that current can flow to pin 8 of upper IC socket.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/15.jpg)
+[Assembly step 11](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/15.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/15.jpg)
+Solder the Destination Computer side 5V VCC wire between Destination Computer side socket connector strip and the lead of the nearest capacitor so that current can flow to pin 8 of upper DIP socket.
 
-Solder the RxM's ground wire between the RxM side socket strip and pin 5 of the upper IC socket.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/16.jpg)
+[Assembly step 12](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/16.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/16.jpg)
+Solder the Destination Computer side ground wire between the Destination Computer side socket connector strip and pin 5 of the upper DIP socket.
 
-Solder the RxM's Rx wire between the RxM side socket strip and pin 6 of the upper IC socket.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/17.jpg)
+[Assembly step 13](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/17.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/17.jpg)
+Solder the Destination Computer side Rx wire between the Destination Computer side socket connector strip and pin 6 of the upper DIP socket.
 
-Solder the TxM's 5V VCC wire between TxM side socket strip and the lead of the nearest capacitor so that current can flow to pin 1 of lower IC socket.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/18.jpg)
+[Assembly step 14](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/18.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/18.jpg)
+Solder the Source Computer side 5V VCC wire between Source Computer side socket connector strip and the lead of the nearest capacitor so that current can flow to pin 1 of lower DIP socket.
 
-Solder the TxM's Tx wire between the TxM side socket strip and pin 2 of the lower IC socket.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/19.jpg)
+[Assembly step 15](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/19.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/19.jpg)
+Solder the Source Computer side Tx wire between the Source Computer side socket connector strip and pin 2 of the lower DIP socket.
 
-Solder the TxM's ground wire between the TxM side socket strip and pin 4 of the lower IC socket.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/20.jpg)
+[Assembly step 16](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/20.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/20.jpg)
+Solder the Source Computer side ground wire between the Source Computer side socket connector strip and pin 4 of the lower DIP socket.
 
-Connect the optocouplers to the IC sockets. Make sure that the orientation marks point to opposite directions (highlighted with blue circles). Connect the USB-to-TTL adapters to the data diode.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/21.jpg)
+[Assembly step 17](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/21.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/21.jpg)
+Connect the optocouplers to the DIP sockets. Make sure that the orientation marks point to opposite directions (highlighted with blue circles). Connect the USB-to-TTL adapters to the data diode's socket connector strips.
 
-Connect the data diode between TxM, RxM and NH.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/22.jpg)
+[TTL-adapter placement](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/22.jpg)
 
-![](https://cs.helsinki.fi/u/oottela/tfcwiki/ttl_dd_pb/22.png)
+Connect the data diode between Source, Destination, and Networked Computer.
 
+![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/23.png)
+[Hardware layout](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_perfboard/23.png)
