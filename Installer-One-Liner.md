@@ -65,7 +65,7 @@ And finally, here is thorough explanation of what each line does:
 
 `rm $f` removes the exported key. Because the file is unnecessary from this point onwards, this command is performed regardless of whether the SHA256 hash was valid or not.
 
-`wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q` downloads the TFC installer `install.sh` and it's digital signature `install.sh.asc` from GitHub. `-q` means quiet mode. Error is raised if download fails.
+`torify wget https://raw.githubusercontent.com/maqp/tfc/master/install.sh{,.asc} -q` downloads the TFC installer `install.sh` and it's digital signature `install.sh.asc` from GitHub using Tor. `-q` means quiet mode. Error is raised if download fails.
 
 `gpg --verify install.sh{.asc,}` verifies the installer using the digital signature (RSA-4096) and the imported signature verification key. An error is raised if the installer is not authentic.
 
