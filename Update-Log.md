@@ -177,9 +177,12 @@
 
 * New user-friendly naming scheme:
 
-    TxM is now Source Computer,      TFC-TxM is now Transmitter Program
-    NH  is now Networked Computer,   TFC-NH  is now Relay Program
-    RxM is now Destination Computer, TFC-RxM is now Receiver Program
+    * TxM is now Source Computer
+    * NH  is now Networked Computer
+    * RxM is now Destination Computer
+    * TFC-TxM is now Transmitter Program
+    * TFC-NH  is now Relay Program
+    * TFC-RxM is now Receiver Program
 
     This allows referring to each program and computer with a single word (e.g. Source or Relay).
 
@@ -322,7 +325,7 @@
 
 * Improved tests and added mock.patch decorators.
 
-* Improved test coverage to 100% with practically no ignores.
+* Improved test coverage to 100% with practically no ignores. (Note that Travis requires skipping some tests, thus coverage will be capped to 99%.)
 
 * Improved mypy coverage: --disallow-untyped-defs no longer shows warnings. This still requires more work.
 
