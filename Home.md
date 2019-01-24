@@ -13,21 +13,20 @@ TFC is the first messaging tool designed to be run in hardware configuration tha
 [FAQ](https://github.com/maqp/tfc/wiki/FAQ)<br>
 
 [Security design](https://github.com/maqp/tfc/wiki/Security-design)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[The issue of endpoint security]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Security overview and roles of TFC computers]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Cryptographic pritives and properties]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Master key derivation and protection of data at rest]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Secure communication between Source and Destination Computer]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Adding contact]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[X448 key exchange protocol]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[PSK key exchange protodol]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[End-to-end encrypted group conversations]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Traffic masking and metadata protection]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[File transmission protocols]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Installer one liner design]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Attacks against TFC]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Error tolerance]()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Code quality and secure programming practices]()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[The issue of endpoint security](https://github.com/maqp/tfc/wiki/Security-design#the-issue-of-endpoint-security)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Security overview and roles of TFC computers](https://github.com/maqp/tfc/wiki/Security-design#security-overview-and-roles-of-tfc-computers)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Cryptographic design](https://github.com/maqp/tfc/wiki/Security-design#cryptographic-design)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Master key derivation and protection of data at rest](https://github.com/maqp/tfc/wiki/Security-design#master-key-derivation-and-data-at-rest)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Secure communication between Source and Destination Computer](https://github.com/maqp/tfc/wiki/Security-design#secure-communication-between-source-and-destination-computer)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Adding contact](https://github.com/maqp/tfc/wiki/Security-design#adding-contact)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[X448 key exchange protocol](https://github.com/maqp/tfc/wiki/Security-design#x448-1)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[PSK key exchange protocol](https://github.com/maqp/tfc/wiki/Security-design#pre-shared-keys-psks)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[End-to-end encrypted group conversations](https://github.com/maqp/tfc/wiki/Security-design#end-to-end-encrypted-group-conversations)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Traffic masking and metadata protection](https://github.com/maqp/tfc/wiki/Security-design#removal-of-metadata)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[File transmission protocols](https://github.com/maqp/tfc/wiki/Security-design#file-transmission)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Attacks against TFC](https://github.com/maqp/tfc/wiki/Security-design#attacks-against-tfc)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Error tolerance](https://github.com/maqp/tfc/wiki/Security-design#error-tolerance)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Code quality and secure programming practices](https://github.com/maqp/tfc/wiki/Security-design#code-quality-and-security)<br>
 
 
 Hardware<Br>
