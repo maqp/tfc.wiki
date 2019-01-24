@@ -37,7 +37,7 @@ How to use<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Installation](https://github.com/maqp/tfc/wiki/Installation)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Launching TFC](https://github.com/maqp/tfc/wiki/Launching-TFC)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Setup master password](https://github.com/maqp/tfc/wiki/Master-Password)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Local key setup]()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Local key setup](https://github.com/maqp/tfc/wiki/Local-Key-Setup)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Launch Onion Service]()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[X448 key exchange]()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Pre-shared keys]()<br>
