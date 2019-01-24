@@ -1,0 +1,23 @@
+### 2. Master password
+
+The master password used in Transmitter and Receiver Programs protects all persistent user data including encryption keys, log files, contact lists, group data, and all settings excluding the ones related to serial interface.
+
+### Master password setup
+
+During first launch, Transmitter and Receiver Program prompt the user to enter and confirm the master password. An empty password can be entered, but that is **unsafe**, especially if OS does not use [Full Disk Encryption](https://en.wikipedia.org/wiki/Disk_encryption#Full_disk_encryption). Forgetting the master password renders all user data inaccessible.
+ 
+ After the password is entered successfully, the programs find the appropriate settings so that login time with the computer takes at least three seconds: The faster the hardware, the harder it is for a physical attacker to try different passwords. Finding these settings takes about ten seconds.
+
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/password/0.png)
+[New password prompt](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/password/0.png)
+
+### Login
+
+After setting the master password, Transmitter and Receiver Programs prompt for it every subsequent time the application is launched.
+
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/password/1.png)
+[Login prompt](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/password/1.png)
+
+### Changing the master password 
+
+The master password can be changed with the [/passwd]() command.
