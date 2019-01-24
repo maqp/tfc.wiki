@@ -41,6 +41,6 @@ How to use<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Launch Onion Service](https://github.com/maqp/tfc/wiki/Onion-Service-Setup)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[X448 key exchange](https://github.com/maqp/tfc/wiki/X448)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Pre-shared keys](https://github.com/maqp/tfc/wiki/PSK)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Commands]()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Commands](https://github.com/maqp/tfc/wiki/Commands)<br>
 
 [Update Log](https://github.com/maqp/tfc/wiki/Update-Log)<br>
