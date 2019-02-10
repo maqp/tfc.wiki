@@ -20,4 +20,4 @@ After setting the master password, Transmitter and Receiver Programs prompt for 
 
 ### Changing the master password 
 
-The master password can be changed with the [/passwd]() command.
+The master password can be changed with the [/passwd](https://github.com/maqp/tfc/wiki/Commands#passwd) command.
