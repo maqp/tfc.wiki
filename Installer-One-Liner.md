@@ -45,7 +45,7 @@ And finally, here is thorough explanation of what each line does:
 
 `fp='EA8F38BA674B242E9944845C981370E9725A0FBA'` is the pinned and outdated SHA-1 fingerprint of the public key used as the identifier when downloading the public key from MIT's PGP key server.
 
-`ks='hkp://jirk5u4osbsr34t5.onion'` is the Onion address of the anonymous SKS OpenPGP keyserver. The authenticity of the Onion Service can be verified [here](https://sks-keyservers.net/overview-of-pools.php). The Onion address is also a fingerprint of a key and it must be verified.
+`ks='hkp://jirk5u4osbsr34t5.onion'` is the Onion address of the anonymous SKS OpenPGP keyserver. The Onion address is also a fingerprint of a key and the authenticity of it must be done: the address can be found [here](https://sks-keyservers.net/overview-of-pools.php). 
 
 `f='tfc_key.asc'` is the name under which TFC public key will be exported.
 
