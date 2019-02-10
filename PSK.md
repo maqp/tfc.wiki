@@ -81,7 +81,7 @@ The user must then enter the password given to them by their contact to decrypt 
 
 #### 9. Enter the confirmation code
 
-Once Receiver Program has decrypted the PSK file, it will display the user the [confirmation code]() that must be written to the Transmitter Program's prompt. (This code is only required to verify the user has indeed imported the PSK, so Transmitter Program knows to remove the "No contact key" label from the PSK when viewing contact details with `/names`.)
+Once Receiver Program has decrypted the PSK file, it will display the user the [confirmation code](https://github.com/maqp/tfc/wiki/Confirmation-Code) that must be written to the Transmitter Program's prompt. (This code is only required to verify the user has indeed imported the PSK, so Transmitter Program knows to remove the "No contact key" label from the PSK when viewing contact details with `/names`.)
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/18.png)
 [Enter confirmation code](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/18.png)
