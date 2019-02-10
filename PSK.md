@@ -90,9 +90,11 @@ This completes the key exchange, but there's one more thing to do:
 
 ---
 
-#### 10. Destroy the PSK
+#### 10. Destroy the PSK transmission media
 
-#### WARNING! Always assume the PSK transmission media received from contact steals sensitive data from Destination Computer. Never give the media back to the contact. It is the responsibility of the contact to know they cannot have their device back. As the Receiver Program's warning instructs, destroy the transmission media to ensure no data escapes their Destination Computer.
+### WARNING! Do not skip this step
+
+#### Always assume the PSK transmission media received from contact steals sensitive data from Destination Computer. Never give the media back to the contact. It is the responsibility of the contact to know they cannot have their device back. As the Receiver Program's warning instructs, destroy the transmission media to ensure no data escapes their Destination Computer.
 
 Receiver Program overwrites the PSK on the removable device after keys have been imported. This is however not a strong guarantee. Physically destroy the removable media by hammering/drilling/angle grinding the memory chips, [The Guardian style](https://media.ccc.de/v/camp2015-6799-how_to_destroy_a_laptop_with_top_secrets#t=1627).
 
