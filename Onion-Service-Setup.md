@@ -6,12 +6,12 @@ After the master password is set, Transmitter Program creates an ed25519 private
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/onion_service/0.png)
 [Onion Service key creation](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/onion_service/0.png)
 
-Once the Onion Service data is received, Relay Program will launch Tor and the Onion Service. Once the Onion Service is up, Relay Program displays the user their TFC account (onion URL without `http://` and `.onion` suffix).
+Once the Onion Service data is received, Relay Program will launch Tor and the Onion Service. Once the Onion Service is up, Relay Program displays the user their TFC account (onion URL without `http://` prefix and `.onion` suffix).
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/onion_service/1.png)
 [TFC account is visible on Relay Program](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/onion_service/1.png)
 
-Relay Program will also show a [confirmation code]() to the user that they must type to the Transmitter Program. Once the confirmation code has been entered, Transmitter Program allows the user to proceed to the next step.
+Relay Program will also show a [confirmation code](https://github.com/maqp/tfc/wiki/Confirmation-Code) to the user that they must type to the Transmitter Program. Once the confirmation code has been entered, Transmitter Program allows the user to proceed to the next step.
 
 
 #### Security considerations
