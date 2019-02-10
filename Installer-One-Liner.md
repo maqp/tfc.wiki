@@ -2,7 +2,7 @@
 
 ## Breakdown of the installer one-liner
 
-The [installation]() lists three one-liners for the different installation configurations for TFC. 
+The [installation](https://github.com/maqp/tfc/wiki/Installation) lists three one-liners for the different installation configurations for TFC. 
 
 An example of such one-liner is the local test configuration:
 
