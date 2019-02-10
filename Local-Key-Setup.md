@@ -1,4 +1,4 @@
-### Local key
+### 5. Setup local key
 
 In TFC, Transmitter Program needs to share data securely to the Receiver Program. This is done by encrypting the data with what is called the `local key`. Local key will be delivered to Receiver Program automatically during the first setup, and at any later point when the user chooses to enter the `/localkey` command.
 
