@@ -11,7 +11,7 @@ The user must type the local key decryption key to the Receiver program.
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/local_key/1.png)
 [Entering the local key encryption key](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/local_key/1.png)
 
-Once the local key has been decrypted, the Receiver Program will reset the terminal (to hide the key decryption key) and display the user a [confirmation code]().
+Once the local key has been decrypted, the Receiver Program will reset the terminal (to hide the key decryption key) and display the user a [confirmation code](https://github.com/maqp/tfc/wiki/Confirmation-Code).
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/local_key/3.png)
 [Entering the confirmation code](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/local_key/1.png)
