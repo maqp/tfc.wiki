@@ -8,7 +8,7 @@ Transmitter, Relay, and Receiver Programs of the user talk to each other over se
 * the amount error correction
 * interference from external noise
 
-Because TFC's security relies on unidirectional communication between the programs, there is no automated way to ask packets to be re-transferred. To prevent a situation where important data such as Onion Service private key, PSK or X448-derived keys do not reach their destination, TFC uses something called a confirmation code. Confirmation code is a two hexadecimal (0..9 and a..f) code that is quick to type but annoying enough to guess. 
+Because TFC's security relies on unidirectional communication between the programs, there is no automated way to ask packets to be re-transferred. To prevent a situation where important data such as Onion Service private key, PSK or X448-derived keys do not reach their destination, TFC uses something called a confirmation code. Confirmation code is a two hexadecimal (`0..9` and `a..f`) code that is quick to type but annoying enough to guess. 
 
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/confirmation_code/0.png)<br>
 [Example of a confirmation code prompt](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/confirmation_code/0.png)
