@@ -1,6 +1,8 @@
 ### Manual key typing
  
-Typing long random looking keys is unavoidable, but everything has been done to make this as easy as it can be. The keys use Bitcoin's WIF format which means there are no characters that resemble each other, and the key the user is typing contains a checksum that detects if the user made a typo. If after entering the key the program warns about checksum mismatch, the user can press `<up arrow>` to edit previously entered key. Furthermore, unlike in the pictures in the wiki articles that feature the local testing mode, the keys in non-local-testing mode are split into chunks (3 for local keys, 7 for public keys), and they come with a helpful guide of letters A..Q or A..L:
+Typing long random looking keys is unavoidable, but everything has been done to make this as easy as it can be. The keys use Bitcoin's WIF format which means there are no characters that resemble each other, and the key the user is typing contains a checksum that detects if the user made a typo. 
+
+If after entering the key the program warns about checksum mismatch, the user can press `<up arrow>` to edit previously entered key. Furthermore, unlike in the pictures in the wiki articles that feature the local testing mode, the keys in non-local-testing mode are split into chunks (3 for local keys, 7 for public keys), and they come with a helpful guide of letters A..Q or A..L:
 
     Local key encryption keys:
 
