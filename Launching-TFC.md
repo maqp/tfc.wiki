@@ -1,4 +1,4 @@
-### 1. Launch TFC on each computer
+### 3. Launch TFC on each computer
 
 TFC is launched from one of the launchers in the dash, or from `Internet` submenu under Tails' application menu. The launcher(s) available depend on the one liner selected.
 
