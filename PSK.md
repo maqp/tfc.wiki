@@ -1,4 +1,4 @@
-## 5.2 PSK
+## 10. PSK
 
 ### When to use PSK
 
