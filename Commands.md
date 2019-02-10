@@ -176,7 +176,7 @@ Both nicks and accounts support tab-complete.
 Overwrite all TFC user data from all three computers and power systems off.
 
 
-## Group management commands
+## 12. Group management commands
 
 ### /group create
 `/group create myGroup` creates empty group `myGroup`.
@@ -215,7 +215,7 @@ When one or more existing members are removed from the group, Transmitter Progra
 When a group is removed, Transmitter Program of user asks if it should send a notification to existing group members about leaving the group. If a contact sends the user a message about leaving the group, they must themselves remove the contact from the group to prevent the contact from being able to secretly read messages the user sends to the group. Such "eavesdropping" cannot be prevented as the encryption key is the same as the one used to encrypt private messages to the contact who left group.
 
 
-## 8. Settings
+## 13. Settings
 Setting names, current and default values, and descriptions can be viewed with command
 
     /settings
@@ -226,7 +226,7 @@ Settings can be changed with
 
 Note that settings that affect serial interface require all TFC programs to be restarted. Make sure each program displays a notification that settings will take effect on restart. In the case serial settings are out of sync, the user should either edit each `$HOME/tfc/user_data/*_serial_settings.json` file with text editor, or delete the settings file on all computers to reset the settings. 
 
-#### Traffic masking
+## 14. Traffic masking
 
 Traffic masking is a special mode of operation for Transmitter Program that protects metadata about the type, quantity and schedule of communication at the inconvenience of having to lock a contact or group as recipient.
 
