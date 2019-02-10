@@ -1,4 +1,4 @@
-### 2. Master password
+### 4. Master password
 
 The master password used in Transmitter and Receiver Programs protects all persistent user data including encryption keys, log files, contact lists, group data, and all settings excluding the ones related to serial interface.
 
