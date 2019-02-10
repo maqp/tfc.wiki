@@ -8,7 +8,7 @@ PSK provides post-quantum security and is recommended in cases where users know 
 
 #### 1. Exchange TFC accounts
 
-TFC accounts should be exchanged using some [Authenticated channel](). An authenticated (and preferrably confidential) channel should also be used to agree on the date and location for exchanging the PSK file.
+TFC accounts should be exchanged using some [Authenticated channel](https://en.wikipedia.org/wiki/Secure_channel). An authenticated (and preferrably confidential) channel should also be used to agree on the date and location for exchanging the PSK file.
 
 #### 2. Select the key exchange
 
