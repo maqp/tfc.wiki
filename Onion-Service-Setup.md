@@ -1,5 +1,5 @@
 
-### 3. Onion Service setup 
+### 6. Onion Service setup 
 
 After the master password is set, Transmitter Program creates an ed25519 private key and stores it into a dedicated database. This private key will be automatically exported to the Relay Program on Networked Computer at the start of every session. This private key will be used to start the Tor Onion Service. If the user has any existing contacts, the TFC accounts are also sent to the Relay Program so it can connect to the contacts.
 
