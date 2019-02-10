@@ -45,7 +45,7 @@ TFC has three different installation configurations, and each configuration has 
 
    Local testing configuration is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single computer. It is intended for developers and users who want to try out and study the system before buying additional computers and building the data diode. **Note that this configuration does not provide endpoint security.** It can be used as a secure replacement for Signal/Ricochet however under similar threat model.
 
-For a complete explanation on what the one-liner does, see [this]() wiki article.
+For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
 
 
 ## 2. Installation process
