@@ -1,3 +1,97 @@
+# TFC 1.19.03 Update Log
+
+#### Dependencies
+
+ * New
+    - Git
+
+ * Updated
+    - virtualenv to 16.4.3
+    - cryptography to 2.6.1
+        - cffi to 1.12.2
+    - markupsafe to 1.1.1   
+
+ * Removed
+    - deb.torproject.org-keyring
+    - setuptools PIP-dependency
+
+
+#### Installation
+
+* Moved TFC public key from unreliable PGP key servers to the GitHub repository.
+
+* Re-designed installer one-liner is now more compact and secure: The one-liner now sets permissions of downloaded files
+  before authenticating and running them.
+
+* Fixed issue where gpg threw error `gpg: packet(13) too large` when loading Tor's PGP key from the SKS key server. 
+  Installer now loads Tor's signing key from Tor Project's Onion Service (http://sdscoq7snqtznauu.onion) instead.
+
+* Fixed issue where installer duplicated lines in `/etc/apt/sources.list.d/torproject.list`.
+
+* Replaced `torify` with `torsocks` as `torify` is nowadays only a wrapper for the other.
+
+* Non-TCB installers now upgrade Tor to 0.3.5 before downloading further dependencies using `torsocks`.
+
+* Added separate terminator config file for `dev` install configuration that has correct paths 
+  (fixes [#5](https://github.com/maqp/tfc/issues/5)). Added a launcher for the dev configuration.
+
+* Added uninstaller for the program. The uninstallation can be started by running `bash /opt/tfc/uninstall.sh`
+
+* The installer no longer downloads every file from GitHub repository individually. Instead it now clones the 
+  repository, removes unnecessary files and authenticates the remaining ones. This is much faster.
+
+* The installer configurations for local testing, TCB and Relay configurations now appear identical until they reach the 
+  point where the TCB configuration disconnects. This makes it harder for the attacker to predict if the installation is 
+  for Source Computer.
+
+* The installer no longer creates backup of empty user data directory when the software is re-installed.
+
+
+#### Security
+
+* Fixed bug where constant time context manager for URL token iterator returned prematurely. Note that this bug does 
+  **not** cause a timing attack side channel to determine URL tokens. At worst this bug allows an approved contact to 
+  determine how many contacts the user has added before them. Fixing this security bug only requires the Relay Program 
+  on Networked Computer to be re-installed. This can be done without replacing hardware.
+
+* Moved local testing configuration's Terminator config file to `/opt/tfc/` from where it can not be edited without 
+  root privileges. This prevents malware from editing the path to TFC withing the config file*. Although local testing 
+  configuration is not intended to be endpoint secure, some degree of security can be achieved with access control list. 
+  Thus, users who use local testing configuration for communication should update their clients. 
+
+  *It also prevents user from making edits to Terminator's TFC profile/layout without editing the Terminator config file 
+  manually. This also means users who have created their own terminator configuration file can keep using it without 
+  editing TFC's config file.
+
+* Replaced all asserts with conditional expressions (fixes [#4](https://github.com/maqp/tfc/issues/4)).
+
+
+#### Usability
+
+* Fixed issue where restarted Transmitter Program was unable to reconnect to running Relay Program because Relay Program
+  did not display confirmation code of consecutive `UNENCRYPTED_ONION_SERVICE_DATA` packets.
+
+
+#### Code quality
+
+* Refactored code here and there.
+
+* Updated tests where needed.
+
+
+#### Documentation
+
+* Removed typos where found.
+
+
+#### Known bugs
+
+* During installation, `torsocks` might throw `1551596718 ERROR torsocks[3869]: Unable to resolve. Status reply: 4 (in socks5_recv_resolve_reply() at socks5.c:683)`. This should be mitigated by rerunning the installer one-liner.
+
+
+---
+
+
 # TFC 1.19.01 Update Log
 
 #### Platform
