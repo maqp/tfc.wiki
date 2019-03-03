@@ -208,7 +208,7 @@
 * Significantly improved handling of local keys: Receiver Program now stores the BLAKE2b hashes of local key packets and
   local key decryption keys for the duration of session. Together, these allow the program to
     1. notify the user in case they entered an expired key decryption key
-    2. notify the user in case the received local key packet was and old one
+    2. notify the user in case the received local key packet was an old one
     3. automatically drop repeated local key packets: these packets no longer have to be manually canceled
     4. automatically attempt decryption of queued local key packets in case user enters local key decryption key for
        packet that the Receiver Program has received, but that is has not yet loaded for processing.
