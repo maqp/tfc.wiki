@@ -177,7 +177,7 @@ The Poly1305 is a Wegman-Carter Message Authentication Code also designed by djb
 For more details, see
 * https://cr.yp.to/mac.html
 
-The version used in TFC is the [XChaCha20-Poly1305-IETF](https://tools.ietf.org/html/draft-arciszewski-xchacha-00), a variant of the ChaCha20-Poly1305-IETF ([RFC 7539](https://tools.ietf.org/html/rfc7539)). Quoting [libsodium](https://download.libsodium.org/doc/secret-key_cryptography/aead/chacha20-poly1305#variants), the XChaCha20 (=eXtended-nonce ChaCha20) variant allows encryption of ~2<sup>64</sup> bytes per message, encryption of up to 2<sup>64</sup> messages per key, and safe use of random nonces due to the 192-bit nonce space.
+The version used in TFC is the [XChaCha20-Poly1305-IETF](https://tools.ietf.org/html/draft-arciszewski-xchacha-00), a variant of the ChaCha20-Poly1305-IETF ([RFC 7539](https://tools.ietf.org/html/rfc7539)). Quoting [libsodium documentation](https://download.libsodium.org/doc/secret-key_cryptography/aead/chacha20-poly1305#variants), the XChaCha20 (=eXtended-nonce ChaCha20) variant allows encryption of ~2<sup>64</sup> bytes per message, encryption of up to 2<sup>64</sup> messages per key, and safe use of random nonces due to the 192-bit nonce space.
 
 The reasons for using XChaCha20-Poly1305 in TFC include
 
@@ -519,11 +519,13 @@ The X448 key exchange is described in the following image:
 
 6. Transmitter Program prompts the user to establish an end-to-end encrypted call with Signal by Open Whisper Systems and to verify the TFC public key fingerprints **F** and **F'**. 
 
-8. Transmitter Program encrypts contact's account, nick, message keys **K<sub>M</sub>** and **K<sub>M'</sub>**, and header keys **K<sub>H</sub>** and **K<sub>H'</sub>** with local key **K<sub>L</sub>**.
+7. Transmitter Program encrypts contact's account, nick, message keys **K<sub>M</sub>** and **K<sub>M'</sub>**, and header keys **K<sub>H</sub>** and **K<sub>H'</sub>** with local key **K<sub>L</sub>**.
 
-9. Transmitter Program outputs the ciphertext **CT** to Receiver Program via Networked Computer.
+8. Transmitter Program outputs the ciphertext **CT** to Receiver Program via Networked Computer.
 
-10. Receiver Program decrypts the ciphertext using **K<sub>L</sub>** and stores the contact data, **K<sub>M</sub>**, **K<sub>M'</sub>**, **K<sub>H</sub>** and **K<sub>H'</sub>** to its key and contact database, and displays **cc** to the user. The **cc** is a deterministic, truncated BLAKE2b hash of the Onion Service public key of the contact.
+9. Receiver Program decrypts the ciphertext using **K<sub>L</sub>** and stores the contact data, **K<sub>M</sub>**, **K<sub>M'</sub>**, **K<sub>H</sub>** and **K<sub>H'</sub>** to its key and contact database.
+
+10. Receiver Program displays **cc** to the user. The **cc** is a deterministic, truncated BLAKE2b hash of the Onion Service public key of the contact.
 
 11. The user types the **cc** to transmitter program which completes the key exchange.
 
@@ -728,7 +730,7 @@ Compromise of the Source Computer completely undermines the security of TFC. To 
 Even though Receiver Program does its best to drop invalid packets and authenticate all ciphertexts before decryption and handling, a constant window of opportunity remains to exploit Destination Computer with a carefully crafted packet that might exploit, e.g., a buffer overflow vulnerability in the serial interface's driver, CPython, or PySerial library. The malware delivered as payload might then show arbitrary messages. These messages are however very likely out of context, as there is no way for the adversary to obtain knowledge about the content of plaintexts. Additionally, if Bob's Receiver Program showed forged messages and logging is enabled by both parties, the attack can be detected by cross-comparing Source side log of Alice with Destination side log of Bob and vice versa. To detect malware that displays different messages than it logs, an extensive audit stage -- where messages are either videotaped or observed in real time -- is needed.
 
 
-### Destination Computer covert channel exfiltration
+### Exfiltration of data via covert channels
 
 Unaddressed covert channels could be used to exfiltrate data from the split TCB:
 
@@ -789,7 +791,7 @@ TFC mitigates against the different variations of this attack to the furthest ex
 3. Unknowing exfiltration of key data to an adversary on Networked Computer.
 If malware on Destination Computer makes Receiver Program display a message such as
 
-    > Hey Bob, add my friend David: alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid
+    > Hey Bob, add my friend David: davidw6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid
 
     what could happen is, such contact does not exist at all. Instead, the displayed account is the WIF encoding of a sensitive key such as the root-state of the local key, malware on Destination Computer is trying to exfiltrate. If the user adds this account as contact with Transmitter Program, Relay Program cannot tell the difference when it connects to the purported Onion Service. However, the attacker on Networked Computer can try to decrypt commands with the WIF decoded account and its hash ratchet states. Due to the possibility of such an attack, **the user should never add contacts displayed only by Destination Computer or Receiver Program**.
     
@@ -847,7 +849,7 @@ Since Reed-Solomon introduces computational overhead, users who experience no er
 
 #### Type annotations
 
-TFC is type checked with mypy static type checker to improve code quality. Some warnings still remain so it's a work in progress:
+TFC is type checked with [mypy static type checker](http://mypy-lang.org/) to improve code quality. Some warnings still remain so it's a work in progress:
 
 * `--disallow-untyped-defs --ignore-missing-imports`: 0 warnings
 * `--strict --ignore-missing-imports`: 23 warnings
