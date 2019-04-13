@@ -367,7 +367,7 @@ Commands and message keys need to be encrypted before delivery, and in such case
 
 The following image describes how the local key is delivered from Source to Destination Computer.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
 [Local key delivery protocol](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key.png)
 
 1. Transmitter Program generates three 256-bit symmetric keys: local key **K<sub>L</sub>**, local header key **K<sub>LH</sub>**, and local key encryption key **K<sub>KE</sub>**. It also generates a one byte long confirmation code **cc**.
