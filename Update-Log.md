@@ -1,3 +1,66 @@
+# TFC 1.19.04 Update Log
+
+#### Dependencies
+
+ * Updated
+    - Platform to Ubuntu 19.04 (that has Tor 0.3.5 in its repository)
+    - Python to 3.7
+    - certifi to 2019.3.9
+    - cffi to 1.12.3
+    - Jinja2 to 2.10.1
+    - urllib3 to 1.24.2
+    - Werkzeug to 0.15.2
+
+
+#### Installation
+
+* Network interface killer now leaves loopback interface on. This reduces the time it takes to install virtualenv 
+dependencies for TCB configuration.
+
+
+#### Security
+
+* Switched to best practices in Argon2 key derivation. Transmitter and Receiver Programs now use all free memory in the
+  system, and increase `time_cost` (iterations) from one until key derivation takes as long as it needs (3..4 seconds). 
+  If after `time_cost` has been determined key derivation takes over 4 seconds, suitable value for `memory_cost` is 
+  determined. Closes [#6](https://github.com/maqp/tfc/issues/6). Unfortunately, due to TFC's endpoint security, 
+  providing automatic updates to TCB side software is impossible. Improving Transmitter or Receiver Program's Argon2 
+  security requires reinstalling TFC on a new computer.
+
+* Changed Argon2 memory_cost for PSKs from 62.5 mebibytes to 512 mebibytes. This will break backwards compatibility
+  with previous versions but it's better to set more reasonable value sooner than later. 
+  
+* Fixed broken `/wipe` command during traffic masking. Unfortunately, due to TFC's endpoint security, providing 
+  automatic updates to TCB side software is impossible. Fixing this bug requires reinstalling TFC on a new computer.
+
+* Updated Jinja2 to 2.10.1 to address [CVE-2019-10906](https://nvd.nist.gov/vuln/detail/CVE-2019-10906). Fixing this 
+  security bug only requires the Relay Program on Networked Computer to be re-installed. This can be done without 
+  replacing hardware.
+
+* Updated urllib3 to 1.24.2 to address [CVE-2019-11324](https://nvd.nist.gov/vuln/detail/CVE-2019-11324). Fixing this 
+  security bug only requires the Relay Program on Networked Computer to be re-installed. This can be done without 
+  replacing hardware.
+
+
+#### Code quality
+
+* Switched from custom implementation of PKCS7 padding to the function offered by the `cryptography` library (merges 
+  [#7](https://github.com/maqp/tfc/pull/7).) Thanks [@tannercollin](https://github.com/tannercollin)!
+
+* Removed `kill_background_tor()` function as TFC has not used separately compiled version of Tor for some time.
+
+* Replaced last assert with conditional expression (related to [#4](https://github.com/maqp/tfc/issues/4)).
+
+* Refactored code here and there.
+
+* Fixed some comments and docstrings.
+
+* Fixed some broken tests.
+
+
+---
+
+
 # TFC 1.19.03 Update Log
 
 #### Dependencies

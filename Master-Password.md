@@ -5,6 +5,8 @@ The master password used in Transmitter and Receiver Programs protects all persi
 ### Master password setup
 
 During first launch, Transmitter and Receiver Program prompt the user to enter and confirm the master password. An empty password can be entered, but that is **unsafe**, especially if OS does not use [Full Disk Encryption](https://en.wikipedia.org/wiki/Disk_encryption#Full_disk_encryption). Forgetting the master password renders all user data inaccessible.
+
+**Note: It is recommended to close all other applications before setting up the password: By allowing TFC to use as much memory as possible at this point makes attacker's job that much harder.** 
  
  After the password is entered successfully, the programs find the appropriate settings so that login time with the computer takes at least three seconds: The faster the hardware, the harder it is for a physical attacker to try different passwords. Finding these settings takes about ten seconds.
 
