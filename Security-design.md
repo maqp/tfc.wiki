@@ -220,7 +220,7 @@ The reasons for using BLAKE2b in TFC include
 
 * 128-bit collision/preimage/second-preimage resistance against Grover's algorithm running on a quantum Turing machine.
 
-* The [implementation](https://github.com/python/cpython/tree/3.6/Modules/_blake2) of the algorithm is bundled in Python3.6's hashlib.
+* The [implementation](https://github.com/python/cpython/tree/3.7/Modules/_blake2) of the algorithm is bundled in Python3.7's hashlib.
 
 * Compared to SHA3-256, the algorithm runs faster on CPUs which means better hash ratchet performance.
 
