@@ -309,7 +309,7 @@ The implementation first uses as much memory as possible. It then increases `tim
 
 While this configuration is as good as password based key derivation gets, it is a truism no KDF configuration is strong enough if the user has chosen a weak password (short one or one that's in the attacker's password dictionary).
 
-The 32-byte BLAKE2b digest of the master key is stored together with salt, memory and thread settings into database `{tx,rx}_login_data`. The master key will be derived from the password (entered into TFC's login screen) and salt every time Transmitter and Receiver Programs are launched, and it is only accepted if its hash matches the one in the database. Forgetting the password or tampering/deleting the login data file renders all user-data inaccessible. Under the assumption password remains unbreakable by the adversary, encrypted databases help against following threats:
+The 32-byte BLAKE2b digest of the master key is stored together with `salt`, `time_cost`, `memory_cost` and `parallelism` parameters into database `{tx,rx}_login_data`. The master key will be derived from the password (entered into TFC's login screen) and salt every time Transmitter and Receiver Programs are launched, and it is only accepted if its hash matches the one in the database. Forgetting the password or tampering/deleting the login data file renders all user-data inaccessible. Under the assumption password remains unbreakable by the adversary, encrypted databases help against following threats:
 
 
 ##### Wear leveling:
