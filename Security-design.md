@@ -215,7 +215,7 @@ The reasons for using BLAKE2b in TFC include
    Grøstl, or Skein."
 
 
-* BLAKE shares design elements with SHA-2 that has 16 years of
+* BLAKE shares design elements with SHA-2 that has 18 years of
   [cryptanalysis](https://en.wikipedia.org/wiki/SHA-2#Cryptanalysis_and_validation) behind it.
 
 * 128-bit collision/preimage/second-preimage resistance against Grover's algorithm running on a quantum Turing machine.
