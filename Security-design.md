@@ -521,7 +521,7 @@ The X448 key exchange is described in the following image:
         sender_fingerprint   = blake2b(message=sender_public_key,   key=x448_shared_key, person=b'fingerprint')
         receiver_fingerprint = blake2b(message=receiver_public_key, key=x448_shared_key, person=b'fingerprint')
 
-6. Transmitter Program prompts the user to establish an end-to-end encrypted call with Signal by Open Whisper Systems and to verify the TFC public key fingerprints **F** and **F'**. 
+6. Transmitter Program prompts the user to establish an end-to-end encrypted call with [Signal](https://signal.org/) by Open Whisper Systems and to verify the TFC public key fingerprints **F** and **F'**. 
 
 7. Transmitter Program encrypts contact's account, nick, message keys **K<sub>M</sub>** and **K<sub>M'</sub>**, and header keys **K<sub>H</sub>** and **K<sub>H'</sub>** with local key **K<sub>L</sub>**.
 
