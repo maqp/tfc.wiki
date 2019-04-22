@@ -789,7 +789,7 @@ TFC mitigates against the different variations of this attack to the furthest ex
 
 1. Timing attack, where malware on Destination Computer delays the display of received public key by, e.g., an hour. If the first bit of the key to be exfiltrated is 1, the attacker who monitors Networked Computer can determine that bit by reasonable confidence if the user (re-)initializes the key exchange and outputs a public key to Networked Computer after one hour. This attack is prevented by displaying received public keys on Relay Program only.
 
-2. Timing attack, where malware displays/delays messages from friendly contact and looks for effect on user's replies. This attack is mitigated by having Relay Program determine the timestamp when the message packet was received and deliver that information to Destination Computer, where Receiver Program will display it for that message. The timestamp is displayed with 1ms resolution. The user can detect timing attack if
+2. Timing attack, where malware displays/delays messages from friendly contact and looks for effect on user's replies. This attack is mitigated by having Relay Program determine the timestamp when the message packet was received and deliver that information to Destination Computer, where Receiver Program will display it for that message. The timestamp is displayed with 10ms resolution. The user can detect timing attack if
     1. receiver Program displays the message with identical timestamp much later than Relay Program
     2. no packet with exact same timestamp exists on Relay Program
 
