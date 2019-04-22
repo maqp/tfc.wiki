@@ -352,11 +352,11 @@ TFC databases are padded so that regardless of content, as long as the user has 
 
 Based on the padding formats above
 
-* Contact and key databases will be padded with dummy contacts with dummy data (if necessary)
+* Contact and key databases will be padded with dummy contacts with dummy data (until not necessary, i.e. when the database has 50 contacts and is full. Note that the size of the database can be arbitrary, as long as the number of contacts is a multiple of 10)
 
-* Groups in group database will be padded with dummy members (if necessary)
+* Groups in group database will be padded with dummy members (until not necessary)
 
-* Group database will be padded with dummy groups with dummy members (if necessary)
+* Group database will be padded with dummy groups with dummy members (until not necessary)
 
 Unfortunately, the message log database cannot be effectively padded, so it leaks metadata about the total number of sent and received messages. Because of this, logging of messages is disabled by default. If the setting `logfile_masking` is enabled, Transmitter and Receiver Program of the user will during traffic masking (explained later) log each output assembly packet to prevent an attacker who correlates what Source Computer outputs with the logfile size, from deducing how large portion of the packets were, e.g., whispered messages.
 
