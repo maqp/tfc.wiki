@@ -242,10 +242,6 @@ The purpose of the KDF is to stretch a password into a 256-bit key. Argon2 featu
  
 The used Argon2 version is Argon2d that uses data-dependent memory access, which maximizes security against time-memory trade-off (TMTO) attacks at the risk of side-channel attacks. The IETF recommends using Argon2id (that is side-channel resistant and almost as secure as Argon2d against TMTO attacks) **except** when there is a reason to prefer Argon2d (or Argon2i). The reason TFC uses Argon2d is key derivation only takes place on Source and Destination Computer. As these computers are connected to the Networked Computer only via a data diode, they do not leak any information via side-channels to the adversary. The expected attacks are against physically compromised data storage devices where the encrypted data is at rest. In such situation, Argon2d is the most secure option.
 
-The Argon2 `time_cost` and `memory_cost` are determined by [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html): The implementation first uses as much memory as possible, and increases `time_cost` until the key derivation takes between three and four seconds (the minimum value is set according to the [RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4) for "Key derivation for hard-drive encryption"). Once `time_cost` has been determined, if key derivation takes over four seconds (value we consider too long for decent user experience), `memory_cost` is tweaked by doing a binary search for a value that leads to key derivation time between three and four seconds. 
-
-For PSKs, `memory_cost` is fixed to 512 mebibytes to allow use in low-end hardware (such as netbooks). To ensure long key derivation times, `time_cost` is fixed to 25 that is slow but not unbearably so. 
-
 The implementation of Argon2 used in TFC is the [argon2_cffi](https://github.com/hynek/argon2_cffi) that provides C-bindings for the algorithm's [reference C implementation](https://github.com/P-H-C/phc-winner-argon2).
 
 
@@ -307,7 +303,11 @@ TFC's command `/whisper` allows the user to send a message to the recipient and 
 
 During the initial launch, Transmitter and Receiver Programs first generate a 256-bit salt, and then prompt the user to enter and confirm a master password, that is fed together with the salt into the password based key derivation function Argon2d to derive the 256-bit master key, that will be used to encrypt data at rest.
 
-As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by increasing the memory requirement until key derivation takes at least 3 seconds: a reasonably long duration that does not impact user experience. The number of Argon2d rounds is fixed to conservative amount of 25. While this configuration is as good as password based key derivation gets, it is a truism no KDF configuration is strong enough if the user has chosen a weak password.
+As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by tweaking the `time_cost` and `memory_cost` according to [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html), until key derivation takes at least 3 seconds. The three second minimum is the recommendation for *key derivation for hard-drive encryption* defined in the [Argon2 RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4).
+
+The implementation first uses as much memory as possible. It then increases `time_cost` until the key derivation takes between three and four seconds. Once `time_cost` that exceeds 3 second limit has been determined, if key derivation then takes over four seconds (value we consider too long for decent user experience), `memory_cost` is tweaked by doing a binary search for a value that leads to key derivation time between three and four seconds. 
+
+While this configuration is as good as password based key derivation gets, it is a truism no KDF configuration is strong enough if the user has chosen a weak password (short one or one that's in the attacker's password dictionary).
 
 The 32-byte BLAKE2b digest of the master key is stored together with salt, memory and thread settings into database `{tx,rx}_login_data`. The master key will be derived from the password (entered into TFC's login screen) and salt every time Transmitter and Receiver Programs are launched, and it is only accepted if its hash matches the one in the database. Forgetting the password or tampering/deleting the login data file renders all user-data inaccessible. Under the assumption password remains unbreakable by the adversary, encrypted databases help against following threats:
 
@@ -575,7 +575,8 @@ The PSK exchange protocol is as follows.
 
 2. Transmitter Program prompts the user to enter and confirm a password **Pwd** that will be told to the contact.
 
-3. Transmitter Program derives key encryption key **K<sub>KE</sub>** from **Pwd** and **S** with Argon2d.
+3. Transmitter Program derives key encryption key **K<sub>KE</sub>** from **Pwd** and **S** with Argon2d. 
+The Argon2d's `memory_cost` is fixed to 512 mebibytes to allow interoperability with low-end hardware (such as netbooks) the contact might be using. To ensure long key derivation times, `time_cost` is fixed to 25 that is slow but not unbearably so.
 
 4. Transmitter Program encrypts **K<sub>M</sub>** and **K<sub>H</sub>** using **K<sub>KE</sub>** to create ciphertext **CT<sub>PSK</sub>** and prompts the user to insert a `clean` never before used removable media into Source Computer, into which Transmitter Program then stores **CT<sub>PSK</sub> || S** under file name such as
 
