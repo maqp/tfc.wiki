@@ -881,7 +881,7 @@ TFC installer `install.sh` contains a list of pinned SHA512 hashes for files in 
 
 TFC installer is signed with PGP using 4096-bit RSA key. The fingerprint of this public key is the root of trust for the installation. The private key is generated, and the code is signed with a permanently air-gapped system to ensure exfiltration security of PGP private key.
 
-In addition to SHA-1 fingerprint, the signature verification key is authenticated with the SHA256 hash of the exported public key. This authentication is done by the one-liner used to install TFC. 
+The signature verification key is authenticated with the SHA256 hash of the exported public key. This authentication is done by the one-liner used to install TFC. 
 
 
 #### Shell-injection immune code
