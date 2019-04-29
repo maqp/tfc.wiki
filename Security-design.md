@@ -296,18 +296,18 @@ Sender-based control is an unreliable security feature that is advertised as a w
 
 TFC does, however, provide sender based control over **partially** transmitted data. What this means is, messages longer than 254 bytes (when compressed) are sent over multiple assembly packets. The content is encrypted with an inner layer of XChaCha20-Poly1305, the key of which is concatenated to the ciphertext. As long as the packet delivery is canceled before the 1..2 last assembly packets that contain the inner key are delivered to sender's Relay Program the recipient is unable to decrypt the long transmission. Unfortunately, the inner layer of encryption makes partial transmissions impossible in cases where for example, a dissident must quickly upload as much of the data as possible before their door gets busted down. Such situations are however likely to be much rarer than those where the user realizes they have been sending a large message or file to a wrong contact.
 
-TFC's command `/whisper` allows the user to send a message to the recipient and request it not to be logged. The request is accepted as long as the recipient does not change the behavior of their Receiver Program. It is meant to be used by conversing parties as a mean to choose what messages are logged, and what to keep off-the-record. Providing the feature might appear hypocritical, but at no point is the feature advertised as means to protect the user from the recipient, it only protects the user and recipient from third parties in cases, where the recipient has not disabled the feature.
+TFC's command `/whisper` allows the user to send a message to the recipient and request it not to be logged. The request is accepted as long as the recipient does not change the behavior of their Receiver Program. It is meant to be used by conversing parties as a mean to choose what messages are logged, and what to keep off-the-record. Providing the feature might appear hypocritical, but at no point is the feature advertised as means to protect the user from the recipient, it only protects the user and recipient from third parties in cases where the recipient has not disabled the feature.
 
 
 ## Master key derivation and data at rest
 
 During the initial launch, Transmitter and Receiver Programs first generate a 256-bit salt, and then prompt the user to enter and confirm a master password, that is fed together with the salt into the password based key derivation function Argon2d to derive the 256-bit master key, that will be used to encrypt data at rest.
 
-As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by tweaking the `time_cost` and `memory_cost` according to [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html), until key derivation takes at least 3 seconds. The three second minimum is the recommendation for *key derivation for hard-drive encryption* defined in the [Argon2 RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4).
+As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by tweaking the `time_cost` and `memory_cost` according to [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html), until key derivation takes at least three seconds. The three second minimum is the recommendation for *key derivation for hard-drive encryption* defined in the [Argon2 RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4).
 
-The implementation first uses as much memory as possible. It then increases `time_cost` until the key derivation takes between three and four seconds. Once `time_cost` that exceeds 3 second limit has been determined, if key derivation then takes over four seconds (value we consider too long for decent user experience), `memory_cost` is tweaked by doing a binary search for a value that leads to key derivation time between three and four seconds. 
+The implementation first uses as much memory as possible. It then increases `time_cost` until the key derivation takes between three and four seconds. Once `time_cost` that exceeds three second limit has been determined, if key derivation then takes over four seconds (value we consider too long for decent user experience), `memory_cost` is tweaked by doing a binary search for a value that leads to key derivation time between three and four seconds. 
 
-While this configuration is as good as password based key derivation gets, it is a truism no KDF configuration is strong enough if the user has chosen a weak password (short one or one that's in the attacker's password dictionary).
+While this configuration is as good as password based key derivation gets, it is a truism no KDF configuration is strong enough if the user has chosen a weak password (i.e. a short one or one that's in the attacker's password dictionary).
 
 The 32-byte BLAKE2b digest of the master key is stored together with `salt`, `time_cost`, `memory_cost` and `parallelism` parameters into database `{tx,rx}_login_data`. The master key will be derived from the password (entered into TFC's login screen) and salt every time Transmitter and Receiver Programs are launched, and it is only accepted if its hash matches the one in the database. Forgetting the password or tampering/deleting the login data file renders all user-data inaccessible. Under the assumption password remains unbreakable by the adversary, encrypted databases help against following threats:
 
@@ -348,11 +348,11 @@ TFC databases are padded so that regardless of content, as long as the user has 
 
 * Booleans are stored as single bytes (`\x00` or `\x01`)
 
-* Symmetric keys, public key fingerprints, and TFC accounts (=Tor Onion service Ed25519 keys) are stored as 32-byte strings.
+* Symmetric keys, public key fingerprints, and TFC accounts (=Tor Onion service Ed25519 public keys) are stored as 32-byte strings.
 
 Based on the padding formats above
 
-* Contact and key databases will be padded with dummy contacts with dummy data (until not necessary, i.e. when the database has 50 contacts and is full. Note that the size of the database can be arbitrary, as long as the number of contacts is a multiple of 10)
+* Contact and key databases will be padded with dummy contacts with dummy data (until not necessary, i.e. when the database has 50 contacts and is full).
 
 * Groups in group database will be padded with dummy members (until not necessary)
 
@@ -363,7 +363,7 @@ Unfortunately, the message log database cannot be effectively padded, so it leak
 
 ## Secure communication between Source and Destination Computer
 
-Messaging applications have practically always consisted of two parts: input box and conversation window. In TFC, Transmitter Program is essentially the input box (with visible input history), and Receiver Program is the conversation window. To decrypt messages from Bob, Receiver Program of Alice must have a copy of the symmetric encryption key used by Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Alice must also be displayed by her Receiver Program. As Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from her Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, Receiver Program should be managed via Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from Source Computer to Destination Computer?
+Messaging applications have practically always consisted of two parts: input box and conversation window. In TFC, Transmitter Program is essentially the input box (with visible input history and key/contact management interfaces), and Receiver Program is the conversation window. To decrypt messages from Bob, Receiver Program of Alice must have a copy of the symmetric encryption key used by Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Alice must also be displayed by her Receiver Program. As Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from her Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, Receiver Program should be managed via Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from Source Computer to Destination Computer?
 
 Removable media is slow, introduces a running cost and risks data remanence that endangers forward secrecy. Separate direct data diode enforced channel from Source to Destination Computer is problematic as serial name (e.g. `/dev/ttyUSB0`) mapping is not persistent. Even with UIDs and dedicated interfaces, users could still misconfigure data diode wiring: Source Computer might, therefore, output sensitive data intended for Destination Computer to Networked Computer. In such case infected Networked Computer and Destination Computer might fool the user into thinking data was correctly sent: Source Computer cannot tell what device it is outputting data. Destination Computer, on the other hand, might accept volatile commands from Networked Computer (that appear to come from Source Computer over the trusted channel), and for example remove log files or worse, PSKs that might have been exchanged over meetings that required expensive travel.
 
@@ -372,7 +372,7 @@ Commands and message keys need to be encrypted before delivery, and in such case
 The following image describes how the local key is delivered from Source to Destination Computer.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
-[Local key delivery protocol](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key.png)
+[Local key delivery protocol](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
 
 1. Transmitter Program generates three 256-bit symmetric keys: local key **K<sub>L</sub>**, local header key **K<sub>LH</sub>**, and local key encryption key **K<sub>KE</sub>**. It also generates a one byte long confirmation code **cc**.
 
@@ -382,7 +382,7 @@ The following image describes how the local key is delivered from Source to Dest
 
 4. Transmitter Program displays **K<sub>KE</sub>** on Source Computer screen. The format is the same as Bitcoin's WIF: Base58 with integrated 4-byte checksum, sliced into even length chunks to help with typing.
 
-5. User types **K<sub>KE</sub>** on Receiver Program using Destination Computer's keyboard.
+5. User enters **K<sub>KE</sub>** on Receiver Program using Destination Computer's keyboard.
 
 6. Receiver Program decrypts **CT** using **K<sub>KE</sub>**.
 
