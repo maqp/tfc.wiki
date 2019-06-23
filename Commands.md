@@ -208,7 +208,7 @@ When a new member is added to an existing group, Transmitter program will ask if
 ### /group rm
 `/group rm myGroup David` removes the contact with nick `David` from the group.
 
-When one or more existing members are removed from the group, Transmitter Program will ask if the user wants to send a list of removed members to the remaining members. Removed members never receive notification about them being removed. What happens during removal is, the Transmitter Program of the user stops sending group messages to that contact, and the Receiver Program of the user stops displaying messages redirected by the removed contact to the group window. Removing a contact from a group does not prevent them from sending private messages to the user (this can be blocked by removing the contact from TFC), nor does it prevent any other group members from continuing conversation with the removed contact in the group.
+When one or more existing members are removed from the group, Transmitter Program will ask if the user wants to send a list of removed members to the remaining members. Removed members never receive notification about them being removed. What happens during removal is, the Transmitter Program of the user stops sending group messages to that contact, and the Receiver Program of the user stops displaying messages that the removed contact redirects to the group window. Removing a contact from a group does not prevent them from sending private messages to the user (this can be blocked by removing the contact from TFC), nor does it prevent any other group members from continuing conversation with the removed contact in the group.
 
 `/group rm myGroup` removes group `myGroup`.
 
