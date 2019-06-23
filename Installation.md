@@ -43,7 +43,7 @@ TFC has three different installation configurations, and each configuration has 
 
    **What is local testing?**
 
-   Local testing configuration is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single computer. It is intended for developers and users who want to try out and study the system before buying additional computers and building the data diode. **Note that this configuration does not provide endpoint security.** However, local testing can be used as a secure replacement for Signal/Ricochet under a similar threat model.
+   Local testing configuration is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single computer. It is intended for developers and users who want to try out and study the system before buying additional computers and building the data diode. **Note that this configuration does not provide endpoint security.** However, under a similar threat model (i.e. when adversary is not assumed to be attempting remote exploitation), the local testing configuration can be used as a secure replacement for Signal/Ricochet.
 
 For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
 
