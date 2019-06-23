@@ -165,9 +165,9 @@ Send an "off-the-record*" message to the contact. The message will not be logged
 ### /whois
 `/whois Alice` displays the TFC account of Alice, e.g. `u5oeq6iizrunvze266ygugokvj36pelrdv22quzon4j4ppff4fpuojyd`
 
-`whois u5oeq6iizrunvze266ygugokvj36pelrdv22quzon4j4ppff4fpuojyd` displays the nick of the account, e.g., `Alice`.
+`/whois u5oeq6iizrunvze266ygugokvj36pelrdv22quzon4j4ppff4fpuojyd` displays the nick of the account, e.g., `Alice`.
 
-This command is useful when the user wants to verify who's account is in question when Relay Program (that does not know the nicks of contacts) displays a truncated TFC account.
+The latter command is useful when the user wants to verify whose account is in question when the Relay Program (that does not know the nicks of contacts) displays a truncated TFC account.
 
 Both nicks and accounts support tab-complete.
 
