@@ -362,7 +362,7 @@ The APIs for the raw entropy sources of the LRNG include
 
 * `add_hwgenerator_randomness`: HWRNGs supported by the Linux kernel, if available. The output of the HWRNG device is used to seed the ChaCha20 DRNG if needed, and then to seed the `input_pool` directly when the entropy estimator's value falls below the set threshold. (CPU HWRNG is not processed by the add_hwgenerator_randomness service function). **[BSI pp.52-54]**
 
-* `add_input_randomness`: Key presses, mouse movements, mouse button presses etc. Repeated event values (e.g. key presses or same direction mouse movements) are ignored by the service function.**[BSI p.44]** 
+* `add_input_randomness`: Key presses, mouse movements, mouse button presses etc. Repeated event values (e.g. key presses or same direction mouse movements) are ignored by the service function. **[BSI p.44]** 
 
     The event data consists of four LSBs of the event type, four MSBs of the event code, the event code itself, and the event value, all XORed together. **[BSI p.45]**
     
@@ -374,7 +374,7 @@ The APIs for the raw entropy sources of the LRNG include
 
 * `add_disk_randomness`: Hardware events of block devices, e.g.
       HDDs (but not e.g. SSDs). When a disk event occurs, the block
-      device number as well as the timer state variable disk->random
+      device number as well as the timer state variable `disk->random`
       is mixed into the `input_pool` via add_timer_randomness.
        **[BSI pp.50-51]**
 
@@ -400,10 +400,10 @@ The APIs for the raw entropy sources of the LRNG include
 
     The content of the `fast_pool` is mixed into the `input_pool` once it has data about at least 64 interrupt events, and (unless the ChaCha20 DRNG is being seeded) at least one second has passed since the `fast_pool` was last mixed in. The counter keeping track of the interrupt events is then zeroed. **[BSI pp.45-49]**
     
-    Each interrupt is assumed to contain 1/32 bit of entropy. However, the measured Shannon entropy for each interrupt is 19.2 bits, which means each 128-bit `fast_pool` is fed 1228.8 bits of Shannon entropy.**[BSI p.77]**
+    Each interrupt is assumed to contain 1/32 bit of entropy. However, the measured Shannon entropy for each interrupt is 19.2 bits, which means each 128-bit `fast_pool` is fed 1228.8 bits of Shannon entropy. **[BSI p.77]**
     
-    The entire content of the `fast_pool` is considered to increase the internal entropy of the `input_pool` by 1 bit. If the `RDSEED` (explained below) instruction is available, it is used to obtain a 64-bit value that is also mixed into the input_pool, and the internal entropy of the `input_pool` is
-      considered to have increased by another bit.**[BSI p.48]**
+    The entire content of the `fast_pool` is considered to increase the internal entropy of the `input_pool` by 1 bit. If the `RDSEED` (explained below) instruction is available, it is used to obtain a 64-bit value that is also mixed into the `input_pool`, and the internal entropy of the `input_pool` is
+      considered to have increased by another bit. **[BSI p.48]**
 
 Additional raw entropy sources include
 
@@ -422,7 +422,7 @@ Additional raw entropy sources include
               While the random-seed [might not be mixed in early enough
           during boot to benefit the kernel](https://security.stackexchange.com/questions/183506/random-seed-not-propagating-to-the-entropy-pools-in-a-timely-manner), it is mixed into the `input_pool` before TFC starts.
 
-* User space IOCTL of RNDADDENTROPY. **[BSI p.39]**
+* User space IOCTL of `RNDADDENTROPY`. **[BSI p.39]**
 
 
 #### The `input_pool`
@@ -459,7 +459,7 @@ If more than 80-bits of entropy is requested, the hash-fold-yield-mix-back opera
 
 ##### Reseeding of the input_pool
 
-The `input_pool` is reseeded constantly as random events occur. The events are mixed with the LFSR, one byte at a time. When the `input_pool` is full, more entropy keeps getting mixed in which is helpful in case the entropy estimator is optimistic: At some point the entropy will have reached the maximum of 4096 bits. When the `input_pool` entropy estimator considers the pool to have 4096 bits of entropy, it will output 1024 bits to blocking_pool for the use of /dev/random, and it will then reduce the input_pool's entropy estimator by 1024 bits. **[BSI pp.59-60]**
+The `input_pool` is reseeded constantly as random events occur. The events are mixed with the LFSR, one byte at a time. When the `input_pool` is full, more entropy keeps getting mixed in which is helpful in case the entropy estimator is optimistic: At some point the entropy will have reached the maximum of 4096 bits. When the `input_pool` entropy estimator considers the pool to have 4096 bits of entropy, it will output 1024 bits to `blocking_pool` for the use of `/dev/random`, and it will then reduce the `input_pool`'s entropy estimator by 1024 bits. **[BSI pp.59-60]**
 
 
 #### The The ChaCha20 DRNG
@@ -477,15 +477,15 @@ the internal 64-byte state of the DRNG consists of
 * 4-byte counter (the counter is [actually 64-bits](https://lkml.org/lkml/2019/5/30/867))
 * 12-byte nonce 
 
-In addition, the DRNG state contains a 4-byte timestamp called init_time, that keeps track of when the DRNG was last seeded. **[BSI pp.32-33]**
+In addition, the DRNG state contains a 4-byte timestamp called `init_time`, that keeps track of when the DRNG was last seeded. **[BSI pp.32-33]**
 
 ##### Initialization of the DRNG
 
 The ChaCha20 DRNG is initialized during the boot time of the kernel by using the content of the `input_pool` (considered to have poor entropy at this point **[BSI p.32]**) for key, counter, and nonce parts of the DRNG state.
 
-Each of the three values is XORed with the output from CPU HWRNG obtained via `RDSEED` or `RDRAND` instruction (if available -- otherwise only the key is XORed, and that's done with a timestamp obtained via the RDTSCP instruction). **[BSI pp.32-33]**
+Each of the three values is XORed with the output from CPU HWRNG obtained via `RDSEED` or `RDRAND` instruction (if available -- otherwise only the key is XORed, and that's done with a timestamp obtained via the `RDTSCP` instruction). **[BSI pp.32-33]**
 
-The initialization is completed by setting the init_time to a value that causes the ChaCha20 DRNG to reseed from the input_pool the next time it's called.
+The initialization is completed by setting the `init_time` to a value that causes the ChaCha20 DRNG to reseed from the `input_pool` the next time it's called.
 **[BSI p.33]**
 **[random.c
 [L889](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L889),
@@ -502,7 +502,7 @@ During initialization time of the kernel, the kernel injects four sets of data f
 
 **Fully seeded state**
 
-As of Linux kernel 4.17, if the CPU HWRNG is not trusted, the DRNG is considered fully seeded (256-bit entropy) only after, during initialization time of the kernel, the `input_pool` has reached 128-bit entropy, and the DRNG is reseeded by XORing 128..256 bits from the `input_pool` with the key part of the DRNG state. **[BSI p.138]** The time to reach this state might take up to 90 seconds **[BSI p.70]**, but as the installation of TFC via Tor takes longer than that, the DRNG is most likely fully seeded by the time TFC generates keys and no blocking affects the user experience. According to **[BSI p.39]** and **[BSI p.11]**, the ChaCha20 DRNG blocks until it is fully seeded. This means TFC's key generation also blocks until the ChaCha20 DRNG is fully seeded.
+As of Linux kernel 4.17, if the CPU HWRNG is not trusted, the DRNG is considered fully seeded (256-bit entropy) only after, during initialization time of the kernel, the `input_pool` has reached 128-bit entropy, and the DRNG is reseeded by XORing 128..256 bits from the `input_pool` with the key part of the DRNG state. **[BSI p.138]** The time to reach this state might take up to 90 seconds **[BSI p.70]**, but as the installation of TFC via Tor takes longer than that, the DRNG is most likely fully seeded by the time TFC generates keys and no blocking affects the user experience. According to **[BSI p.39]** and **[LRNG p.11]**, the ChaCha20 DRNG blocks until it is fully seeded. This means TFC's key generation also blocks until the ChaCha20 DRNG is fully seeded.
 
 ##### State transition and output of the DRNG
 
@@ -511,9 +511,9 @@ When outputting from ChaCha20 DRNG to the caller, the ChaCha20 block function is
 [**[chacha.c L889]**](https://github.com/torvalds/linux/blob/master/lib/chacha.c#L87),
 [**[random.c L1064]**](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L1064)
 
-The state of the DRNG is further stirred by XORing the second 32-bit word of the nonce with the output from `RDRAND` instruction, if available.**[BSI p.33]**
+The state of the DRNG is further stirred by XORing the second 32-bit word of the nonce with the output from `RDRAND` instruction, if available. **[BSI p.33]**
 
-Once the amount of requested random data has been generated, the state update function is invoked, which takes a 256-bit block of unused keystream and XORs it with the key part of the ChaCha20 state to ensure backtracking resistance.**[BSI pp.33-34]**
+Once the amount of requested random data has been generated, the state update function is invoked, which takes a 256-bit block of unused keystream and XORs it with the key part of the ChaCha20 state to ensure backtracking resistance. **[BSI pp.33-34]**
 
 According to **[BSI pp.39-40]**, the random bytes used in TFC are obtained with the `getrandom()` syscall instead of the `/dev/urandom` device file. This has two major benefits:
 
