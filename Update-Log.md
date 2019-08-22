@@ -1,3 +1,104 @@
+# TFC 1.19.08 Update Log
+
+#### Dependencies
+
+* Updated
+    - virtualenv to 16.7.3
+    - PySocks to 1.7.0
+    - requests to 2.22.0
+    - certifi to 2019.6.16
+    - urllib3 to 1.25.3
+    - Flask to 1.1.1
+    - Werkzeug to 0.15.4
+    - cryptography to 2.7
+
+
+#### Installation
+
+* Added support for Debian 10. Debian only runs FOSS software, and has [reproducible builds](https://wiki.debian.org/ReproducibleBuilds) 
+  for ~everything. Debian also runs Wayland instead of X11 by default, which offers [GUI isolation](https://lwn.net/Articles/589147/) 
+  between applications. This adds some protection against keyloggers Destination Computer might receive from the 
+  Networked Computer (or from a malicious peer over file transfer). 
+
+* Non-dev install configurations now only make a shallow clone of the repository. This speeds up download and reduces 
+  bandwidth use.
+
+* Moved setuptools from APT to PIP dependency. This means more recent version is used, and it also reduces the number of
+  dependencies that don't have a pinned hash.
+
+* Dev configuration installation now backups `$HOME/tfc` directory instead of removing it.
+
+
+#### Security
+
+* Switched from Argon2d to Argon2id as the algorithm adds side-channel protection in a situation where malware from 
+  Networked Computer (or from a peer via file transfer) infects the Destination Computer and does a side-channel attack 
+  to extract information that speeds up password brute force. Note that if the Destination Computer is running X11, any 
+  user level program can access the keyboard and steal the master password. Using Debian 10 with Wayland (that features 
+  GUI isolation) instead of X11 is therefore highly recommended.
+
+* Updated Werkzeug to 0.15.5 to fix [CVE-2019-14806](https://nvd.nist.gov/vuln/detail/CVE-2019-14806). Fixing this 
+  security bug only requires the Relay Program on Networked Computer to be re-installed. This can be done without 
+  replacing hardware.
+
+* Logfile view and export now requires the user to enter the master password. This can be disabled from settings by 
+  setting `ask_password_for_log_access` to `False`, and then entering the master password. The purpose of the feature is
+  to ensure even if TFC is left open, it's not possible to view message logs without the password. However, the user 
+  must still take care to reset the terminals with the `/reset` command to hide the ephemeral message log as well as any
+  log files viewed during the session with the `/history` command.
+
+* Improved security of the ChaCha20 DRNG by requiring use of kernel version 4.17 or newer. This ensures that when CPU 
+  HWRNG is not trusted, in addition to `fast_pool`, the DRNG also seeds itself from the `input_pool` before considering 
+  itself fully seeded.
+
+* Removed the `check_kernel_entropy` function as input_pool state does not reflect the ChaCha20 DRNG seed level or state.
+
+
+#### Code quality
+
+* Fixed type annotations so that mypy doesn't complain even with `--strict` (and `--ignore-missing-imports`) flag. 
+  There are still several `Any` annotations that need replacing so type checking is still a work in progress.
+
+* Significantly refactored `src.common.crypto` and its tests.
+
+* Significantly refactored `install.sh`.
+
+* Refactored `dd.py` and added tests for it.
+
+* Fixed deprecated syntax used in `shred` subprocess command executed during wipe.
+
+* Fixed typos here and there.
+
+
+#### Documentation
+
+* Significantly improved docstrings of `src.common.crypto` and `tests.common.test_crypto`.
+
+
+#### Stability
+
+* Fixed bug in automatic Argon2 key derivation parameter selection where incorrect value of memory parameter was stored 
+  in some cases.
+
+* Fixed name parsing in file transfer during traffic masking.
+
+
+#### Development
+
+* Mocked `os.system('reset')` calls in unit tests: all tests can now be run in PyCharm as well.
+
+* Hid DeprecationWarnings from third party libraries when running tests with `py.test`.
+
+
+#### Usability
+
+* Reduced longest online check delay of contacts from 16 to 8 seconds. This makes contact appear online sooner when 
+  they log in.
+
+
+---
+
+
 # TFC 1.19.04 Update Log
 
 #### Dependencies
