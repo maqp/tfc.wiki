@@ -425,7 +425,7 @@ Additional raw entropy sources include
 * User space IOCTL of `RNDADDENTROPY`. **[BSI p.39]**
 
 
-#### The `input_pool`
+#### The input_pool
 
 ##### Overview
 
@@ -532,7 +532,7 @@ The ChaCha20 DRNG is reseeded automatically every 300 seconds irrespective of th
 The result is then XORed with the key component of the DRNG state **[BSI p.34]**.
 
 
-#### `getrandom()` and Python
+#### getrandom() and Python
 
 Since Python 3.6.0, `os.urandom` has been a wrapper for the best 
 available CSPRNG. The 3.17 and earlier versions of the Linux kernel
@@ -551,14 +551,12 @@ considered fully seeded, the final minimum requirement is 4.17).
 seeded.
 
 Quoting [PEP 524](https://www.python.org/dev/peps/pep-0524/):
-    "The os.getrandom() is a thin wrapper on the getrandom()
-     syscall/C function and so inherit of its behaviour. For
-     example, on Linux, it can return less bytes than
-     requested if the syscall is interrupted by a signal."
+
+> The os.getrandom() is a thin wrapper on the getrandom() syscall/C function and so inherit of its behaviour. For example, on Linux, it can return less bytes than requested if the syscall is interrupted by a signal."
 
 However, quoting [LWN](https://lwn.net/Articles/606141/) on `getrandom()`:
-    "--reads of 256 bytes or less from /dev/urandom are guaranteed to
-     return the full request once that device has been initialized."
+
+> --reads of 256 bytes or less from /dev/urandom are guaranteed to return the full request once that device has been initialized.
 
 Since the largest key generated in TFC is the 56-byte X448 private
 key, `getrandom()` is guaranteed to always return enough bytes. As a
