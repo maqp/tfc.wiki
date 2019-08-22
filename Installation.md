@@ -12,7 +12,7 @@ Before the user installs TFC on Source/Destination Computer, they must make sure
 * CD/DVD/BR-drives
 * hardware LEDs (covering with thick tape is enough)
 
-The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The Ubuntu 18.04 (or preferably newer) installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
+The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The Ubuntu 19.04 (or preferably newer) installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
 
 
 ## 1. Installation
@@ -26,24 +26,24 @@ If the user does not have a way to verify the fingerprint, they should at least 
 TFC has three different installation configurations, and each configuration has a dedicated one-liner, which is identical except for the first statement. 
 
 
-* Source/Destination Computer running Ubuntu 18.04 (or newer)
+* Source/Destination Computer running Ubuntu 19.04 (or newer)
 
       c='tcb'; f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
 
-* Networked Computer running Ubuntu 18.04 (or newer) / Tails Debian Buster (or newer)
+* Networked Computer running Ubuntu 19.04 (or newer) / Tails Debian Buster (or newer)
     
       c='relay'; f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
 
-* Local testing (on a single computer) on Ubuntu 18.04 (or newer)
+* Local testing (on a single computer) on Ubuntu 19.04 (or newer)
 
       c='local'; f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
 
    **What is local testing?**
 
-   Local testing configuration is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single computer. It is intended for developers and users who want to try out and study the system before buying additional computers and building the data diode. **Note that this configuration does not provide endpoint security.** It can be used as a secure replacement for Signal/Ricochet however under similar threat model.
+   Local testing configuration is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single computer. It is intended for developers and users who want to try out and study the system before buying additional computers and building the data diode. **Note that this configuration does not provide endpoint security.** However, under a similar threat model (i.e. when adversary is not assumed to be attempting remote exploitation), the local testing configuration can be used as a secure replacement for Signal/Ricochet.
 
 For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
 

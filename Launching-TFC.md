@@ -12,7 +12,7 @@ TFC is launched from one of the launchers in the dash, or from `Internet` submen
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1.png)<br>
 [Right-clicking the TFC-LR allows layout selection](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1.png)
   
- LR has TCBs on left, meaning data passes from Left to Right. RL is vice versa. These can be used to simulate mirrored hardware setups similar to those in TFC's reference renderings. In fact, the local testing layout will be used throughout the wiki as it provides convenience during development and makes screenshot management easier. This does not mean users should run TFC in the local testing configuration.
+ LR has TCBs on the left, meaning data passes from left to right. RL is vice versa. These can be used to simulate mirrored hardware setups similar to those in TFC's reference renderings. In fact, the local testing layout is used throughout the wiki as it provides convenience during development and makes screenshot management easier. This does not mean users should run TFC in the local testing configuration.
 
 `TFC-LR` and `TFC-RL` open the standard window:
 

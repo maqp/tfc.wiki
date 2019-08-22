@@ -7,7 +7,7 @@ To provide its security properties, TFC's hardware and software layouts differ f
 
 All programs from secure messaging apps to operating systems are written by imperfect humans. As writing a formal proof of correctness for even the simplest application is a practical impossibility, all programs should be assumed to contain bugs. These bugs can sometimes compromise the security of the system passively (due to eventual erroneous behavior), or they can introduce vulnerabilities that can be exploited by attackers with malicious inputs.
 
-All proper end-to-end encrypted (E2EE) messaging systems store private key(s) exclusively on user's device (endpoint). The holy grail of attacks against E2EE systems is called [exfiltration](https://en.wikipedia.org/wiki/Data_theft) where the sensitive data, namely the private keys or plaintext messages, are stolen from the endpoint. The attack is directed against the [trusted computing base (TCB]](https://en.wikipedia.org/wiki/Trusted_computing_base) of the target system. The overwhelming majority of TCBs are connected to the network and compromising them with polished malware that exploits a [zero-day vulnerability](https://en.wikipedia.org/wiki/Zero-day_(computing)), is trivial and undetectable.
+All proper end-to-end encrypted (E2EE) messaging systems store private key(s) exclusively on user's device (endpoint). The holy grail of attacks against E2EE systems is called [exfiltration](https://en.wikipedia.org/wiki/Data_theft) where the sensitive data, namely the private keys or plaintext messages, are stolen from the endpoint. The attack is directed against the [trusted computing base (TCB)](https://en.wikipedia.org/wiki/Trusted_computing_base) of the target system. The overwhelming majority of TCBs are connected to the network and compromising them with polished malware that exploits a [zero-day vulnerability](https://en.wikipedia.org/wiki/Zero-day_(computing)), is trivial and undetectable.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/1_networked_tcb.png)
 [Networked TCB](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/1_networked_tcb.png)
@@ -301,10 +301,6 @@ The function also takes a salt (256-bit random value in this case) that prevents
  
 The Argon2 version used is the Argon2id, that is the current recommendation of the [draft RFC](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-06#section-9.4). Argon2id uses data-independent memory access for the first half of the first iteration, and data-dependent memory access for the rest. This provides a lot of protection against TMTO attacks which is great because most of the expected attacks are against physically compromised data storage devices where the encrypted data is at rest. Argon2id also adds some security against side-channel attacks that malicious code injected to the Destination Computer might perform. Considering these two attacks, Argon2id is the most secure
 choice.
-
-The Argon2 `time_cost` and `memory_cost` are determined by [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html): The implementation first uses as much memory as possible, and increases `time_cost` until the key derivation takes between three and four seconds (the minimum value is set according to the [RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4) for "Key derivation for hard-drive encryption"). Once `time_cost` has been determined, if key derivation takes over four seconds (value we consider too long for decent user experience), `memory_cost` is tweaked by doing a binary search for a value that leads to key derivation time between three and four seconds. 
-
-For PSKs, `memory_cost` is fixed to 512 mebibytes to allow use in low-end hardware (such as netbooks). To ensure long key derivation times, `time_cost` is fixed to 25 that is slow but not unbearably so. 
 
 The implementation of Argon2 used in TFC is the [argon2_cffi](https://github.com/hynek/argon2_cffi) that provides C-bindings for the algorithm's [reference C implementation](https://github.com/P-H-C/phc-winner-argon2).
 
@@ -628,16 +624,20 @@ Sender-based control is an unreliable security feature that is advertised as a w
 
 TFC does, however, provide sender based control over **partially** transmitted data. What this means is, messages longer than 254 bytes (when compressed) are sent over multiple assembly packets. The content is encrypted with an inner layer of XChaCha20-Poly1305, the key of which is concatenated to the ciphertext. As long as the packet delivery is canceled before the 1..2 last assembly packets that contain the inner key are delivered to sender's Relay Program the recipient is unable to decrypt the long transmission. Unfortunately, the inner layer of encryption makes partial transmissions impossible in cases where for example, a dissident must quickly upload as much of the data as possible before their door gets busted down. Such situations are however likely to be much rarer than those where the user realizes they have been sending a large message or file to a wrong contact.
 
-TFC's command `/whisper` allows the user to send a message to the recipient and request it not to be logged. The request is accepted as long as the recipient does not change the behavior of their Receiver Program. It is meant to be used by conversing parties as a mean to choose what messages are logged, and what to keep off-the-record. Providing the feature might appear hypocritical, but at no point is the feature advertised as means to protect the user from the recipient, it only protects the user and recipient from third parties in cases, where the recipient has not disabled the feature.
+TFC's command `/whisper` allows the user to send a message to the recipient and request it not to be logged. The request is accepted as long as the recipient does not change the behavior of their Receiver Program. It is meant to be used by conversing parties as a mean to choose what messages are logged, and what to keep off-the-record. Providing the feature might appear hypocritical, but at no point is the feature advertised as means to protect the user from the recipient, it only protects the user and recipient from third parties in cases where the recipient has not disabled the feature.
 
 
 ## Master key derivation and data at rest
 
 During the initial launch, Transmitter and Receiver Programs first generate a 256-bit salt, and then prompt the user to enter and confirm a master password, that is fed together with the salt into the password based key derivation function Argon2id to derive the 256-bit master key, that will be used to encrypt data at rest.
 
-As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by increasing the memory requirement until key derivation takes at least 3 seconds: a reasonably long duration that does not impact user experience. The number of Argon2id rounds is fixed to conservative amount of 25. While this configuration is as good as password based key derivation gets, it is a truism no KDF configuration is strong enough if the user has chosen a weak password.
+As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by tweaking the `time_cost` and `memory_cost` according to [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html), until key derivation takes at least three seconds. The three second minimum is the recommendation for *key derivation for hard-drive encryption* defined in the [Argon2 RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4).
 
-The 32-byte BLAKE2b digest of the master key is stored together with salt, memory and thread settings into database `{tx,rx}_login_data`. The master key will be derived from the password (entered into TFC's login screen) and salt every time Transmitter and Receiver Programs are launched, and it is only accepted if its hash matches the one in the database. Forgetting the password or tampering/deleting the login data file renders all user-data inaccessible. Under the assumption password remains unbreakable by the adversary, encrypted databases help against following threats:
+The implementation first uses as much memory as possible. It then increases `time_cost` until the key derivation takes between three and four seconds. Once `time_cost` that exceeds three second limit has been determined, if key derivation then takes over four seconds (value we consider too long for decent user experience), `memory_cost` is tweaked by doing a binary search for a value that leads to key derivation time between three and four seconds. 
+
+While this configuration is as good as password based key derivation gets, it is a truism no KDF configuration is strong enough if the user has chosen a weak password (i.e. a short one or one that's in the attacker's password dictionary).
+
+The 32-byte BLAKE2b digest of the master key is stored together with `salt`, `time_cost`, `memory_cost` and `parallelism` parameters into database `{tx,rx}_login_data`. The master key will be derived from the password (entered into TFC's login screen) and salt every time Transmitter and Receiver Programs are launched, and it is only accepted if its hash matches the one in the database. Forgetting the password or tampering/deleting the login data file renders all user-data inaccessible. Under the assumption password remains unbreakable by the adversary, encrypted databases help against following threats:
 
 
 ##### Wear leveling:
@@ -676,22 +676,22 @@ TFC databases are padded so that regardless of content, as long as the user has 
 
 * Booleans are stored as single bytes (`\x00` or `\x01`)
 
-* Symmetric keys, public key fingerprints, and TFC accounts (=Tor Onion service Ed25519 keys) are stored as 32-byte strings.
+* Symmetric keys, public key fingerprints, and TFC accounts (=Tor Onion service Ed25519 public keys) are stored as 32-byte strings.
 
 Based on the padding formats above
 
-* Contact and key databases will be padded with dummy contacts with dummy data (if necessary)
+* Contact and key databases will be padded with dummy contacts with dummy data (until not necessary, i.e. when the database has 50 contacts and is full).
 
-* Groups in group database will be padded with dummy members (if necessary)
+* Groups in group database will be padded with dummy members (until not necessary)
 
-* Group database will be padded with dummy groups with dummy members (if necessary)
+* Group database will be padded with dummy groups with dummy members (until not necessary)
 
 Unfortunately, the message log database cannot be effectively padded, so it leaks metadata about the total number of sent and received messages. Because of this, logging of messages is disabled by default. If the setting `logfile_masking` is enabled, Transmitter and Receiver Program of the user will during traffic masking (explained later) log each output assembly packet to prevent an attacker who correlates what Source Computer outputs with the logfile size, from deducing how large portion of the packets were, e.g., whispered messages.
 
 
 ## Secure communication between Source and Destination Computer
 
-Messaging applications have practically always consisted of two parts: input box and conversation window. In TFC, Transmitter Program is essentially the input box (with visible input history), and Receiver Program is the conversation window. To decrypt messages from Bob, Receiver Program of Alice must have a copy of the symmetric encryption key used by Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Alice must also be displayed by her Receiver Program. As Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from her Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, Receiver Program should be managed via Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from Source Computer to Destination Computer?
+Messaging applications have practically always consisted of two parts: input box and conversation window. In TFC, Transmitter Program is essentially the input box (with visible input history and key/contact management interfaces), and Receiver Program is the conversation window. To decrypt messages from Bob, Receiver Program of Alice must have a copy of the symmetric encryption key used by Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Alice must also be displayed by her Receiver Program. As Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from her Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, Receiver Program should be managed via Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from Source Computer to Destination Computer?
 
 Removable media is slow, introduces a running cost and risks data remanence that endangers forward secrecy. Separate direct data diode enforced channel from Source to Destination Computer is problematic as serial name (e.g. `/dev/ttyUSB0`) mapping is not persistent. Even with UIDs and dedicated interfaces, users could still misconfigure data diode wiring: Source Computer might, therefore, output sensitive data intended for Destination Computer to Networked Computer. In such case infected Networked Computer and Destination Computer might fool the user into thinking data was correctly sent: Source Computer cannot tell what device it is outputting data. Destination Computer, on the other hand, might accept volatile commands from Networked Computer (that appear to come from Source Computer over the trusted channel), and for example remove log files or worse, PSKs that might have been exchanged over meetings that required expensive travel.
 
@@ -700,7 +700,7 @@ Commands and message keys need to be encrypted before delivery, and in such case
 The following image describes how the local key is delivered from Source to Destination Computer.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
-[Local key delivery protocol](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key.png)
+[Local key delivery protocol](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
 
 1. Transmitter Program generates three 256-bit symmetric keys: local key **K<sub>L</sub>**, local header key **K<sub>LH</sub>**, and local key encryption key **K<sub>KE</sub>**. It also generates a one byte long confirmation code **cc**.
 
@@ -710,7 +710,7 @@ The following image describes how the local key is delivered from Source to Dest
 
 4. Transmitter Program displays **K<sub>KE</sub>** on Source Computer screen. The format is the same as Bitcoin's WIF: Base58 with integrated 4-byte checksum, sliced into even length chunks to help with typing.
 
-5. User types **K<sub>KE</sub>** on Receiver Program using Destination Computer's keyboard.
+5. User enters **K<sub>KE</sub>** on Receiver Program using Destination Computer's keyboard.
 
 6. Receiver Program decrypts **CT** using **K<sub>KE</sub>**.
 
@@ -800,8 +800,8 @@ The path can be observed e.g. with Tor Browser. The upper window shows the URL t
 Security is provided by the following properties:
 
 * The address of Onion Service that belongs to Bob is pinned to Alice's Transmitter and Relay Programs: Malicious contact Chuck is, therefore, unable to change the URL Alice's Relay Program connects to, so they are unable to change the public key **K<sub>P</sub>**.
-* The private key **K<sub>OS</sub>** never leaves Networked Computer, and deriving the private key from Onion address is as hard as [DLP](https://en.wikipedia.org/wiki/Discrete_logarithm#Cryptography) for Curve25519. Chuck is, therefore, unable to create an Onion Service with an identical Onion-address.
-* Upon connection, the purported path is validated in constant time to prevent side-channel attacks from leaking the **SSK**. Chuck is, therefore, unable to obtain the path to request packets it is not authorized to receive. Deriving the SSK from the public key is as hard as DLP for Curve448.
+* The private key **K<sub>OS</sub>** never leaves Networked Computer, and deriving the private key from Onion address is as hard as [ECDLP](https://en.wikipedia.org/wiki/Discrete_logarithm#Cryptography) for Curve25519. Chuck is, therefore, unable to create an Onion Service with an identical Onion-address.
+* Upon connection, the purported path is validated in constant time to prevent side-channel attacks from leaking the **SSK**. Chuck is, therefore, unable to obtain the path to request packets it is not authorized to receive. Deriving the SSK from the public key is as hard as ECDLP for Curve448.
 
 The key exchange used to derive URL token is not authenticated via any means other than by the v3 Onion address in the TFC account. The reason for this is Mallory who has compromised Networked Computer has access to private keys related to the Onion Service in any case. However, while in such situation the outer layer of encryption and the anonymity Tor provides is lost, the situation is similar to that when the outer layer of Signal's encryption (TLS) is broken: There still exists an inner layer of end-to-end encryption that protects the content. The key exchanges related to the inner layer are explained right after the next chapter.
 
@@ -812,13 +812,13 @@ One aspect not mentioned above is only one party needs to obtain the authentic T
 
     http://bobpkjrwo7i3xtryurt4ab4nmo376as7axju5lzimmecrehhzlga56qd.onion/contact_request/alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid
 
-until the Onion Service acknowledges it has received the contact request. The Relay Program of the user will then load the public key used in URL token derivation, and wait if the requested contact accepts the contact request by connecting to the user's Onion Service, deriving the SSK, and offering the TFC data (Transmitter Program's X448 public key or first PSK-message) via the `<address>.onion/SSK/messages` path. Until then, there is no way for the initializer to know if the other party has accepted the contact request.
+until the Onion Service acknowledges it has received the contact request. The Relay Program of the user will then load the public key used in URL token derivation, and wait if the requested contact accepts the contact request by connecting to the user's Onion Service, deriving the SSK, and offering the TFC data (Transmitter Program's X448 public key or first PSK-message) via the `<address>.onion/<SSK>/messages` path. Until then, there is no way for the initializer to know if the other party has accepted the contact request.
  
 ##### Abuse potential
 
 While TFC by default only shows each contact request once per session, there is no computational overhead* to generate valid Onion addresses. The abuse potential of the anonymous contact request is an unfortunate side effect: Since contact requests can't require authentication, attackers can anonymously spam contact requests to a known Onion URL. It is therefore recommended the user keeps their TFC account secret. This also prevents unauthorized users from knowing when the user's TFC is running. 
 
-The attack is not expected to be a major issue as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam turns out to be a problem, contact requests can optionally turned off with the command `/set accept_contact_requests False`.
+The attack is not expected to be a major issue as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam turns out to be a problem, contact requests can optionally turned off with the command `/set accept_contact_requests False`. This does not block adding contacts completely, as the built-in mechanism isn't the only way to exchange Onion addresses.
 
 *One possibility to deal with this issue would be to only display vanity Onion Addresses that have first `n` characters set to some value. For example, by accepting only requests from unique Onion Service accounts that start with e.g. `tfc`, it would force the attacker to generate on average 32,768 keys for every spam request. Setting such limits can however hurt the users on slower hardware, and in some situations such as e.g. having hard copies of TFC accounts would reveal the purpose of the Onion addresses to a third party who finds the list. 
 
@@ -849,7 +849,7 @@ The X448 key exchange is described in the following image:
         sender_fingerprint   = blake2b(message=sender_public_key,   key=x448_shared_key, person=b'fingerprint')
         receiver_fingerprint = blake2b(message=receiver_public_key, key=x448_shared_key, person=b'fingerprint')
 
-6. Transmitter Program prompts the user to establish an end-to-end encrypted call with Signal by Open Whisper Systems and to verify the TFC public key fingerprints **F** and **F'**. 
+6. Transmitter Program prompts the user to establish an end-to-end encrypted call with [Signal](https://signal.org/) by Open Whisper Systems and to verify the TFC public key fingerprints **F** and **F'**. 
 
 7. Transmitter Program encrypts contact's account, nick, message keys **K<sub>M</sub>** and **K<sub>M'</sub>**, and header keys **K<sub>H</sub>** and **K<sub>H'</sub>** with local key **K<sub>L</sub>**.
 
@@ -903,7 +903,7 @@ The PSK exchange protocol is as follows.
 
 2. Transmitter Program prompts the user to enter and confirm a password **Pwd** that will be told to the contact.
 
-3. Transmitter Program derives key encryption key **K<sub>KE</sub>** from **Pwd** and **S** with Argon2id.
+3. Transmitter Program derives key encryption key **K<sub>KE</sub>** from **Pwd** and **S** with Argon2id. The Argon2d's `memory_cost` is fixed to 512 mebibytes to allow interoperability with low-end hardware (such as netbooks) the contact might be using. To ensure long key derivation times, `time_cost` is fixed to 25 that is slow but not unbearably so.
 
 4. Transmitter Program encrypts **K<sub>M</sub>** and **K<sub>H</sub>** using **K<sub>KE</sub>** to create ciphertext **CT<sub>PSK</sub>** and prompts the user to insert a `clean` never before used removable media into Source Computer, into which Transmitter Program then stores **CT<sub>PSK</sub> || S** under file name such as
 
@@ -956,7 +956,7 @@ When the user selects a group, all message and file packets sent to the members 
 
 TFC allows the user to choose whether the members of the group are notified about the user adding/removing contacts to/from their side of the group. Removed members by design never get a notification about them being removed. If the user adds a removed contact back to the group and notifies them about it, only an invitation to join the group is displayed to that contact.
 
-Messages about leaving the group are gentlemen's agreements. For example, in a group of three members, Alice, Bob, and Charlie, Bob leaves the group and sends a notification about it. Relay Program of Alice and Charlie will, in that case, warn them that unless they remove Bob from their side of the group, any message they send to the group should be assumed to be still readable by Bob. Bob does not even have to modify his Receiver Program to do that. All he needs to do is join back to the group and not send a notification about it to the contacts; Since by design, groups use the same keys used in private conversations with the contacts, preventing this kind of 'eavesdropping' would require proprietary software clients which is again a horrible idea.
+Messages about leaving the group are gentlemen's agreements. For example, in a group of three members, Alice, Bob, and Charlie, Bob leaves the group and sends a notification about it. Relay Program of Alice and Charlie will, in that case, warn them that unless they remove Bob from their side of the group, any message they send to the group should be assumed to be still readable by Bob. Bob does not even have to modify his Receiver Program to do that. All he needs to do is join back to the group and not send a notification about it to the contacts; Since by design, groups use the same keys used in private conversations with the contacts, preventing this kind of 'eavesdropping' would require proprietary software clients which is again a horrible idea, and still not safe from a skilled reverse-engineer.
 
 
 ## Removal of metadata
@@ -1024,7 +1024,7 @@ Since Mallory is assumed to have control over Networked Computer, she both knows
 
 Under the hood, Transmitter Program handles traffic masking with five processes: input process, sender process, two instances of noise packet generator processes and a logging process. The input process adds headers and padding to message, file and command assembly packets and places them into either message, file or command queue. The noise processes fill noise queues with noise packets.
 
-Sender process is an infinite loop that loads a boolean value for message, file and noise queues' status, and based on the result, picks the highest priority queue that has a 255-byte long block of plaintext data waiting. Selecting the queue by index is constant time (Python is a high-level language, so guarantees are hard to make). The queues are loaded under ConstantTime context manager to reduce the attack surface further: The actual runtime of the function is much shorter on platforms that meet the minimum system requirements of Ubuntu 18.10 (Dual Core 2GHz, 2GB RAM).
+Sender process is an infinite loop that loads a boolean value for message, file and noise queues' status, and based on the result, picks the highest priority queue that has a 255-byte long block of plaintext data waiting. Selecting the queue by index is constant time (Python is a high-level language, so guarantees are hard to make). The queues are loaded under ConstantTime context manager to reduce the attack surface further: The actual runtime of the function is much shorter on platforms that meet the minimum system requirements of Ubuntu 19.04 (Dual Core 2GHz, 2GB RAM).
 
 Once a file or message packet is loaded from a queue, it will be sent to the recipient or members of the group specified after Transmitter Program was started. The delivery of the packet is again done under the ConstantTime context manager that obfuscates slight errors with timing (XChaCha20-Poly1305 is a constant time cipher, but Python code around it might not be). To add even more security, the constant time value is altered with a random delay specified by kernel CSPRNG. Between each sent packet, sender process checks under separate constant time context manager if a command is available and either outputs the awaiting command or a noise command.
 
@@ -1116,7 +1116,7 @@ TFC mitigates against the different variations of this attack to the furthest ex
 
 1. Timing attack, where malware on Destination Computer delays the display of received public key by, e.g., an hour. If the first bit of the key to be exfiltrated is 1, the attacker who monitors Networked Computer can determine that bit by reasonable confidence if the user (re-)initializes the key exchange and outputs a public key to Networked Computer after one hour. This attack is prevented by displaying received public keys on Relay Program only.
 
-2. Timing attack, where malware displays/delays messages from friendly contact and looks for effect on user's replies. This attack is mitigated by having Relay Program determine the timestamp when the message packet was received and deliver that information to Destination Computer, where Receiver Program will display it for that message. The timestamp is displayed with 1ms resolution. The user can detect timing attack if
+2. Timing attack, where malware displays/delays messages from friendly contact and looks for effect on user's replies. This attack is mitigated by having Relay Program determine the timestamp when the message packet was received and deliver that information to Destination Computer, where Receiver Program will display it for that message. The timestamp is displayed with 10ms resolution. The user can detect timing attack if
     1. receiver Program displays the message with identical timestamp much later than Relay Program
     2. no packet with exact same timestamp exists on Relay Program
 

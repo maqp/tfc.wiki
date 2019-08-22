@@ -81,7 +81,7 @@ The user must then enter the password given to them by their contact to decrypt 
 
 #### 9. Enter the confirmation code
 
-Once Receiver Program has decrypted the PSK file, it will display the user the [confirmation code](https://github.com/maqp/tfc/wiki/Confirmation-Code) that must be written to the Transmitter Program's prompt. (This code is only required to verify the user has indeed imported the PSK, so Transmitter Program knows to remove the "No contact key" label from the PSK when viewing contact details with `/names`.)
+Once Receiver Program has decrypted the PSK file, it will display the user the [confirmation code](https://github.com/maqp/tfc/wiki/Confirmation-Code) that must be written to the Transmitter Program's prompt. (This code is only required to verify the user has indeed imported the PSK, so Transmitter Program knows to remove the trailing "No contact key" label from the key exchange type (PSK) when viewing contact details with `/names`.)
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/18.png)
 [Enter confirmation code](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/18.png)
@@ -94,7 +94,7 @@ This completes the key exchange, but there's one more thing to do:
 
 ### WARNING! Do not skip this step
 
-#### Always assume the PSK transmission media received from contact steals sensitive data from Destination Computer. Never give the media back to the contact. It is the responsibility of the contact to know they cannot have their device back. As the Receiver Program's warning instructs, destroy the transmission media to ensure no data escapes their Destination Computer.
+#### Always assume the PSK transmission media received from contact steals sensitive data from Destination Computer. Never give the media back to the contact. It is the responsibility of the contact to know they cannot have their device back. As the Receiver Program's warning instructs, destroy the transmission media to ensure no data escapes the Destination Computer.
 
 Receiver Program overwrites the PSK on the removable device after keys have been imported. This is however not a strong guarantee. Physically destroy the removable media by hammering/drilling/angle grinding the memory chips, [The Guardian style](https://media.ccc.de/v/camp2015-6799-how_to_destroy_a_laptop_with_top_secrets#t=1627).
 
