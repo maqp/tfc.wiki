@@ -14,7 +14,7 @@ Before the user installs TFC on Source/Destination Computer, they must make sure
 
 The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The Ubuntu 19.04 (or preferably newer) installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
 
-## 0.5 Preparation of OS
+## 1. Preparation of OS
 
 #### Debian
 If you're installing TFC on Debian, make sure the user has sudo privileges.
@@ -41,7 +41,7 @@ This prevents the installer from failing due to background update process with t
 
 
 
-## 1. Installation
+## 2. Installation
 
 When obtaining software online, there is usually a long and complicated PGP-verification system where the user needs to import keys, verify key fingerprints, download software and signature, verify the software with the signature and then install the software if everything was ok.
 
@@ -75,7 +75,7 @@ TFC has three different installation configurations, and each configuration has 
 For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
 
 
-## 2. Installation process
+## 3. Installation process
 
 The installer is fully automatic. For TCB (Source and Destination Computer) configurations, once everything has been downloaded from the network, the installer will turn down network interfaces for the system. TFC will notify the user about this and wait for the user to hit a key before continuing. The user can confirm network goes down from the GNOME menu, where the network interface message `Wired Connected` disappears. To guarantee system stays offline, the user should disconnect the Ethernet cable permanently at this point. Other installation configurations do not show this behavior as they are not supposed to be disconnected from the network.
 
