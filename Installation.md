@@ -16,13 +16,6 @@ The computer should be connected to the network with an Ethernet cable; If the c
 
 ## 0.5 Preparation of OS
 
-#### Upgrade packets before installing TFC
-It's highly recommended you update the OS before installing with  `sudo apt update && sudo apt upgrade -y`. This prevents the installer from failing due to background update process with following message:
-
-    E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)  
-    E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
-
-
 #### Debian
 If you're installing TFC on Debian, make sure the user has sudo privileges.
 
@@ -35,6 +28,18 @@ After reboot, the user should be able to sudo. You can test this by running e.g.
     $ sudo echo test
 
 If the the message `test` is echoed after you enter password, you now have sudo privileges.
+
+#### Upgrade packets before installing TFC
+It's highly recommended you update the OS before installing TFC with
+
+    sudo apt update && sudo apt upgrade -y
+
+This prevents the installer from failing due to background update process with the following message:
+
+    E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)  
+    E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+
+
 
 ## 1. Installation
 
