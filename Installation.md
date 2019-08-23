@@ -30,7 +30,7 @@ After reboot, the user should be able to sudo. You can test this by running e.g.
 If the the message `test` is echoed after you enter password, you now have sudo privileges.
 
 #### Upgrade packets before installing TFC
-It's highly recommended you update the OS before installing TFC with
+For all operation systems, it's highly recommended you update the OS before installing TFC with
 
     sudo apt update && sudo apt upgrade -y
 
