@@ -1,4 +1,4 @@
-## 11. Commands
+## 12. Commands
 
 TFC is controlled by entering commands into the message entry window of the Transmitter Program.
 
