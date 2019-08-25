@@ -32,7 +32,7 @@ If the the message `test` is echoed after you enter password, you now have sudo 
 #### Upgrade packets before installing TFC
 For all operation systems, it's highly recommended you update the OS before installing TFC with
 
-    sudo apt update && sudo apt upgrade -y
+    $ sudo apt update && sudo apt upgrade -y
 
 This prevents the installer from failing due to background update process with the following message:
 
