@@ -14,14 +14,41 @@ Before the user installs TFC on Source/Destination Computer, they must make sure
 
 The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The Ubuntu 19.04 (or preferably newer) installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
 
+## 1. Preparation of OS
 
-## 1. Installation
+#### Debian
+If you're installing TFC on Debian, make sure the user has sudo privileges.
+
+    $ su -
+    # usermod -aG sudo <username>
+    # reboot
+
+After reboot, the user should be able to sudo. You can test this by running e.g.
+
+    $ sudo echo test
+
+If the the message `test` is echoed after you enter password, you now have sudo privileges.
+
+#### Upgrade packets before installing TFC
+For all operation systems, it's highly recommended you update the OS before installing TFC with
+
+    $ sudo apt update && sudo apt upgrade -y
+
+This prevents the installer from failing due to background update process with the following message:
+
+    E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)  
+    E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+
+
+
+## 2. Installation
 
 When obtaining software online, there is usually a long and complicated PGP-verification system where the user needs to import keys, verify key fingerprints, download software and signature, verify the software with the signature and then install the software if everything was ok.
 
 TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above. It does everything except one thing: The signature verification key's SHA-256 fingerprint `20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f` used in the one-liner must be compared with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is the root of trust for the entire project.
 
-If the user does not have a way to verify the fingerprint, they should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning they will detect an attack if the key fingerprint changes prematurely. Additionally, they are protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
+If the user does not have a way to verify the fingerprint, they should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning they will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `Jan 23, 2020`.
+Users are also protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
 
 TFC has three different installation configurations, and each configuration has a dedicated one-liner, which is identical except for the first statement. 
 
@@ -48,7 +75,7 @@ TFC has three different installation configurations, and each configuration has 
 For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
 
 
-## 2. Installation process
+## 3. Installation process
 
 The installer is fully automatic. For TCB (Source and Destination Computer) configurations, once everything has been downloaded from the network, the installer will turn down network interfaces for the system. TFC will notify the user about this and wait for the user to hit a key before continuing. The user can confirm network goes down from the GNOME menu, where the network interface message `Wired Connected` disappears. To guarantee system stays offline, the user should disconnect the Ethernet cable permanently at this point. Other installation configurations do not show this behavior as they are not supposed to be disconnected from the network.
 

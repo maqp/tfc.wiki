@@ -1,4 +1,4 @@
-## 11. Commands
+## 12. Commands
 
 TFC is controlled by entering commands into the message entry window of the Transmitter Program.
 
@@ -35,7 +35,7 @@ Exit TFC on all three computers.
 
 
 ### /export (n)
-Export (n most recent) messages for active contact/group from the encrypted database on Source/Destination Computer. As this will write the specified logs in plaintext, the action must be confirmed by answering `y` or `yes` to the confirmation prompt.
+Export (n most recent) messages for active contact/group from the encrypted database on Source/Destination Computer. As this will write the specified logs in plaintext, the action must be confirmed by answering `y` or `yes` to the confirmation prompt and entering the master password to authenticate the action.
 
 
 ### /file
@@ -51,7 +51,7 @@ Display list of TFC commands and their descriptions.
 
 
 ### /history (n)
-Display log of (n most recent) messages of active contact or group on Receiver Program. This command will also show (n most recent) sent messages for active contact or group on Transmitter Program. Displaying output messages allows users to cross-compare logs and verify e.g. advanced malware has not changed the content of messages after they were decrypted.
+Display log of (n most recent) messages of active contact or group on Receiver Program. This command will also show (n most recent) sent messages for active contact or group on Transmitter Program. Displaying output messages allows users to cross-compare logs and verify e.g. advanced malware has not changed the content of messages after they were decrypted. Viewing the log file requires entering the master password.
 
 
 ### /localkey
