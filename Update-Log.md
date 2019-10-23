@@ -53,6 +53,8 @@
 
 * Increased the amount of run-time validation for the outputs of crypto libraries.
 
+* Removed star imports.
+
 
 #### UI
 
