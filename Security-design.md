@@ -1183,7 +1183,7 @@ Since Reed-Solomon introduces computational overhead, users who experience no er
 TFC is type checked with [mypy static type checker](http://mypy-lang.org/) to improve code quality. Some warnings still remain so it's a work in progress:
 
 * `--strict --ignore-missing-imports`: 4 warnings
-* `--strict`: 32 warnings
+* `--strict`: 31 warnings
 
 #### Unittests
 
