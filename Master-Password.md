@@ -13,6 +13,14 @@ During first launch, Transmitter and Receiver Program prompt the user to enter a
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/password/0.png)
 [New password prompt](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/password/0.png)
 
+
+#### Automatic generation of password
+
+Entering the password `generate` generates a secure password using the EFF wordlist. 
+
+Note: The generated password will be visible on screen, thus the user must be alone when this feature is used. The password should be written down, and the copy should be kept secret and be disposed of as soon as the user has memorized it.
+
+
 ### Login
 
 After setting the master password, Transmitter and Receiver Programs prompt for it every subsequent time the application is launched.

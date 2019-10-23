@@ -87,8 +87,8 @@ This optical gap is guaranteed to be one way because while LEDs show a weak [pho
 
 The hardware configuration that combines data diodes with split TCB has impressive security guarantees. It sets a one-time price tag on endpoint security. As long as Source Computer (transmitter) doesn't output sensitive data (due to programming error or pre-existing malware), the entire system remains secure against **remote** key exfiltration with malware. The malware cannot propagate from Networked Computer to Source Computer, and malware that propagates from Networked Computer to Destination Computer (receiver) is unable to exfiltrate data back to Networked Computer.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb.png)
-[Split TCB](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb2.png)
+[Split TCB](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb2.png)
 
 The data diodes in the illustration above are denoted with standard diode symbol: Data can flow through them in the forward direction (indicated by the triangle-shaped arrowhead), but not in the reverse direction. The puzzled invader represents malware/attacker unable to propagate further and/or access sensitive content.
 
@@ -732,8 +732,8 @@ Confirmation codes are used in TFC to ensure important data like keys were succe
 
 Before user's TFC setup can exchange encrypted messages, files or public keys (**TFC DATA** in the image below), it needs to connect to the recipient. 
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/10_networked_computers.png)
-[TFC connection establishment over V3 Onion Services](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/10_networked_computers.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/10_networked_computers2.png)
+[TFC connection establishment over V3 Onion Services](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/10_networked_computers2.png)
 
 **NOTE**: In the explanation below, single quote `'` is used to denote data from the contact.
 

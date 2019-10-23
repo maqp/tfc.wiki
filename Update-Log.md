@@ -1,3 +1,85 @@
+# TFC 1.19.10 Update Log
+
+#### Dependencies
+
+* Updated
+    - certifi to 2019.9.11
+    - cffi to 1.13.1
+    - cryptography to 2.8
+    - jinja2 to 2.10.3
+    - PySocks to 1.7.1
+    - Setuptools to 41.4.0
+    - urllib3 to 1.25.6
+    - virtualenv to 16.7.7
+    - Werkzeug to 0.16.0
+
+* Removed
+    - asn1crypto
+
+
+#### Installation
+
+* Added support for *buntu 19.10.
+
+* Added support for PureOS.
+
+* Added Relay Program support for Tails 4.0 - The installer uses a separate, more compact one-liner that ignores dpkg 
+  lock check. Tails makes it possible to run a more safe Onion Service: In case the networked endpoint is compromised in 
+  real time, the OS contains no identifying user data (hard disks should not be connected to enforce this). Furthermore, 
+  Tails uses [onion-grater](https://github.com/Whonix/onion-grater) that whitelists dangerous Tor control port commands: 
+  It prevents software running on Tails from e.g. revealing the real IP-address to user-level malware running on Tails.
+
+
+#### Security
+
+* Entering the password `generate` now generates a +128-bit password for the user using the EFF wordlist. Note: The 
+  generated password will be visible on screen, thus the user must be alone when this feature is used. The password 
+  should be written down, and the copy should be kept secret and be disposed of as soon as the user has memorized it.
+
+* Fixed Argon2 to determine memory by looking at MemAvailable instead of MemFree. This fixes slow initial master key 
+  derivation and increases security as more memory is used.
+
+
+#### Stability
+
+* Added missing confirmation codes for delivery of Tx-PSKs.
+
+
+#### Code quality
+
+* Fixed Tor port type annotations.
+
+* Removed several Any type annotations.
+
+* Increased the amount of run-time validation for the outputs of crypto libraries.
+
+
+#### UI
+
+* New icon color scheme that goes well with both OnionShare and Tor Browser icons.
+
+* Fixed typo in public key input guide.
+
+
+#### Documentation
+
+* Added instructions on how to generate the password.
+
+* Updated color scheme for Tor related renderings.
+
+
+#### Possibly bugs:
+
+Tor requires accurate time information. If the system time has any offset (encountered at least with PureOS and Debian
+during testing), torsocks refuses to function properly and the TFC won't install.
+
+To protect users' privacy, TFC in installed over Tor. Speed of Tor varies, so sometimes some component can timeout, and
+TFC won't install in those cases. There is no better fix than to try again.
+
+
+---
+
+
 # TFC 1.19.08 Update Log
 
 #### Dependencies
