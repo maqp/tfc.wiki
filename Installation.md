@@ -36,7 +36,7 @@ For all operation systems, it's highly recommended you update the OS before inst
 
 This prevents the installer from failing due to background update process with the following message:
 
-    E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)  
+    E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)
     E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
 
 
@@ -47,21 +47,22 @@ When obtaining software online, there is usually a long and complicated PGP-veri
 
 TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above. It does everything except one thing: The signature verification key's SHA-256 fingerprint `20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f` used in the one-liner must be compared with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is the root of trust for the entire project.
 
-If the user does not have a way to verify the fingerprint, they should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning they will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `Jan 23, 2020`.
-Users are also protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
+If the user does not have a way to verify the fingerprint, they should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning they will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `Jan 23, 2020`. Users are also protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
 
-TFC has three different installation configurations, and each configuration has a dedicated one-liner, which is identical except for the first statement. 
+TFC has four different installation configurations, each with a dedicated one-liner.
 
-
-* Source/Destination Computer running Ubuntu 19.04 (or newer)
+* Source/Destination Computer running *buntu 19.10 / Debian10 / PuresOS9
 
       c='tcb'; f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
 
-* Networked Computer running Ubuntu 19.04 (or newer) / Tails Debian Buster (or newer)
+* Networked Computer running *buntu 19.10 / Debian10 / PuresOS9
     
       c='relay'; f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
+* Networked Computer running Tails 4.0
+    
+      c='relay'; f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
 * Local testing (on a single computer) on Ubuntu 19.04 (or newer)
 
