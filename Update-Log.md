@@ -1,3 +1,36 @@
+# TFC 1.19.11 Update Log
+
+#### Dependencies
+
+* Updated
+    - argon2_cffi to 19.2.0
+    - cffi to 1.13.2
+    - Setuptools to 41.6.0
+    - six to 1.13.0
+    - urllib3 to 1.25.7
+
+
+#### Security
+
+* Enabled `--no-deps` flag for PIP installation. This prevents any third party packages not explicitly allowed.
+
+
+#### Confidentiality
+
+* Changing master password now requires the user to enter the current master password first. This plugs a hole in 
+  accessing logs by changing the password to something the physical attacker chooses.
+
+
+#### Availability
+
+* All TFC databases are now atomic. This should prevent corruption of databases in case of a sudden power outage.
+
+* Master password change and resulting database re-encryption is now also atomic.
+
+
+---
+
+
 # TFC 1.19.10 Update Log
 
 #### Dependencies
