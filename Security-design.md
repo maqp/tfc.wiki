@@ -508,7 +508,7 @@ As of Linux kernel 4.17, if the CPU HWRNG is not trusted, the DRNG is considered
 
 When outputting from ChaCha20 DRNG to the caller, the ChaCha20 block function is invoked repeatedly until the requested number of bytes are generated. Each invoke yields a 64-byte output block that is essentially part of the keystream that in the context of stream cipher would be XORed with the plaintext to produce the ciphertext. With each generated block the internal 32-bit counter value of the ChaCha20 state is incremented by one to ensure unique blocks.
  **[BSI p.33]**,
-[**[chacha.c L87]**](https://github.com/torvalds/linux/blob/master/lib/chacha.c#L87),
+[**[chacha.c L89]**](https://github.com/torvalds/linux/blob/master/lib/crypto/chacha.c#L89#L89),
 [**[random.c L1064]**](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L1064)
 
 The state of the DRNG is further stirred by XORing the second 32-bit word of the nonce with the output from `RDRAND` instruction, if available. **[BSI p.33]**
