@@ -1,3 +1,47 @@
+# TFC 1.19.12 Update Log
+
+#### Dependencies
+
+* Updated
+    - virtualenv to 16.7.8
+    - certifi to 2019.11.28
+    - setuptools to 42.0.2
+
+
+#### Security
+
+* Tor port number is now chosen using `SystemRandom` instead of `random`.
+
+* Switched to using absolute paths for binaries called by the software (Travis prevents using them for tests however).
+
+
+#### Usability
+
+* Initial master key derivation now displays parameters being tested and the key derivation time once it finishes. This
+  ensures the user is aware of what is going on while the process takes place.
+
+
+#### Code quality
+
+* Split functions to smaller pieces to reduce McCabe complexity.
+
+* Solved last cyclic import that required in-function import.
+
+* Added mypy badge as `--strict --ignore-missing-imports` no longer complains. Removed more `Any` annotations.
+
+* Added Codacy code quality metrics badge.
+ 
+* Added CodeFactor code quality metrics badge.
+
+* The code style is now black.
+
+* Removed some duplicate code.
+
+* Refactored code here and there.
+
+---
+
+
 # TFC 1.19.11 Update Log
 
 #### Dependencies
