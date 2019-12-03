@@ -508,7 +508,7 @@ As of Linux kernel 4.17, if the CPU HWRNG is not trusted, the DRNG is considered
 
 When outputting from ChaCha20 DRNG to the caller, the ChaCha20 block function is invoked repeatedly until the requested number of bytes are generated. Each invoke yields a 64-byte output block that is essentially part of the keystream that in the context of stream cipher would be XORed with the plaintext to produce the ciphertext. With each generated block the internal 32-bit counter value of the ChaCha20 state is incremented by one to ensure unique blocks.
  **[BSI p.33]**,
-[**[chacha.c L87]**](https://github.com/torvalds/linux/blob/master/lib/chacha.c#L87),
+[**[chacha.c L89]**](https://github.com/torvalds/linux/blob/master/lib/crypto/chacha.c#L89#L89),
 [**[random.c L1064]**](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L1064)
 
 The state of the DRNG is further stirred by XORing the second 32-bit word of the nonce with the output from `RDRAND` instruction, if available. **[BSI p.33]**
@@ -722,7 +722,7 @@ After a contact has been added, a new local key can be created with Transmitter 
 
 #### Confirmation codes
 
-Confirmation codes are used in TFC to ensure important data like keys were successfully delivered, before the program allows the user to continue. The confirmation code is designed to be as short as possible to type, but complex enough (256 choices), so the user does not attempt to brute force it. If due to a loose connection or transmission error data (like the **CT** above) was not delivered to Destination Computer, the packet can be resent simply by pressing `<enter>`.
+Confirmation codes are used in TFC to ensure important data like keys were successfully delivered, before the program allows the user to continue. The confirmation code is designed to be as short as possible to type, but complex enough (256 choices), so the user does not attempt to brute force it. If due to a loose connection or transmission error data (like the **CT** above) was not delivered to Destination Computer, the packet can be resent simply by pressing <kbd>Enter</kbd>.
 
 
 ## Adding contact
@@ -865,7 +865,7 @@ Any messages received from the participant who completed the key exchange first,
 
 Fingerprints are human readable values intended to verify the key exchange was not under Man-in-The-Middle attack (MITM). MITM attacks can not be solved by cryptography itself, thus it is paramount that the users check their fingerprints match.
 
-The fingerprints verified in step 6 above are presented in the decimal format to make pronunciation fast and easy in any language. We believe the proper balance between convenience and security is to always display and ask the user to verify the fingerprint, but not force them to do so. Transmitter Program stores the public key fingerprint pair into the contact database. Fingerprint verification can be skipped by pressing `Ctrl + C` in the "Did the fingerprints match" y/n prompt. This sets the fingerprint verification status as `(Unverified)`. The fingerprints can be verified at later point with the command `/verify`. 
+The fingerprints verified in step 6 above are presented in the decimal format to make pronunciation fast and easy in any language. We believe the proper balance between convenience and security is to always display and ask the user to verify the fingerprint, but not force them to do so. Transmitter Program stores the public key fingerprint pair into the contact database. Fingerprint verification can be skipped by pressing <kbd>Ctrl</kbd> + <kbd>C</kbd> in the "Did the fingerprints match" `y/n` prompt. This sets the fingerprint verification status as `(Unverified)`. The fingerprints can be verified at later point with the command `/verify`. 
 
 If MITM attack is detected during fingerprint comparison, users should select `No (=keys did not match)` which aborts the key exchange. They should try again later or preferably if they know each other and can, meet and exchange PSKs.
 
@@ -1135,7 +1135,7 @@ If malware on Destination Computer makes Receiver Program display a message such
 
 ### Shoulder surfing
 
-TFC allows the user to quickly clear all screens with command `<space> <space> <enter>`. Messages can then be re-displayed with the command `/msg <nick>`. If the user wishes to clear the ephemeral message log, they can issue the command `/reset`. The user can also enable the setting `double_space_exits` on Transmitter Program to enable panic exit functionality that resets all screens and closes TFC (preventing, e.g., impersonation and log file access without master password). With the setting on, the command `/clear` can still be used to clear TFC screens. The highest protection against physical threats is achieved with `/wipe` command that requires the user to confirm the erasure. The command overwrites all user data on all three computers and powers them down. With full disk encryption and DDR3 memory, this should offer sufficient protection against cold boot attacks.
+TFC allows the user to quickly clear all screens with command <kbd>space</kbd>, <kbd>space</kbd>, <kbd>enter</kbd>. Messages can then be re-displayed with the command `/msg <nick>`. If the user wishes to clear the ephemeral message log, they can issue the command `/reset`. The user can also enable the setting `double_space_exits` on Transmitter Program to enable panic exit functionality that resets all screens and closes TFC (preventing, e.g., impersonation and log file access without master password). With the setting on, the command `/clear` can still be used to clear TFC screens. The highest protection against physical threats is achieved with `/wipe` command that requires the user to confirm the erasure. The command overwrites all user data on all three computers and powers them down. With full disk encryption and DDR3 memory, this should offer sufficient protection against cold boot attacks.
 
 Clearing or resetting Relay Program display on Networked Computer is disabled during traffic masking to prevent an adversary who has compromised Networked Computer from figuring out commands are being issued. During traffic masking, the clear-command actuation speed depends on command packet queue length. Also depending on delay settings, it might take a while before the screen clearing command is delivered to the Destination Computer.
 
