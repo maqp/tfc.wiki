@@ -9,12 +9,12 @@ The primary goal of TFC is to provide secure communications under the emerging t
 
 ##### 1. Passive eavesdropping
 
-[Passive eavesdropping](https://en.wikipedia.org/wiki/Upstream_collection) of the backbone of the Internet is the most common form of surveillance. TFC is end-to-end encrypted with 256-bit XChaCha20-Poly1305, a state of the art symmetric cipher that will not be broken even by a [universal quantum computer](https://en.wikipedia.org/wiki/Quantum_Turing_machine) running [Grover's algorithm](https://en.wikipedia.org/wiki/Grover%27s_algorithm). The weak link is, however, public key cryptography, the X448 key exchange to be specific. While X448 is in practice unbreakable by classical super computers, large Quantum computers running so-called [Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm) will eventually be able to break the X448 key exchange, leading to retrospective decryption of conversations based on X448. If such threats are part of the threat model, TFC also has support for password-protected pre-shared keys (PSK) that cannot be broken by a quantum computer.
+[Passive eavesdropping](https://en.wikipedia.org/wiki/Upstream_collection) of the backbone of the Internet is the most common form of surveillance. TFC is end-to-end encrypted with 256-bit XChaCha20-Poly1305, a state of the art symmetric cipher that will not be broken even by a [universal quantum computer](https://en.wikipedia.org/wiki/Quantum_Turing_machine) running [Grover's algorithm](https://en.wikipedia.org/wiki/Grover%27s_algorithm). The weak link is, however, public key cryptography, the X448 key exchange to be specific. While X448 is in practice unbreakable by classical super computers, large quantum computers running so-called [Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm) will eventually be able to break the X448 key exchange, leading to retrospective decryption of conversations that relied on the key exchange protocol. If such threats are part of the threat model, TFC also has support for password-protected pre-shared keys (PSK) that cannot be broken by a quantum computer.
 
 
 ##### 2. Compromise of server-side logs
 
-TFC is native software that excluding packet routing runs exclusively on users' devices. The Tor Onion Service (i.e., the server) runs on user's Networked Computer and only sees encrypted data. Private keys or plaintexts are never uploaded to any third party in the network.
+TFC is a p2p system that uses native software -- excluding packet routing it runs exclusively on users' devices. The Tor Onion Service (i.e., the server) runs as part of the Relay Program on user's Networked Computer and only sees encrypted data. Private keys or plaintexts are never uploaded to any third party in the network.
 
 
 ##### 3. MITM attacks against end-to-end encryption
@@ -24,7 +24,7 @@ Man-in-the-middle attacks against the end-to-end encryption can be detected by c
 
 ##### 4. Computer Network Exploitation (CNE) after setup
 
-After setup, TFC cannot be remotely compromised, as the hardware data diode physically blocks either insertion of malware or exfiltration of keys/plaintexts with inserted malware. TFC is currently the **only** tool that offers such protection. CNE might sound like a non-issue as it has traditionally been considered targeted surveillance, but it turns out nation-states are rapidly automating it, meaning it will become the 
+After setup, TFC cannot be remotely compromised, as the hardware data diode physically blocks either insertion of malwarem or exfiltration of keys/plaintexts with inserted malware. TFC is currently the **only** tool that offers such protection. CNE might sound like a non-issue as it has traditionally been considered targeted surveillance, but it turns out nation-states are rapidly automating it, meaning it will become the 
 [mass](https://theintercept.com/2014/03/12/nsa-plans-infect-millions-computers-malware/) 
 [surveillance](https://www.wired.co.uk/article/how-spies-will-circumvent-encryption-anyway) 
 [of](https://theintercept.com/document/2015/06/11/sidtoday-interview-sid-hacker/) 
@@ -36,14 +36,15 @@ After setup, TFC cannot be remotely compromised, as the hardware data diode phys
 ##### 1. TLS-MITM attack against installer using private keys of server / CA
 
 As long as the user has a way (face to face meeting with the developer or 
-[web of trust](https://en.wikipedia.org/wiki/Web_of_trust)) to obtain the authentic fingerprint of the PGP key used to sign the installer, installation is mostly secure against MITM attacks. TFC is installed with a one-liner, the pinned SHA256 fingerprint of which authenticates the 4096-bit PGP/RSA signature verification key, which in turn authenticates the installer. If the attacker has a sufficient universal quantum computer that is capable of running Shor's algorithm, the authenticity of the installer cannot be reliably guaranteed with PGP signatures. The installer comes with pinned SHA512 hashes of all files downloaded from TFC's GitHub repository. These files include the `requirements*.txt`-files that contain the SHA512 hashes for dependencies downloaded over [PIP](https://en.wikipedia.org/wiki/Pip_(package_manager)). However, TFC requires dependencies (namely git, libssl-dev, net-tools, python3-pip, python3-setuptools, python3-tk, and  Tor) that are downloaded with APT, and while the related public signature verification key is pinned to the OS, exfiltration security of private signing keys of third parties cannot be guaranteed.
+[web of trust](https://en.wikipedia.org/wiki/Web_of_trust)) 
+to obtain the authentic fingerprint of the PGP key used to sign the installer, installation is mostly secure against MITM attacks. TFC is installed with a one-liner, the pinned SHA256 fingerprint of which authenticates the 4096-bit PGP/RSA signature verification key, which in turn authenticates the installer. If the attacker has a sufficient universal quantum computer that is capable of running Shor's algorithm, the authenticity of the installer cannot be reliably guaranteed with PGP signatures. The installer comes with pinned SHA512 hashes of all files downloaded from TFC's GitHub repository. These files include the `requirements*.txt`-files that contain the SHA512 hashes for dependencies downloaded over [PIP](https://en.wikipedia.org/wiki/Pip_(package_manager)). However, TFC requires dependencies (namely git, libssl-dev, net-tools, python3-pip, python3-setuptools, python3-tk, and Tor) that are downloaded with APT, and while the related public signature verification key is pinned to the OS, exfiltration security of private signing keys of third parties cannot be guaranteed.
 
 
 ### Attacks TFC is not secure against
 
 ##### 1. Key/plaintext exfiltration with malware installed remotely before/during setup
 
-If the Source Computer is compromised before or during setup, it can later covertly transmit private keys through the serial interface to malware on Networked Computer that forwards the keys to an adversary in the network. The risk is real, but in comparison, all other end-to-end encrypted protocols such as  [Signal protocol](https://signal.org/docs/specifications/doubleratchet/) and [OTR](https://otr.cypherpunks.ca/Protocol-v3-4.1.1.html) are vulnerable to key exfiltration attacks **all the time**, as the operation of applications using the protocols requires that the TCB remain connected to the Internet. In TFC the window of opportunity to exfiltrate keys from Source Computer closes permanently after installation.
+If the Source Computer is compromised before or during setup, it can later covertly transmit private keys through the serial interface to malware on Networked Computer that then forwards the keys to an adversary in the network. The risk is real, but in comparison, all other end-to-end encrypted protocols such as the [Signal protocol](https://signal.org/docs/specifications/doubleratchet/) and [OTR](https://otr.cypherpunks.ca/Protocol-v3-4.1.1.html) are vulnerable to key exfiltration attacks **all the time**, as the operation of applications using the protocols requires that the TCB remain connected to the Internet. In TFC the window of opportunity to exfiltrate keys from Source Computer closes permanently after installation.
 
 
 ##### 2. Remote compromise of Destination Computer
@@ -52,14 +53,14 @@ Receiver Program authenticates all received packets using Poly1305 MACs. Despite
 
 1. Destroy data with, e.g., an injected shell command.
 
-2. Display arbitrary messages: This attack is also part of the security problem, but luckily it is very difficult, as the attacker has no way to learn the actual content of the on-going conversation. Therefore, the displayed message is very likely to be out of context. If the forged messages are logged, the attack can be detected by cross-comparing Transmitter Program's log of Alice with Receiver Program's log of Bob and vice versa. Assurance against malware substituting content only in displayed messages can be increased with an extended audit period during which displays of both devices are either recorded or observed simultaneously.
+2. Display arbitrary messages: This attack is also part of the security problem, but luckily it is very difficult, as the remote attacker has no way to learn the actual content of the on-going conversation. Therefore, the displayed message is very likely to be out of context. If the forged messages are logged, the attack can be detected by cross-comparing Transmitter Program's log of Alice with Receiver Program's log of Bob and vice versa. Assurance against malware substituting content only in the displayed messages can be increased with an extended audit period during which displays of both devices are either recorded or observed simultaneously.
 
 
 ##### 3. Key/plaintext exfiltration over any covert channel the user has not addressed
 
-* User might reuse removable media used to deliver PSKs. In such case Destination Computer could infect Source Computer that could then exfiltrate sensitive data. The PSK transmission media from an untrustworthy contact might also contain a covert transmitter.
+* The user might reuse removable media used to deliver PSKs. In such case Destination Computer could infect Source Computer that could then exfiltrate sensitive data. The PSK transmission media from an untrustworthy contact might also contain a covert transmitter, that accompanied malware might use to exfiltrate key material.
 
-* User might forget to remove wireless interfaces such as Wifi, LTE, Bluetooth, and NFC from Source or Destination Computer. The interface could then be used to infiltrate malware or exfiltrate keys. 
+* The user might forget to remove wireless interfaces such as Wifi, LTE, Bluetooth, and NFC from Source or Destination Computer. The interface could then be used to infiltrate malware or exfiltrate keys. 
 
 * In addition to these channels, multiple covert ones -- that could leak or be used to exfiltrate keys from Source or Destination Computer -- have been found:
      
@@ -76,7 +77,7 @@ Receiver Program authenticates all received packets using Poly1305 MACs. Despite
         * Power lines (eavesdropped by tapping into the main electrical service panel of the building)
             * Controlled power consumption ([PowerHammer](https://arxiv.org/pdf/1804.04014.pdf))
         * Acoustic channel (eavesdropped by a nearby microphone or laser microphone that has line-of-sight)
-            * Fan pitch changes ([Fansmitter](https://arxiv.org/pdf/1606.05915.pdf))
+            * Fan noise pitch changes ([Fansmitter](https://arxiv.org/pdf/1606.05915.pdf))
             * Mechanical drive (ROM, HDD etc) sounds ([DiskFiltration](https://arxiv.org/pdf/1608.03431.pdf))
             * Inaudibly high sounds from speakers to mics ([O`Malley, Choo](https://aisel.aisnet.org/cgi/viewcontent.cgi?referer=&httpsredir=1&article=1168&context=amcis2014), [Hanspach, Goetz](http://www.jocm.us/uploadfile/2013/1125/20131125103803901.pdf))
             * Inaudibly high sound from speakers to speakers ([MOSQUITO]([MOSQUITO](https://www.bleepingcomputer.com/news/security/data-exfiltration-technique-steals-data-from-pcs-using-speakers-headphones/)))
@@ -101,12 +102,12 @@ Receiver Program authenticates all received packets using Poly1305 MACs. Despite
 
 ##### 4. Covert channel based on user interaction
 
-There exists a possibility, where an attacker could compromise Destination Computer in a way that makes the device display some message based on key data. The user's reaction to that message on Source Computer that is visible either to Networked Computer (i.e., when traffic masking is disabled) or to the recipient (i.e., when the attacker is also a contact), can leak key data to the adversary. The only way to prevent this is to enable TFC's traffic masking feature and to vet contacts carefully.
+There exists a possibility, where an attacker could compromise Destination Computer in a way that makes the device display some message based on key data. The user's reaction to that message on Source Computer that is visible either to the Networked Computer (i.e., when traffic masking is disabled) or to the recipient (i.e., when the attacker is also a contact), can leak key data to the adversary. The only way to prevent this is to enable TFC's traffic masking feature and to vet contacts carefully.
 
 
 ##### 5. Close proximity surveillance and house intrusion
 
-TFC is designed to protect against **remote** data exfiltration. It does not prevent someone in the close proximity of the user from eavesdropping on any malicious/unintended emissions. It is a truism TFC also does not prevent anyone from installing [key loggers](https://en.wikipedia.org/wiki/Hardware_keylogger) or spy cameras in the space TFC is operated in, nor from physically observing screen and keyboard of the user.
+TFC is designed to protect against **remote** data exfiltration. It does not prevent someone in the close proximity of the user from eavesdropping on any malicious/unintended emissions. It is a truism TFC also does not prevent anyone from installing [key loggers](https://en.wikipedia.org/wiki/Hardware_keylogger) or spy cameras in the space TFC is operated in, nor from physically the observing screen and the keyboard of the user.
 
 TFC encrypts persistent user data to prevent impersonation and simple forms of physical data exfiltration, but weak password or keyloggers remotely installed on Destination Computer can still compromise persistent data if the system is later physically compromised. Use of 
 [full-disk-encryption (FDE)](https://en.wikipedia.org/wiki/Disk_encryption#Full_disk_encryption) 
@@ -121,59 +122,59 @@ TFC provides forward secrecy meaning retrospective decryption of unlogged messag
 
 Nation-state actors have been caught 
 [installing malicious implants into hardware ordered online](https://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/). 
-If hardware such as computers/optocouplers user has bought is pre-compromised to the point, it actively undermines the security of the user, TFC (or any other piece of software for that matter) is unable to provide security on that hardware.
+If hardware such as computers/optocouplers user has bought is pre-compromised to the point it actively undermines the security of the user, TFC (or any other piece of software for that matter) is unable to provide security on that hardware.
 
 
 ### Will TFC hide my metadata?
 
-Below is a dissection of different types attacks to obtain metadata about user activity. These attacks are made by two different types of attackers: Eve is the eavesdropper who is monitoring traffic at ISP level. Mallory is a malicious active attacker who has compromised the Networked Computer and is observing what inputs the computer receives from the network, Source Computer, and local peripherals, and what it outputs to Networked Computer's screen and Destination Computer.
+Below is a dissection of different types attacks to obtain metadata about user activity. These attacks are made by two different types of attackers: Eve is the eavesdropper who is monitoring traffic at ISP level. Mallory is a malicious active attacker who has compromised the Networked Computer and is observing what inputs the computer receives from the network, Source Computer, and local peripherals, and what it outputs to the Networked Computer's screen and to Destination Computer.
 
 The amount of metadata TFC leaks depends on whether traffic masking is enabled. When it is enabled, Transmitter Program will output a constant stream of noise messages to Receiver Program of the selected contact or members of the selected group. In the dissection below, if traffic masking setting affects the end-result, the implications of both setting values are discussed.
 
 
-##### Real-life identity of user
+##### Real-life identity of the user
 
 Since Relay Program reveals nothing about the identity of the user or their contacts, the identity of the user is not revealed even to Mallory. However, as any personal files on Networked Computer can reveal the identity of the user, use of Tails live USB (that does not store personal files) is highly recommended. Registration details of Networked Computer's hardware can also deanonymize the user, so the use of commercial off-the-shelf (COTS) hardware paid with cash is highly recommended.
 
 
-##### Geolocation of user
+##### Geolocation of the user
 
 Networked Computer is a normal computer, that comes with an ever-increasing number of sensors from Wireless interfaces to GPS antennas, microphones, web cameras and so on, that can deanonymize the user or reveal their location to Mallory. Stripping all sensors is highly recommended. An additional layer of anonymity can be obtained by connecting to a random public WiFi access point using a long-range parabolic or Yagi antenna.
 
 
-##### IP address of user
+##### IP address of the user
 
-Ubuntu based Networked Computer does not force all connections via Tor by default, so it can trivially reveal the user's IP-address to Mallory. Use of Tails OS (that enforces Tor routing) on Networked Computer is highly recommended.
+Debian based Networked Computer does not force all connections via Tor by default, so it can trivially reveal the user's IP-address to Mallory. Use of Tails OS (that enforces Tor routing) on Networked Computer is highly recommended. This is because on Tails, [special care has been put to whitelist applications' rights to request e.g. the public IP address of the endpoint](https://github.com/Whonix/onion-grater).
 
 
 ##### Type of data transmitted
 
-When traffic masking is disabled, sent files appear to Eve as large bursts of Tor cells, which indicates file transmission but only during traffic confirmation attacks. Mallory, however, can see when the user outputs files.
+When traffic masking is disabled, sent files appear to Eve as large bursts of Tor cells. The burst will indicate a file transmission, but it requires a traffic confirmation attack. Mallory on the other hand, can see when the user outputs files.
 
-When traffic masking is enabled, Source Computer will output messages and files inside assembly packets, amidst noise packets. As all these packets look identical to Mallory, the type of transferred data is hidden from both Eve and Mallory.
+When traffic masking is enabled, Source Computer will output messages and files inside assembly packets, amidst noise packets. As all these packets look identical to Mallory, the type of transferred data is hidden from both Eve, and Mallory.
 
 
-##### Social graph of user
+##### Social graph of the user
 
-Regardless of traffic masking, Eve learns nothing about the social graph of the user. However, Mallory can see to which call signs (Onion Services) the user talks to, as well as what kind of groups the user has formed from them, and when the user talks to the group. Mallory will not be able to learn whether an incoming message from a contact is a private message or group message unless she has also compromised the Networked Computer of the sender. However, as long as Mallory is unable to determine the real-life identity of users, their social graph remains hidden.
+Regardless of traffic masking setting, Eve learns nothing about the social graph of the user. However, Mallory can see to which call signs (Onion Services) the user talks to, as well as what kind of groups the user has formed from them, and when the user talks to the group. Mallory will not be able to learn whether an incoming message from a contact is a private message or a group message, unless she has also compromised the Networked Computer of the sender. However, as long as Mallory is unable to determine the real-life identity of users, their social graph remains hidden.
 
 
 ##### Quantity and schedule of communication
 
 When traffic masking is disabled, Eve only sees that a burst of Tor cells was uploaded to the network. However, Mallory can see when and how many messages the user sends to each contact.
 
-When traffic masking is enabled, Source Computer will output a constant stream of noise messages to Networked Computer. To prevent the user from accidentally revealing operation schedule, changing the active recipient of messages is disallowed. That way TFC hides quantity and schedule of output messages from both Eve and Mallory. It should be noted, however, that the use of Networked Computer reveals to Mallory that the user is present. It does not indicate TFC is being used unless user interacts with the TFC's Relay Program (e.g., the user closes and reopens the application).
+When traffic masking is enabled, Source Computer will output a constant stream of noise messages to Networked Computer. To prevent the user from accidentally revealing interaction with contacts, changing the active recipient of messages is disallowed. That way TFC hides quantity and schedule of output messages from both Eve and Mallory. It should be noted, however, that the use of Networked Computer reveals to Mallory that the user is present. It does not indicate TFC is being used, unless the user interacts with the TFC's Relay Program (e.g., if the user closes and reopens the application).
 
 
 ##### Message length
 
-When traffic masking is disabled, Eve can only see Tor traffic, but Mallory can see how many packets Source Computer outputs to each contact. However, since TFC applies compression and padding to round the length of the compressed message to next 255 bytes before encryption, Mallory does not learn the exact length of message or file.
+When traffic masking is disabled, Eve can only see Tor traffic, but Mallory can see how many packets Source Computer outputs to each contact. However, since TFC applies compression and padding to round the length of the compressed message to the next 255 bytes before encryption, Mallory does not learn the exact length of message or file.
 
-When traffic masking is enabled, even Mallory will be unable to tell when message or file transmissions start or stop.
+When traffic masking is enabled, even Mallory will be unable to tell when message or file transmissions start or stop. The moment the transmission of a message or a file completes, the next packet will again be a noise packet.
 
 
 ##### Existence of Onion Server and the fact TFC is used
 
 Assuming Eve does not know the full TFC account, she is unable to decrypt the blinded Introduction Points in the Onion Service descriptor to establish a connection to the server.
 
-Since Mallory is assumed to have control over Networked Computer, she both knows the Onion Service's address and that it represents a TFC endpoint. However, since each TFC user looks like a typical Tor user, it is difficult for her to know which computers she should compromise in the first place. The fact it's hard to even figure out who is using TFC reduces the issue of close proximity attacks by a significant margin.
+Since Mallory is assumed to have control over Networked Computer, she both knows the Onion Service's address and that it represents a TFC endpoint. However, since each TFC user looks like a typical Tor user, it is difficult for her to know which computers she should compromise in the first place. The fact it's hard to even figure out who is using TFC (and where they are physically located) reduces the issue of close proximity attacks by a significant margin.
