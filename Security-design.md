@@ -692,32 +692,32 @@ Unfortunately, the message log database cannot be effectively padded, so it leak
 
 ## Secure communication between Source and Destination Computer
 
-Messaging applications have practically always consisted of two parts: input box and conversation window. In TFC, the Transmitter Program is essentially the input box (with visible input history and key/contact management interfaces), and the Receiver Program is the conversation window. To decrypt messages from Bob, the Receiver Program of Alice must have a copy of the symmetric encryption key used by the Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Bob must also be displayed by his Receiver Program. This means Bob's Receiver Program must also have a copy of the symmetric key. As Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from her Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, Receiver Program should be managed via Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from Source Computer to Destination Computer?
+Messaging applications have practically always consisted of two parts: the input box and the conversation window. In TFC, the Transmitter Program is essentially the input box (with visible input history and key/contact management interfaces), and the Receiver Program is the conversation window. To decrypt messages from Bob, the Receiver Program of Alice must have a copy of the symmetric encryption key used by the Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Bob must also be displayed by his Receiver Program. This means Bob's Receiver Program must also have a copy of the symmetric key. As the Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from his Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, the Receiver Program should be managed via the Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from the Source Computer to the Destination Computer?
 
-Removable media is slow, introduces a running cost and risks data remanence that endangers forward secrecy. Separate direct data diode enforced channel from Source to Destination Computer is problematic as serial name (e.g. `/dev/ttyUSB0`) mapping is not persistent. Even with UIDs and dedicated interfaces, users could still misconfigure data diode wiring: Source Computer might, therefore, output sensitive data intended for Destination Computer to Networked Computer. In such case infected Networked Computer and Destination Computer might fool the user into thinking data was correctly sent: Source Computer cannot tell what device it is outputting data. Destination Computer, on the other hand, might accept volatile commands from Networked Computer (that appear to come from Source Computer over the trusted channel), and for example remove log files or worse, PSKs that might have been exchanged over meetings that required expensive travel.
+Removable media is slow, introduces a running cost and risks data remanence that endangers forward secrecy. Separate direct data diode enforced channel from Source to Destination Computer is problematic as serial name (e.g. `/dev/ttyUSB0`) mapping is not persistent. Even with UIDs and dedicated interfaces, users could still misconfigure data diode wiring: Source Computer might, therefore, output sensitive data intended for Destination Computer to Networked Computer. In such case infected Networked Computer and Destination Computer might fool the user into thinking data was correctly sent: Source Computer cannot tell to what device it is outputting data. Destination Computer, on the other hand, might accept volatile commands from the Networked Computer (that appear to come from the Source Computer over the trusted channel), and for example remove log files or worse, PSKs that might have been exchanged over meetings that required expensive travel.
 
-Commands and message keys need to be encrypted before delivery, and in such case, users might as well route them via the Networked Computer: This simplifies the hardware layout significantly and reduces cost. The symmetric encryption key for this purpose is called the `local key`, and it needs to be delivered from Source Computer to Destination Computer somehow. The key should definitely not be derived from a password, because [users choose on average 40-bit passwords](https://www.microsoft.com/en-us/research/publication/a-large-scale-study-of-web-password-habits/) and brute forcing such key space would be trivial. As stated above, public key cryptography is a bad idea as Destination Computer might have been compromised with magic packet received via Networked Computer. Were the computer use a key pair determined by Mallory, she could undetectably derive the shared key by combining the known Receiver Program's private key with the Transmitter Program's public key (as it trabsuts through the Networked Computer). Delivering the key via removable media or trusted serial interface has the same problems as in the cases described above regarding message key or command delivery.
+Commands and message keys need to be encrypted before delivery, and in such case, users might as well route them via the Networked Computer: This simplifies the hardware layout significantly and reduces cost. The symmetric encryption key for this purpose is called the `local key`, and it needs to be delivered from Source Computer to Destination Computer somehow. The key should definitely not be derived from a password, because [users choose on average 40-bit passwords](https://www.microsoft.com/en-us/research/publication/a-large-scale-study-of-web-password-habits/) and brute forcing such key space would be trivial. As stated above, public key cryptography is a bad idea as Destination Computer might have been compromised with a magic packet received via the Networked Computer. Were the computer use a key pair determined by Mallory, she could undetectably derive the shared key by combining the known Receiver Program's private key with the Transmitter Program's public key (as it transits through the Networked Computer). Delivering the key via removable media or trusted serial interface has the same problems as in the cases described above regarding message key or command delivery.
 
 The following image describes how the local key is delivered from the Source Computer to the Destination Computer.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
 [Local key delivery protocol](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
 
-1. Transmitter Program generates three 256-bit symmetric keys: local key **K<sub>L</sub>**, local header key **K<sub>LH</sub>**, and local key encryption key **K<sub>KE</sub>**. It also generates a one byte long confirmation code **cc**.
+1. The Transmitter Program generates three 256-bit symmetric keys: local key **K<sub>L</sub>**, local header key **K<sub>LH</sub>**, and local key encryption key **K<sub>KE</sub>**. It also generates a one byte long confirmation code **cc**.
 
-2. Transmitter Program encrypts **K<sub>L</sub>**, **K<sub>LH</sub>** and **cc** using **K<sub>KE</sub>** (**||** denotes concatenation).
+2. The Transmitter Program encrypts **K<sub>L</sub>**, **K<sub>LH</sub>** and **cc** using **K<sub>KE</sub>** (**||** denotes concatenation).
 
-3. Transmitter Program outputs the ciphertext **CT** to Destination Computer via Networked Computer.
+3. The Transmitter Program outputs the ciphertext **CT** to the Destination Computer via the Networked Computer.
 
-4. Transmitter Program displays **K<sub>KE</sub>** on Source Computer screen. The format is the same as Bitcoin's WIF: Base58 with integrated 4-byte checksum, sliced into even length chunks to help with typing.
+4. The Transmitter Program displays **K<sub>KE</sub>** on Source Computer screen. The format is the same as Bitcoin's WIF: Base58 with integrated 4-byte checksum, sliced into even length chunks to help with typing.
 
-5. User enters **K<sub>KE</sub>** on Receiver Program using Destination Computer's keyboard.
+5. The user enters **K<sub>KE</sub>** on the Receiver Program using the Destination Computer's keyboard.
 
-6. Receiver Program decrypts **CT** using **K<sub>KE</sub>**.
+6. The Receiver Program decrypts **CT** using **K<sub>KE</sub>**.
 
-7. If decryption was successful, Receiver Program stores **K<sub>L</sub>** and **K<sub>LH</sub>** to key database and reveals **cc** to user.
+7. If decryption was successful, the Receiver Program stores **K<sub>L</sub>** and **K<sub>LH</sub>** to key database and reveals **cc** to the user.
 
-8. User types **cc** to Transmitter Program to verify **K<sub>L</sub>** and **K<sub>LH</sub>** have been delivered to Receiver Program. 
+8. The user types **cc** to Transmitter Program to verify **K<sub>L</sub>** and **K<sub>LH</sub>** have been delivered to Receiver Program. 
 
     If **cc** was correct, Transmitter Program stores **K<sub>L</sub>** and **K<sub>LH</sub>** to key database and allows the user to add the first contact. 
 
@@ -726,7 +726,7 @@ After a contact has been added, a new local key can be created with Transmitter 
 
 #### Confirmation codes
 
-Confirmation codes are used in TFC to ensure important data like keys were successfully delivered, before the program allows the user to continue. The confirmation code is designed to be as short as possible to type, but complex enough (256 choices), so the user does not attempt to brute force it. If due to a loose connection or transmission error data (like the **CT** above) was not delivered to Destination Computer, the packet can be resent simply by pressing <kbd>Enter</kbd>.
+Confirmation codes are used in TFC to ensure important data like keys were successfully delivered, before the program allows the user to continue. The confirmation code is designed to be as short as possible to type, but complex enough (256 choices), so the user does not attempt to brute force it. If due to a loose connection or transmission error data (like the **CT** above) was not delivered to Destination Computer, the packet can be resent by simply pressing <kbd>Enter</kbd>.
 
 
 ## Adding contact
@@ -738,38 +738,38 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/10_networked_computers2.png)
 [TFC connection establishment over V3 Onion Services](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/10_networked_computers2.png)
 
-**NOTE**: In the explanation below, single quote `'` is used to denote data from the contact.
+**NOTE**: In the explanation below, a single quote `'` is used to denote data from the contact.
 
 **NOTE**: Although local key delivery was explained in the previous chapter, some of the following steps take place automatically in the background even before the local key delivery.
 
-1. Relay Program generates an ephemeral X448 private key **K<sub>S</sub>** for the session and derives a public key **K<sub>P</sub>** from that.
+1. The Relay Program generates an ephemeral X448 private key **K<sub>S</sub>** for the session and derives a public key **K<sub>P</sub>** from that.
 
-2. Transmitter Program generates a long-term ed25519 private key **K<sub>OS</sub>** and confirmation code **cc**, and sends them to Relay Program.
+2. The Transmitter Program generates a long-term ed25519 private key **K<sub>OS</sub>** for the Onion Service, and a confirmation code **cc**, and sends them to the Relay Program.
  
-3. Relay Program uses **K<sub>OS</sub>** to set up a v3 Tor Onion Service (aka Tor Hidden Service).
+3. The Relay Program uses **K<sub>OS</sub>** to set up a v3 Tor Onion Service (aka Tor Hidden Service).
 
-4. Relay Program displays confirmation code **cc** to the user.
+4. The Relay Program displays the confirmation code **cc** to the user.
 
-5. User types **cc** to Transmitter Program so the program knows Onion Service private key was successfully delivered and that local key delivery can begin.
+5. The user types the **cc** to their Transmitter Program so the program knows the Onion Service private key was successfully delivered and that local key delivery can begin.
 
-    **NOTE: Local key setup takes place at this point during the first run.**
+    **NOTE: The local key setup takes place at this point during the first run.**
 
 6. Transmitter and Relay Program display the user's TFC account to them.
 
 7. Alice and Bob obtain each other's TFC account over an [authenticated channel](https://en.wikipedia.org/wiki/Secure_channel).
 
-8. Alice and Bob type each other's TFC account, nick and preferred key exchange method into Transmitter Program.
+8. Alice and Bob type each other's TFC account, nick and preferred key exchange method into their Transmitter Program.
 
-9. The Transmitter Program stores the contact's TFC-account and forwards it to Relay Program on Networked Computer. (Transmitter Program will deliver the Onion addresses of existing contacts to the Relay Program along with the Onion Service ed25519 private key every time it starts).
+9. The Transmitter Program stores the contact's TFC-account and forwards it to the user's Relay Program on Networked Computer. (Transmitter Program will deliver the Onion addresses of existing contacts to the Relay Program along with the Onion Service ed25519 private key every time it starts).
 
-10. The TFC account is the v3 Onion Service URL without `http://` and `.onion`. (Note that despite the protocol claiming to be HTTP, all connections to `.onion` servers are encrypted.) For example
+10. The TFC account is the v3 Onion Service URL without `http://` and `.onion`. (Note that despite the protocol claiming to be HTTP, all connections to `.onion` servers are encrypted using TLS (HTTPS)-equivalent encryption.) For example
 
     * Let TFC account of Bob be `bobpkjrwo7i3xtryurt4ab4nmo376as7axju5lzimmecrehhzlga56qd` and
     * Let TFC account of Alice be `alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid`
 
     When Relay Program of Bob receives Alice's TFC account, it connects to Alice via URL `http://alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid.onion`
 
-    To ensure contacts can request **TFC DATA** intended only for them, Relay Program's server requires the requester to provide a URL token known only by the two participants. The URL token is agreed using X448:
+    To ensure contacts can request **TFC DATA** intended only for them, the Relay Program's server requires the requester to provide a URL token known only by the two participants. The URL token is agreed using X448:
 
     The Relay Program's server publishes **K<sub>P</sub>** under the root domain:
     
@@ -778,11 +778,11 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
 
     Since the Onion address authenticates the Tor Onion Service, **K<sub>P</sub>** obtained from the server can be assumed to be authentic.
 
-11. Once the public key of contact's Relay Program is obtained, Relay Program combines it with its private key to derive the X448 shared key **SSK**: 
+11. Once the public key of the contact's Relay Program is obtained, the user's Relay Program combines its private key with the contact's public key to derive the X448 shared key **SSK**: 
 
     **SSK** = BLAKE2b(X448(**K<sub>S</sub>**, **K<sub>P'</sub>**)) = BLAKE2b(X448(**K<sub>S'</sub>**, **K<sub>P</sub>**))
 
-12. Relay Program of Bob uses **SSK** as the URL token to request **TFC DATA** from Alice with GET method to URLs 
+12. The Relay Program of Bob uses **SSK** as the URL token to request **TFC DATA** from Alice with GET method to URLs 
 
 * `http://alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid.onion/`**SSK**`/messages`
 * `http://alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid.onion/`**SSK**`/files`
@@ -800,11 +800,11 @@ The path can be observed e.g. with Tor Browser. The upper window shows the URL t
 
 Security is provided by the following properties:
 
-* The address of Onion Service that belongs to Bob is pinned to Alice's Transmitter and Relay Programs: Malicious contact Chuck is, therefore, unable to change the URL Alice's Relay Program connects to, so they are unable to change the public key **K<sub>P</sub>**.
-* The private key **K<sub>OS</sub>** never leaves Networked Computer, and deriving the private key from Onion address is as hard as [ECDLP](https://en.wikipedia.org/wiki/Discrete_logarithm#Cryptography) for Curve25519. Chuck is, therefore, unable to create an Onion Service with an identical Onion-address.
+* The address of the Onion Service that belongs to Bob is pinned to Alice's Transmitter and Relay Programs: Malicious contact Chuck is, therefore, unable to change the URL Alice's Relay Program connects to, so they are unable to change the URL token public key **K<sub>P</sub>**.
+* The private key **K<sub>OS</sub>** never leaves the Networked Computer, and deriving the private key from the Onion address is as hard as [ECDLP](https://en.wikipedia.org/wiki/Discrete_logarithm#Cryptography) for Curve25519. Chuck is, therefore, unable to create an Onion Service with an identical Onion-address.
 * Upon connection, the purported path is validated in constant time to prevent side-channel attacks from leaking the **SSK**. Chuck is, therefore, unable to obtain the path to request packets it is not authorized to receive. Deriving the SSK from the public key is as hard as ECDLP for Curve448.
 
-The key exchange used to derive URL token is not authenticated via any means other than by the v3 Onion address in the TFC account. The reason for this is Mallory who has compromised Networked Computer has access to private keys related to the Onion Service in any case. However, while in such situation the outer layer of encryption and the anonymity Tor provides is lost, the situation is similar to that when the outer layer of Signal's encryption (TLS) is broken: There still exists an inner layer of end-to-end encryption that protects the content. The key exchanges related to the inner layer are explained right after the next chapter.
+The key exchange used to derive URL token is not authenticated via any means other than by the v3 Onion address in the TFC account. The reason for this is Mallory who has compromised the Networked Computer has access to private keys related to the Onion Service in any case. However, while in such situation the outer layer of encryption and possibly the anonymity Tor provides is lost, the situation is similar to that when the outer layer of Signal's encryption (TLS) is broken: There still exists an inner layer of end-to-end encryption that protects the content. The key exchanges related to the inner layer are explained right after the next chapter.
 
 
 #### Contact requests
@@ -817,11 +817,11 @@ until the Onion Service acknowledges it has received the contact request. The Re
  
 ##### Abuse potential
 
-While TFC by default only shows each contact request once per session, there is no computational overhead* to generate valid Onion addresses. The abuse potential of the anonymous contact request is an unfortunate side effect: Since contact requests can't require authentication, attackers can anonymously spam contact requests to a known Onion URL. It is therefore recommended the user keeps their TFC account secret. This also prevents unauthorized users from knowing when the user's TFC is running. 
+While TFC by default only shows each contact request once per session, there is no computational overhead* to generate valid Onion Addresses. The abuse potential of the anonymous contact request is an unfortunate side effect: Since contact requests can't require authentication, attackers can anonymously spam random contact requests to a known Onion URL. It is therefore recommended the user keeps their TFC account secret. This also prevents unauthorized users from knowing when the user's TFC is running. 
 
-The attack is not expected to be a major issue as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam would turn out to be a problem, contact requests can optionally be turned off with the command `/set accept_contact_requests False`. This does not block adding contacts completely, as the built-in mechanism isn't the only way to exchange Onion addresses.
+The attack is not expected to be a major issue as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam would turn out to be a problem, contact requests can optionally be turned off with the command `/set accept_contact_requests False`. Disabling the contact requests is not visible to the attacker in any way: the server will still report it has acknowledged the contact request. Disabling the contact requests also does not block adding contacts completely, as the built-in mechanism isn't the only way to exchange Onion Addresses.
 
-*One possibility to deal with this issue would be to only display vanity Onion Addresses that have their first `n` characters set to some value. For example, by accepting only requests from unique Onion Service accounts that start with e.g. `tfc`, it would force the attacker to generate on average 32,768 keys for every spam request. Setting such limits can however hurt the users on slower hardware, and in some situations such as e.g. having hard copies of TFC accounts would reveal the purpose of the Onion addresses to a third party who finds the list. 
+*One possibility to deal with this issue would be to only display vanity Onion Addresses that have their first `n` characters fixed to some value. For example, by accepting only requests from unique Onion Service accounts that start with e.g. `tfc`, it would force the attacker to generate on average 32,768 keys for every spam request. Setting such limits can however hurt the users on slower hardware, and in some situations such as e.g. having hard copies of TFC accounts would reveal the purpose of the Onion addresses to a third party who finds the list. 
 
 
 ### X448
@@ -831,17 +831,17 @@ The X448 key exchange is described in the following image:
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/12_x448.png)
 [X448 key exchange](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/12_x448.png)
 
-**NOTE**: In the explanation below, single quote `'` is used to denote data from the contact.
+**NOTE**: In the explanation below, a single quote `'` is used to denote data from the contact.
 
-1. Transmitter Program generates an X448 private key **K<sub>S</sub>** and derives a public key **K<sub>P</sub>** from that.
+1. The Transmitter Program generates an X448 private key **K<sub>S</sub>** and derives a public key **K<sub>P</sub>** from that.
 
 2. The public key **K<sub>P</sub>** is sent to the contact as **TFC DATA** via the Tor Onion Service (explained above).
 
-3. Relay Program of user displays contact's public key **K<sub>P'</sub>** once the Relay Programs have connected to each other.
+3. The Relay Program of the user displays the contact's public key **K<sub>P'</sub>** once the Relay Programs have connected to each other.
 
-4. User manually types the contact's public key **K<sub>P'</sub>** to Transmitter Program. Bitcoin's Wallet Import Format is again used here. However, whereas the local key decryption key uses Mainnet header, X448 public keys use Testnet headers. This way the user is unable to accidentally enter the wrong type of key to the wrong field.
+4. The user manually types the contact's public key **K<sub>P'</sub>** to their Transmitter Program. Bitcoin's Wallet Import Format is again used here. However, whereas the local key decryption key uses the Mainnet header, X448 public keys use the Testnet headers. This way the user is unable to accidentally enter the wrong type of key to the wrong field.
 
-5. Transmitter Program derives the X448 shared secret from private key **K<sub>S</sub>** of user and public key **K<sub>P'</sub>** of contact. Because the raw bits of the X448 shared secret might not be uniformly distributed in the keyspace (i.e. bits might have bias towards 0 or 1), Transmitter Program passes the raw shared secret through BLAKE2b CSPRF to ensure uniformly random shared key. Transmitter Program uses this shared key as a source key, and feeds it together with a public key (counter) and the type of the key (context variable), into KDF (BLAKE2b) to derive unidirectional message and header subkeys and fingerprints:
+5. The Transmitter Program derives the X448 shared secret from the private key **K<sub>S</sub>** of user and the public key **K<sub>P'</sub>** of contact. Because the raw bits of the X448 shared secret might not be uniformly distributed in the keyspace (i.e. bits might have bias towards 0 or 1), Transmitter Program passes the raw shared secret through a computational extractor (BLAKE2b CSPRF in this case) to ensure uniformly random shared key. The Transmitter Program uses this shared key as a source key, and feeds it together with a public key (counter) and the type of the key (context variable), into a KDF (BLAKE2b) to derive unidirectional message and header subkeys and fingerprints:
 
         sender_message_key   = blake2b(message=receiver_public_key, key=x448_shared_key, person=b'message_key')
         receiver_message_key = blake2b(message=sender_public_key,   key=x448_shared_key, person=b'message_key')
@@ -850,30 +850,34 @@ The X448 key exchange is described in the following image:
         sender_fingerprint   = blake2b(message=sender_public_key,   key=x448_shared_key, person=b'fingerprint')
         receiver_fingerprint = blake2b(message=receiver_public_key, key=x448_shared_key, person=b'fingerprint')
 
-6. Transmitter Program prompts the user to establish an end-to-end encrypted call with [Signal](https://signal.org/) by Open Whisper Systems and to verify the TFC public key fingerprints **F** and **F'**. 
+6. The Transmitter Program prompts the user to establish an end-to-end encrypted call with [Signal](https://signal.org/) by Open Whisper Systems and to verify the TFC public key fingerprints **F** and **F'**. 
 
-7. Transmitter Program encrypts contact's account, nick, message keys **K<sub>M</sub>** and **K<sub>M'</sub>**, and header keys **K<sub>H</sub>** and **K<sub>H'</sub>** with local key **K<sub>L</sub>**.
+7. The Transmitter Program encrypts contact's TFC account, nick, message keys **K<sub>M</sub>** and **K<sub>M'</sub>**, and header keys **K<sub>H</sub>** and **K<sub>H'</sub>** with the local key **K<sub>L</sub>**.
 
-8. Transmitter Program outputs the ciphertext **CT** to Receiver Program via Networked Computer.
+8. The Transmitter Program outputs the ciphertext **CT** to the Receiver Program via the Networked Computer.
 
-9. Receiver Program decrypts the ciphertext using **K<sub>L</sub>** and stores the contact data, **K<sub>M</sub>**, **K<sub>M'</sub>**, **K<sub>H</sub>** and **K<sub>H'</sub>** to its key and contact database.
+9. The Receiver Program decrypts the ciphertext using **K<sub>L</sub>** and stores the contact's TFC account, nick, **K<sub>M</sub>**, **K<sub>M'</sub>**, **K<sub>H</sub>** and **K<sub>H'</sub>** to its key and contact databases.
 
-10. Receiver Program displays **cc** to the user. The **cc** is a deterministic, truncated BLAKE2b hash of the Onion Service public key of the contact.
+10. The Receiver Program displays a confirmation code **cc** to the user. The **cc** is a deterministic, truncated BLAKE2b hash of the Onion Service public key of the contact.
 
-11. The user types the **cc** to transmitter program which completes the key exchange.
+11. The user types the **cc** to the Transmitter Program which completes the key exchange.
 
 Any messages received from the participant who completed the key exchange first, are cached by the slower participant's Receiver Program until that participant has also derived the keys.
 
 
 ##### Fingerprint verification design
 
-Fingerprints are human readable values intended to verify the key exchange was not under Man-in-The-Middle attack (MITM). MITM attacks can not be solved by cryptography itself, thus it is paramount that the users check their fingerprints match.
+Fingerprints are human readable values intended to verify the key exchange was not under a Man-in-The-Middle attack (MITM). MITM attacks can not be solved by cryptography itself, thus it is paramount that the users check their fingerprints match.
 
-The fingerprints verified in step 6 above are presented in the decimal format to make pronunciation fast and easy in any language. We believe the proper balance between convenience and security is to always display and ask the user to verify the fingerprint, but not force them to do so. Transmitter Program stores the public key fingerprint pair into the contact database. Fingerprint verification can be skipped by pressing <kbd>Ctrl</kbd> + <kbd>C</kbd> in the "Did the fingerprints match" `y/n` prompt. This sets the fingerprint verification status as `(Unverified)`. The fingerprints can be verified at later point with the command `/verify`. 
+The fingerprints verified in step 6 above are presented in the decimal format to make pronunciation fast and easy in any language. We believe the proper balance between convenience and security is to always display the fingerprints and ask the user to verify them, but not force them to do so. Transmitter Program stores the public key fingerprint pair into the contact database. Fingerprint verification can be skipped by pressing <kbd>Ctrl</kbd> + <kbd>C</kbd> in the "Did the fingerprints match" `y/n` prompt. This sets the fingerprint verification status as `(Unverified)`. The fingerprints can be verified at later point with the command `/verify`. 
 
-If MITM attack is detected during fingerprint comparison, users should select `No (=keys did not match)` which aborts the key exchange. They should try again later or preferably if they know each other and can, meet and exchange PSKs.
+If a MITM attack is detected during the fingerprint comparison, users should select `No (=keys did not match)` which aborts the key exchange. In such a scenario there are few options.
 
-TFC uses well-thought-out design for fingerprints: Instead of just using hashes of public keys, fingerprints are domain separated, derived keys: they cannot be correlated with public keys without knowing the X448 shared key. To understand the security benefit, assume a scenario where the fingerprints users compare are regular hashes of public keys. In a situation where Networked Computer running Tails has been compromised to the point adversary can monitor public keys the Source Computer outputs via serial, the adversary can associate the public key with a particular endpoint but isn't able to tell to whom the endpoint belongs. 
+* They should try again later (which results in different Tor circuit) 
+* If the users know each other in real life and are able to, they should meet and exchange PSKs.
+* Only if the users have no other contacts, they could also try deleting the `$HOME/tfc/user_data` directory and starting fresh with completely new Onion Service addresses. This will destroy all user data, keys, and logs, and should be avoided.
+
+TFC uses well-thought-out design for fingerprints: Instead of just using hashes of public keys, fingerprints are domain separated, derived keys: they cannot be correlated with public keys without knowing the X448 shared key. To understand the security benefit, assume a scenario where the fingerprints users compare are regular hashes of public keys. In a situation where the Networked Computer running Tails has been compromised to the point the adversary can monitor public keys the Source Computer outputs via the serial link, the adversary can associate the public key with a particular endpoint but isn't able to tell to whom the endpoint belongs. 
     
 Now, suppose the adversary is also eavesdropping and transcribing 
 (
@@ -882,67 +886,67 @@ Now, suppose the adversary is also eavesdropping and transcribing
 [3](https://theintercept.com/2015/06/08/nsa-transcription-american-phone-calls/),
 [4](https://theintercept.com/2018/01/19/voice-recognition-technology-nsa/)
 )
-calls: They can record the spoken fingerprints and associate them with the person to whom the phone is registered. Since fingerprints are hashes, the adversary can generate an endpoint-to-public-key lookup table and by hashing the public keys, add fingerprint for each endpoint. To deanonymize the endpoint, all adversary needs to do is perform a reverse-lookup. 
+calls: They can record the spoken fingerprints and associate them with the person to whom the phone is registered. Since fingerprints are hashes, the adversary can generate an endpoint-to-public-key lookup table and by hashing the public keys, add fingerprint for each endpoint. To deanonymize the endpoint, all the adversary needs to do is perform a reverse-lookup. 
 
-To prevent this attack, fingerprints in TFC are not hashes, but domain separated subkeys, in other words, keyed hashes of public keys. As adversary does not know either participants' X448 private key ( **K<sub>S</sub>** or  **K<sub>S'</sub>**), they do not know the X448 shared key. Without the shared key, the attacker is unable to derive the fingerprint from the public key, and so, correlate endpoints with real-life identities of callers.
+To prevent this attack, fingerprints in TFC are not hashes, but domain separated subkeys, in other words, keyed hashes of public keys. As the adversary does not know either participants' X448 private key ( **K<sub>S</sub>** or  **K<sub>S'</sub>**), they do not know the X448 shared key. Without the shared key, the attacker is unable to derive the fingerprint from the public key, and so, correlate endpoints with real-life identities of callers.
 
 
 ### Pre-shared keys (PSKs)
 
 X448 is not future-proof because quantum computers are making their way (albeit slowly). In future, a 2688-qubit universal quantum computer will be able to break the key exchange with Shor's algorithm, which makes retrospective decryption of conversations, the symmetric keys of which were agreed with X448 trivial to break. The choices for post-quantum key exchange algorithms are limited, and those with strong security proofs such as McEliece with Goppa codes have very long (up to 1Mbit) keys. These keys work fine with applications that run on networked TCBs but are infeasibly long to type by hand in systems such as TFC. Until trustworthy post-quantum algorithms with short keys are found, TFC users looking for post-quantum security are stuck with pre-shared symmetric keys.
 
-While PSKs are not practical in all cases (especially if the contact lives across the world), the people who would use TFC are assumed to be close to one another and to have at least occasional face-to-face meetings during which PSKs can be exchanged. PSKs have effectively indefinite lifetime, so even an expensive trip to perform the key exchange might be worth it. The last thing to consider is key authenticity: The highest assurance against MITM attacks is obtained in physical meetings, and exchange of removable media containing pre-shared keys is even easier than verifying public keys aloud or comparing QR-codes.
+While PSKs are not practical in all cases (especially if the contact lives across the world), the people who would use TFC are assumed to be close to one another and to have at least occasional face-to-face meetings during which PSKs can be exchanged. PSKs have effectively indefinite lifetime, so even an expensive trip to perform the key exchange might be worth it. The last thing to consider is the key authenticity: The highest assurance against MITM attacks is obtained in physical meetings, and exchange of removable media containing pre-shared keys is even easier than verifying public keys aloud or comparing QR-codes.
 
 The PSK exchange protocol is as follows.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/13_psk.png)
 [Pre-Shared Key protocol](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/13_psk.png)
 
-**NOTE**: In the explanation below, single quote `'` is used to denote data from the contact.
+**NOTE**: In the explanation below, a single quote `'` is used to denote data from the contact.
 
-1. Transmitter Program generates message key **K<sub>M</sub>**, header key **K<sub>H</sub>** and salt **S**.
+1. The Transmitter Program generates message key **K<sub>M</sub>**, header key **K<sub>H</sub>** and salt **S**.
 
-2. Transmitter Program prompts the user to enter and confirm a password **Pwd** that will be told to the contact.
+2. The Transmitter Program prompts the user to enter and confirm a PSK encryption password **Pwd** that will be told to the contact.
 
-3. Transmitter Program derives key encryption key **K<sub>KE</sub>** from **Pwd** and **S** with Argon2id. The Argon2's `memory_cost` is fixed to 512 mebibytes to allow interoperability with low-end hardware (such as netbooks) the contact might be using. To ensure long key derivation times, `time_cost` is fixed to 25 that is slow but not unbearably so.
+3. The Transmitter Program derives key encryption key **K<sub>KE</sub>** from **Pwd** and salt **S** with Argon2id. The Argon2's `memory_cost` is fixed to 512 mebibytes to allow interoperability with low-end hardware (such as netbooks) the contact might be using. To ensure long key derivation times, `time_cost` is fixed to 25 to make derivation slow, but not unbearably so.
 
-4. Transmitter Program encrypts **K<sub>M</sub>** and **K<sub>H</sub>** using **K<sub>KE</sub>** to create ciphertext **CT<sub>PSK</sub>** and prompts the user to insert a `clean` never before used removable media into Source Computer, into which Transmitter Program then stores **CT<sub>PSK</sub> || S** under file name such as
+4. The Transmitter Program encrypts **K<sub>M</sub>** and **K<sub>H</sub>** using **K<sub>KE</sub>** to create ciphertext **CT<sub>PSK</sub>**. It then prompts the user to insert a `clean` never before used removable media into the Source Computer, into which the Transmitter Program then stores **CT<sub>PSK</sub> || S** under file name such as
 
         u5oeq.psk - Give this to s7tcr
         
-    where `u5oeq` are the five first chars of the user's TFC-account and `s7tcr` are five first chars of the recipient's TFC-account.
+    where `u5oeq` is the first five characters of the user's TFC-account and `s7tcr` is the first five characters of the recipient's TFC-account.
 
-5. Transmitter Program encrypts contact data, **K<sub>M</sub>** and **K<sub>H</sub>** using local key **K<sub>L</sub>** to create **CT<sub>Tx</sub>**.
+5. The Transmitter Program encrypts contact's TFC-account, nick, **K<sub>M</sub>** and **K<sub>H</sub>** using the local key **K<sub>L</sub>** to create **CT<sub>Tx</sub>**.
 
-6. Transmitter Program outputs **CT<sub>Tx</sub>** to Receiver Program via Networked Computer.
+6. The Transmitter Program outputs **CT<sub>Tx</sub>** to the Receiver Program via the Networked Computer.
 
-7. Receiver Program decrypts **CT<sub>Tx</sub>** using **K<sub>L</sub>** and stores contact data, **K<sub>M</sub>** and **K<sub>H</sub>** to contact and key databases.
+7. The Receiver Program decrypts **CT<sub>Tx</sub>** using **K<sub>L</sub>** and stores contact's TFC caccount, nick, **K<sub>M</sub>** and **K<sub>H</sub>** to contact and key databases.
 
-8. Users exchange removable media in a physical meeting. The passwords **Pwd** and **Pwd'** protecting **CT<sub>PSK</sub>** and **CT<sub>PSK'</sub>** should also be exchanged somehow. For example
+8. The users exchange removable media in a physical meeting. The passwords **Pwd** and **Pwd'** protecting **CT<sub>PSK</sub>** and **CT<sub>PSK'</sub>** should also be exchanged somehow. For example
 
-    * Verbal exchange during the meeting where keyfiles are exchanged.
+    * Verbal exchange during the meeting where the keyfiles are exchanged.
     
     * Verbal exchange over an end-to-end encrypted call (e.g., Signal, the security QR-code of which was scanned during the key exchange meeting).
     
-    * Delivery on separate security device (e.g., a [Yubikey](https://www.yubico.com/)).
+    * Delivery on a separate security device (e.g., a [Yubikey](https://www.yubico.com/)).
     
-    * **Passwords should not be included on PSK delivery media itself, as it already contains the 256-bit salt that is essentially the same thing.**
+    * **Passwords should not be included on PSK delivery media itself. This prevents a single point of  failure for PSK deliver. Furthermore the PSK already contains the 256-bit salt that is essentially the same thing.**
 
-9. The user places the removable media of the contact to their Destination Computer and issues the command `/psk` to their Transmitter Program. The program forwards the command to Receiver Program that then opens the PSK selection prompt. The user selects the PSK file from the removable media.
+9. The user places the removable media of the contact to their **Destination Computer** and issues the command `/psk` to their Transmitter Program. The program forwards the command to the Receiver Program that then opens the PSK selection prompt. The user selects the PSK file from the removable media.
 
-    #### WARNING! If the user connects the contact's PSK transmission media into their Source Computer instead of their Destination Computer, all security of the user's TFC endpoint must be assumed to have been lost permanently.
+    #### WARNING! If the user connects the contact's PSK transmission media into their Source Computer instead of their Destination Computer, all security of the user's TFC endpoint must be assumed to have been lost permanently. This is because the Source Computer might now have been infected, and it might export private keys to the Networked Computer when the user is not looking.
     
-    #### WARNING! If the PSK is exchanged with an untrustworthy contact whose device contains covert wireless exfiltration channel, all security is again, lost. PSKs must never be exchanged with people the user does not know well. 
+    #### WARNING! If the PSK is exchanged with an untrustworthy contact whose device contains malware and a covert wireless exfiltration channel, all security is again, lost. PSKs must never be exchanged with people the user does not know well. A wise precaution is to copy the PSK file from the thumb drive to the Destination Computer's disk and to remove the thumb drive before even starting TFC.
 
-10. The user enters the password as told by their contact into Receiver Program, using the keyboard of the Destination Computer.
+10. The user enters the password **Pwd'** as told by their contact into their Receiver Program, using the keyboard of the Destination Computer.
 
-11. Receiver Program derives the key decryption key **K<sub>KE'</sub>** from contact's password **Pwd'** and salt **S'**.
+11. The Receiver Program derives the key decryption key **K<sub>KE'</sub>** from the contact's password **Pwd'** and salt **S'**.
 
-12. Receiver Program decrypts **CT<sub>PSK'</sub>** using  **K<sub>KE'</sub>** and stores contact's **K<sub>M'</sub>** and **K<sub>H'</sub>** to its key database.
+12. The Receiver Program decrypts **CT<sub>PSK'</sub>** using **K<sub>KE'</sub>** and stores contact's **K<sub>M'</sub>** and **K<sub>H'</sub>** to its key database.
 
-13. Receiver Program displays **cc** to the user. The **cc** is a deterministic, truncated BLAKE2b hash of the Onion Service public key of the contact.
+13. The Receiver Program displays a confirmation code **cc** to the user. The **cc** is a deterministic, truncated BLAKE2b hash of the Onion Service public key of the contact.
 
-14. The user types the **cc** to transmitter program which completes the key exchange.
+14. The user types the **cc** to the Transmitter Program which completes the key exchange.
 
 Once the keyfile is imported from removable media, it is overwritten with the tool [shred](https://linux.die.net/man/1/shred), and the user is advised to physically destroy the PSK transmission media to ensure forward secrecy of keys, and that no data leaves the Destination Computer. 
 
@@ -951,13 +955,13 @@ The user must always assume the contact's removable media/Yubikey etc. contained
 
 ## End-to-end encrypted group conversations
 
-In TFC, a group conversation is nothing but an agreement between multiple users to make their Transmitter Program multi-cast message or file to each member of the group and to create a new window to Receiver Program, into which the members are allowed to redirect their private messages. Redirection is requested by prepending the message with a header that contains the ID of the group. The prepending happens automatically when the group is active. Window creation, management, and selection also happen automatically with encrypted commands, whenever the user edits the members of the group or selects the group.
+In TFC, a group conversation is nothing but an agreement between multiple users to make their Transmitter Program multi-cast messages and files to each member of the group and to create a new window to their Receiver Program, into which the members are allowed to redirect their private messages. Redirection is requested by prepending the message with a header that contains the ID of the group. The prepending happens automatically when the group is active. Window creation, management, and selection also happen automatically with encrypted commands, whenever the user edits the members of the group or selects the group.
 
 When the user selects a group, all message and file packets sent to the members of that group are encrypted with the message key that would be used to encrypt private messages to that member. Regardless of to how many packets a message had to be split, it will be delivered to one group member at a time. The design means some members will receive the message sooner than others. However, having the ability to send the message successfully to as many users as possible takes priority over keeping the conversation synchronized. For example, would the serial interface disconnect from the optocoupler for a moment, multiple group members would lose the ability to decrypt the long message, as one or more assembly packets would be dropped for each of them.
 
 TFC allows the user to choose whether the members of the group are notified about the user adding/removing contacts to/from their side of the group. Removed members by design never get a notification about them being removed. If the user adds a removed contact back to the group and notifies them about it, only an invitation to join the group is displayed to that contact.
 
-Messages about leaving the group are gentlemen's agreements. For example, in a group of three members, Alice, Bob, and Charlie, say Bob leaves the group and sends a notification about it. Relay Programs of Alice and Charlie will, in that case, warn them that unless they remove Bob from their side of the group, any message they send to the group should be assumed to be still readable by Bob. Bob does not even have to modify his Receiver Program to do that. All he needs to do is join back to the group and not send a notification about it to the contacts; Since by design, groups use the same keys used in private conversations with the contacts, preventing this kind of 'eavesdropping' would require proprietary software clients which is again a horrible idea, and still not safe from a skilled reverse-engineer.
+Messages about leaving the group are gentlemen's agreements. For example, in a group of three members, Alice, Bob, and Charlie, say Bob leaves the group and sends a notification about it. The Relay Programs of Alice and Charlie will, in that case, warn them that unless they remove Bob from their side of the group, any message they send to the group should be assumed to be still readable by Bob. Bob does not even have to modify his Receiver Program to do that. All he needs to do is join back to the group and not send a notification about it to the contacts; Since by design, groups use the same keys used in private conversations with the contacts, preventing this kind of 'eavesdropping' would require proprietary software clients which is again a horrible idea, and still not safe from a skilled reverse-engineer.
 
 
 ## Removal of metadata
