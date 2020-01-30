@@ -142,7 +142,7 @@ based
 Except for transmitted files, all variable length data is padded before encryption to hide plaintext length. All persistent TFC data is encrypted locally using XChaCha20-Poly1305, the key of which is derived from 
 password and a 256-bit salt using 
 [Argon2id](https://github.com/P-H-C/phc-winner-argon2/blob/master/argon2-specs.pdf).
-Keys and nonces are generated with Linux kernel's getrandom() syscall that draws entropy from ChaCha20 based CSPRNG.
+Keys and nonces are generated with Linux kernel's getrandom() syscall that draws entropy from its ChaCha20 based CSPRNG.
 
 Each algorithm listed above is state-of-the-art (read: best possible choice) as per modern standards. Below is a more detailed dissection of each primitive.
 
@@ -363,7 +363,7 @@ on [[**BSI p.19**]](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publicat
 
 The APIs for the raw entropy sources of the LRNG include
 
-* `add_device_randomness`: Device driver related data believed to provide entropy. The device driver specific value is mixed into the unseeded ChaCha20 DRNG and `input_pool` during boot along with the high-resolution time stamp, XORed with the Jiffies (Linux kernel timer). The value is requested only once, and it is not considered to contain any entropy. **[[BSI p.52]](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/LinuxRNG/LinuxRNG_EN.pdf?__blob=publicationFile&v=16)**
+* `add_device_randomness`: Device driver related data believed to provide entropy. The device driver specific value is mixed into the unseeded ChaCha20 DRNG and `input_pool` during boot along with the high-resolution time stamp, XORed with the Jiffies (Linux kernel timer). The value is requested only once, and it is not considered to contain enough entropy to award bits to the LRNGs entropy counter. **[[BSI p.52]](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/LinuxRNG/LinuxRNG_EN.pdf?__blob=publicationFile&v=16)**
 
 * `add_hwgenerator_randomness`: HWRNGs supported by the Linux kernel, if available. The output of the HWRNG device is used to seed the ChaCha20 DRNG if needed, and then to seed the `input_pool` directly when the entropy estimator's value falls below the set threshold. (CPU HWRNG is not processed by the add_hwgenerator_randomness service function). **[BSI pp.52-54]**
 
@@ -503,7 +503,7 @@ If the `RDSEED` or `RDRAND` is available during initialization, and if the CPU H
 
 **Initially seeded state**
 
-During initialization time of the kernel, the kernel injects four sets of data from `fast_pool` into the DRNG (instead of the `input_pool`). Each set contains event data and timestamps of 64 interrupt events from `add_interrupt_randomness`. **[BSI p.35]** In addition, all content from the `add_device_randomness` source is mixed into the DRNG key state using an LFSR with a period of 255. **[BSI p.52]** Once the entropy sources have been mixed in, the DRNG is considered to be initially seeded. **[BSI p.35]**
+During initialization time of the kernel, the kernel injects four sets of data from the `fast_pool` into the DRNG (instead of the `input_pool`). Each set contains event data and timestamps of 64 interrupt events from `add_interrupt_randomness`. **[BSI p.35]** In addition, all content from the `add_device_randomness` source is mixed into the DRNG key state using an LFSR with a period of 255. **[BSI p.52]** Once the entropy sources have been mixed in, the DRNG is considered to be initially seeded. **[BSI p.35]**
 
 **Fully seeded state**
 
@@ -581,7 +581,7 @@ Forward secrecy is the process of using ephemeral keys to prevent retrospective 
 
 In hash ratchet, the message key (denoted with **K<sub>M</sub>**) is passed through a key derivation function (KDF) after every encryption or decryption operation. The pre-image resistance of the hash function used in the KDF prevents deriving previous key(s) from the current key. Since hash function maintains the entropy of the initial key, no salt or slow hash functions are necessary for the KDF. The KDF used in TFC is the BLAKE2b hash function.
 
-In the situation where one or more packets have dropped, the encryption key determined by the hash ratchet state of the Transmitter Program will have advanced further, than what the decryption key of Receiver Program's hash ratchet state would expect. To determine the unknown offset, Receiver Program needs to know how many times the Transmitter Program had at that point passed the initial message key through the KDF. This information is delivered using a value called the hash ratchet counter (harac for short). 
+In the situation where one or more packets have dropped, the encryption key determined by the hash ratchet state of the Transmitter Program will have advanced further, than what the decryption key of the Receiver Program's hash ratchet state would expect. To determine the unknown offset, the Receiver Program needs to know how many times the Transmitter Program had at that point passed the initial message key through the KDF. This information is delivered using a value called the hash ratchet counter (harac for short). 
 
 The harac is a 64-bit zero-padded bit string. The counter space might sound small, but even at a fictitious rate of 5 billion packets per second, it would last for more than 100 years.
 
@@ -593,7 +593,7 @@ When the Receiver Program receives a packet, it will first decrypt the harac usi
 
 One thing to consider is, frenemies (malicious contacts) are always able to perform the DoS attack (described above) against user's Receiver Program. Receiver Program will prompt the user to verify whether or not they would like to catch up with the ratchet state, but preventing the attack is a hard problem because the contact could send multiple packets that are just below the set warning threshold (100,000 missed packets). Such attacks can, however, be detected by multiple notifications of Receiver Program, and it should be dealt by removing the contact from TFC.
 
-TFC does not use Signal-style double-ratchet (hash-ratchet + Diffie-Hellman ratchet) because it would require the user to manually type a new public key from Receiver Program to Transmitter Program after every received message; Such a protocol would be unusable. TFC does, however, allow users to switch to new keys by re-adding the contact and re-exchanging keys. This procedure does not mix in entropy from the previous ratchet, as due to the risk of dropped packets, user and contact might derive different keys, from which TFC could not recover without creating new keys.
+TFC does not use Signal-style double-ratchet (hash-ratchet + Diffie-Hellman ratchet) because it would require the user to manually type a new public key from Receiver Program to Transmitter Program after every received message; Such a protocol would be unusable. TFC does, however, allow users to switch to new keys by re-adding the contact and re-exchanging keys. This procedure does not mix in entropy from the previous ratchet, as due to the risk of dropped packets, user and contact might end up in inconsistent state by deriving different keys. This would create a lot of hassle, from which TFC could not recover without creating completely new keys.
 
 
 ### Endpoint security vs future secrecy
@@ -605,8 +605,7 @@ Future secrecy is effective in cases where the adversary compromises only a limi
 
 ##### Mixing of key entropy vs. initial key security
 
-The future secrecy property in Signal also avoids the issue of using weak keys for extended periods, because new entropy is continuously mixed into kernel CSPRNG and from there into DH key pairs. TFC is unable to mix in new entropy and is thus dependent on the security of the initial key. All keys are generated using getrandom() syscall that on modern Linux kernels (3.17 and newer) blocks when the internal state of the CSPRNG has less than 256 bits of entropy. Generated keys can, therefore, be assumed to be secure even if the Transmitter Program is run on a live distro. Instead of mandating minimum kernel version of 3.17, TFC expects 4.17 or later; This ensures not just that getrandom() syscall is available, but that the kernel also utilizes the newer ChaCha20-based CSPRNG (a.k.a LRNG). In all cases excluding X448 key generation, TFC's further compresses the kernel CSPRNG output using BLAKE2b.
-
+The future secrecy property in Signal also avoids the issue of using weak keys for extended periods, because new entropy is continuously mixed into kernel CSPRNG and from there into DH key pairs. TFC is unable to mix in new entropy and is thus dependent on the security of the initial key. All keys are generated using getrandom() syscall that on modern Linux kernels (3.17 and newer) blocks when the internal state of the CSPRNG has less than 256 bits of entropy. Generated keys can, therefore, be assumed to be secure even if the Transmitter Program is run on a live distro. Instead of mandating minimum kernel version of 3.17, TFC expects 4.17 or later; This ensures not just that getrandom() syscall is available, but that the kernel also utilizes the newer ChaCha20-based CSPRNG (a.k.a LRNG).
 
 ### Deniable authentication
 
@@ -664,7 +663,7 @@ In situations where the Source Computer or the Destination Computer is left powe
 
 ##### Database metadata:
 
-TFC databases are padded so that regardless of content, as long as the user has 50 or fewer contacts, that form 50 or fewer groups, each with 50 or fewer members, databases do not leak any metadata about user's TFC configuration. The user can increase contact and group database limits from settings with `/set` command (values need to be multiples of 10), which will cause the application to expand the padded database size. Different types of data in databases are stored in constant length format:
+TFC databases are padded so that regardless of content, as long as the user has 50 or fewer contacts, that form 50 or fewer groups, each with 50 or fewer members, databases do not leak any metadata about the user's TFC configuration. The user can increase contact and group database limits from settings with `/set` command (values need to be multiples of 10), which will cause the application to expand the padded database size. Different types of data in databases are stored in constant length format:
 
 * Logged assembly packets are stored as 256-byte strings
 
@@ -693,7 +692,7 @@ Unfortunately, the message log database cannot be effectively padded, so it leak
 
 ## Secure communication between Source and Destination Computer
 
-Messaging applications have practically always consisted of two parts: input box and conversation window. In TFC, Transmitter Program is essentially the input box (with visible input history and key/contact management interfaces), and Receiver Program is the conversation window. To decrypt messages from Bob, Receiver Program of Alice must have a copy of the symmetric encryption key used by Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Alice must also be displayed by her Receiver Program. As Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from her Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, Receiver Program should be managed via Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from Source Computer to Destination Computer?
+Messaging applications have practically always consisted of two parts: input box and conversation window. In TFC, the Transmitter Program is essentially the input box (with visible input history and key/contact management interfaces), and the Receiver Program is the conversation window. To decrypt messages from Bob, the Receiver Program of Alice must have a copy of the symmetric encryption key used by the Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Bob must also be displayed by his Receiver Program. This means Bob's Receiver Program must also have a copy of the symmetric key. As Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from her Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, Receiver Program should be managed via Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from Source Computer to Destination Computer?
 
 Removable media is slow, introduces a running cost and risks data remanence that endangers forward secrecy. Separate direct data diode enforced channel from Source to Destination Computer is problematic as serial name (e.g. `/dev/ttyUSB0`) mapping is not persistent. Even with UIDs and dedicated interfaces, users could still misconfigure data diode wiring: Source Computer might, therefore, output sensitive data intended for Destination Computer to Networked Computer. In such case infected Networked Computer and Destination Computer might fool the user into thinking data was correctly sent: Source Computer cannot tell what device it is outputting data. Destination Computer, on the other hand, might accept volatile commands from Networked Computer (that appear to come from Source Computer over the trusted channel), and for example remove log files or worse, PSKs that might have been exchanged over meetings that required expensive travel.
 
