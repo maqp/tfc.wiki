@@ -152,8 +152,7 @@
 Tor requires accurate time information. If the system time has any offset (encountered at least with PureOS and Debian
 during testing), torsocks refuses to function properly and the TFC won't install.
 
-To protect users' privacy, TFC in installed over Tor. Speed of Tor varies, so sometimes some component can timeout, and
-TFC won't install in those cases. There is no better fix than to try again.
+To protect users' privacy, TFC is installed over Tor. Speed of Tor varies, so sometimes some component can time-out, and TFC won't install in those cases. There is no better fix than to try running the installer again.
 
 
 ---
