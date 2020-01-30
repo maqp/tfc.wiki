@@ -67,7 +67,7 @@ The problem of this two computers per endpoint -approach is however that message
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/5_dual_unidirectional_usb.png)
 [Bidirectional exfiltration secure communication](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/5_dual_unidirectional_usb.png)
 
-...and that since the networked computers of return channel can also be assumed to be compromised, a duplicate networked computer is not needed. The solution, therefore, is for each endpoint to have three separate computers: A split TCB where one computer only outputs ciphertexts, and another only receives ciphertexts. The third computer acts as a protocol converter that relays ciphertexts between the user's unidirectionally connected computers, and the network.
+...and that since the networked computers of the return channel can also be assumed to be compromised, a duplicate networked computer is not needed. The solution, therefore, is for each endpoint to have three separate computers: A split TCB where one computer only outputs ciphertexts, and another only receives ciphertexts. The third computer acts as a protocol converter that relays ciphertexts between the user's unidirectionally connected computers, and the network.
 
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/6_combined_unidirectional_usb.png)
@@ -95,7 +95,7 @@ The hardware configuration that combines the data diodes with split TCB has impr
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb2.png)
 [Split TCB](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb2.png)
 
-The data diodes in the illustration above are denoted with standard diode symbol: Data can flow through them in the forward direction (indicated by the triangle-shaped arrowhead), but not in the reverse direction. The puzzled invader represents malware/attacker unable to achieve it's goal, that is, propagate further and/or access sensitive content.
+The data diodes in the illustration above are denoted with the standard diode symbol: Data can flow through them in the forward direction (indicated by the triangle-shaped arrowhead), but not in the reverse direction. The puzzled invader represents malware/attacker unable to achieve it's goal, that is, propagate further and/or access sensitive content.
 
 
 ## Security overview and roles of TFC computers
@@ -106,7 +106,7 @@ Source Computer runs the TFC Transmitter Program that reads input from the user 
 
 During TFC setup, Source Computer has the same amount of security against infection as all standard end-to-end encrypted messaging systems have throughout their use. Setup of TFC on Source Computer, therefore, introduces a race hazard that ends after the installer has downloaded all dependencies and programs, and disconnected the Source Computer from the network. If the Source Computer was not infected at this point, the security properties of Source Computer's `alternative data diode model` take effect: The data diode prevents all inbound traffic and permanently protects the Source Computer from remote compromise. Source Computer is the only device to have such property, and therefore, it is the only device trusted to generate private keys for communication (and to give trustworthy advice to the user during operation).
 
-All devices that are bidirectionally connected to the Source Computer need to form their closed ecosystem. The devices must never be connected to less secure computers. For example, a journalist who wishes to send photos to the newsroom, should only connect the memory card of the camera to their Source Computer. Any physical documents to be sent should be scanned with a scanner dedicated to the Source Computer. 
+All devices that are bidirectionally connected to the Source Computer need to form their own, closed ecosystem. The devices must never be connected to less secure computers. For example, a journalist who wishes to send photos to the newsroom, should only connect the memory card of the camera to their Source Computer. Any physical documents to be sent should be scanned with a scanner dedicated to the Source Computer. 
 
 
 #### Destination Computer
