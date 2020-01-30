@@ -103,8 +103,7 @@
 * Added Relay Program support for Tails 4.0 - The installer uses a separate, more compact one-liner that ignores dpkg 
   lock check. Tails makes it possible to run a more safe Onion Service: In case the networked endpoint is compromised in 
   real time, the OS contains no identifying user data (hard disks should not be connected to enforce this). Furthermore, 
-  Tails uses [onion-grater](https://github.com/Whonix/onion-grater) that whitelists dangerous Tor control port commands: 
-  It prevents software running on Tails from e.g. revealing the real IP-address to user-level malware running on Tails.
+  Tails uses the [onion-grater](https://github.com/Whonix/onion-grater) program that whitelists applications that have the permission to use dangerous Tor control port commands: It e.g. prevents user-level-privileged malware on Tails from obtaining the real IP-address of the system.
 
 
 #### Security
