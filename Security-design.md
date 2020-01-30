@@ -523,10 +523,10 @@ According to **[BSI pp.39-40]**, the random bytes used in TFC are obtained with 
 
 ##### Reseeding of the DRNG
 
-The ChaCha20 DRNG is reseeded automatically every 300 seconds irrespective of the amount of data produced by the DRNG **[BSI p.32]**. The DRNG is reseeded by obtaining 128..256 bits of entropy from the `input_pool`. In the order of preference, the entropy from the `input_pool` is XORed with the output of
+The ChaCha20 DRNG is reseeded automatically every 300 seconds irrespective of the amount of data requested from the DRNG **[BSI p.32]**. The DRNG is reseeded by obtaining 128..256 bits of entropy from the `input_pool`. In the order of preference, the entropy from the `input_pool` is XORed with the output of
 
-1. 32-byte value obtained via `RDSEED` CPU instruction, or
-2. 32-byte value obtained via `RDRAND` CPU instruction, or
+1. 32-byte value obtained via the `RDSEED` CPU instruction, or
+2. 32-byte value obtained via the `RDRAND` CPU instruction, or
 3. eight 4-byte high-resolution time stamps
 
 The result is then XORed with the key component of the DRNG state **[BSI p.34]**.
@@ -580,11 +580,11 @@ In the situation where one or more packets have dropped, the encryption key dete
 
 The harac is a 64-bit zero-padded bit string. The counter space might sound small, but even at a fictitious rate of 5 billion packets per second, it would last for more than 100 years.
 
-The harac is delivered next to the forward secret assembly packet. It is encrypted with a static key called the header key (denoted with **K<sub>H</sub>**). This key is generated independently, or it is domain-separated from the X448 shared key using the KDF. Static nature of the header key is not a problem as the nonce space is massive (192 bits). The primary function of harac encryption is to provide authenticity with the Poly1305 MAC, as maliciously altered harac value would DoS the Receiver Program as it would try to catch up with a purported ratchet state that claims to be, e.g., hundred million derivations ahead of the Receiver Program's ratchet state. The secondary function is to provide confidentiality to the number of sent packets the value reveals.
+The harac is delivered next to the forward secret assembly packet. It is encrypted with a static key called the header key (denoted with **K<sub>H</sub>**). The header key is generated independently, or it is domain-separated from the X448 shared key using the KDF. Static nature of the header key is not a problem as the nonce space is massive (192 bits). The primary function of harac encryption is to provide authenticity with the Poly1305 MAC, as maliciously altered harac value would DoS the Receiver Program as it would try to catch up with a purported ratchet state that claims to be, e.g., hundred million derivations ahead of the Receiver Program's ratchet state. The secondary function is to provide confidentiality to the number of sent packets the value reveals.
 
 The harac also has a secondary purpose: it serves as a deterministic, never repeating counter that is mixed together with the previous key when hashing. This ensures that the keys will never fall into a short cycle. 
 
-When Receiver Program receives a packet, it will first decrypt the harac using the header key. If the decrypted harac indicates packets have dropped, Receiver Program will display a notification about the missed packets. It will then catch up with the purported ratchet state. If decryption of the assembly packet with the derived message key is successful, Receiver Program will store the next unused message key and harac value to the key database.
+When the Receiver Program receives a packet, it will first decrypt the harac using the header key. If the decrypted harac indicates packets have dropped, Receiver Program will display a notification about the missed packets. It will then catch up with the purported ratchet state. If decryption of the assembly packet with the derived message key is successful, Receiver Program will store the next unused message key and harac value to the key database.
 
 One thing to consider is, frenemies (malicious contacts) are always able to perform the DoS attack (described above) against user's Receiver Program. Receiver Program will prompt the user to verify whether or not they would like to catch up with the ratchet state, but preventing the attack is a hard problem because the contact could send multiple packets that are just below the set warning threshold (100,000 missed packets). Such attacks can, however, be detected by multiple notifications of Receiver Program, and it should be dealt by removing the contact from TFC.
 
@@ -621,14 +621,14 @@ Sender-based control is an unreliable security feature that is advertised as a w
 
 TFC does, however, provide sender based control over **partially** transmitted data. What this means is, messages longer than 254 bytes (when compressed) are sent over multiple assembly packets. The content is encrypted with an inner layer of XChaCha20-Poly1305, the key of which is concatenated to the ciphertext. As long as the packet delivery is canceled before the 1..2 last assembly packets that contain the inner key are delivered to sender's Relay Program the recipient is unable to decrypt the long transmission. Unfortunately, the inner layer of encryption makes partial transmissions impossible in cases where for example, a dissident must quickly upload as much of the data as possible before their door gets busted down. Such situations are however likely to be much rarer than those where the user realizes they have been sending a large message or file to a wrong contact.
 
-TFC's command `/whisper` allows the user to send a message to the recipient and request it not to be logged. The request is accepted as long as the recipient does not change the behavior of their Receiver Program. It is meant to be used by conversing parties as a mean to choose what messages are logged, and what to keep off-the-record. Providing the feature might appear hypocritical, but at no point is the feature advertised as means to protect the user from the recipient, it only protects the user and recipient from third parties in cases where the recipient has not disabled the feature.
+TFC's command `/whisper` allows the user to send a message to the recipient and request it not to be logged. The request is accepted as long as the recipient does not change the behavior of their Receiver Program. It is meant to be used by conversing parties as a mean to choose what messages are logged, and what to keep off-the-record. Providing the feature might appear hypocritical, but at no point is the feature advertised as means to protect the user from the recipient, it only protects the user and the recipient from third parties in cases where the recipient has not disabled the feature from the source code.
 
 
 ## Master key derivation and data at rest
 
 During the initial launch, Transmitter and Receiver Programs first generate a 256-bit salt, and then prompt the user to enter and confirm a master password, that is fed together with the salt into the password based key derivation function Argon2id to derive the 256-bit master key, that will be used to encrypt data at rest.
 
-As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by tweaking the `time_cost` and `memory_cost` according to [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html), until key derivation takes at least three seconds. The three second minimum is the recommendation for *key derivation for hard-drive encryption* defined in the [Argon2 RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4).
+As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by tweaking the `time_cost` and `memory_cost` according to [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html), until key derivation takes between three and four seconds. The three second minimum is the recommendation for *key derivation for hard-drive encryption* defined in the [Argon2 RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4).
 
 The implementation first uses as much memory as possible. It then increases `time_cost` until the key derivation takes between three and four seconds. Once `time_cost` that exceeds three second limit has been determined, if key derivation then takes over four seconds (value we consider too long for decent user experience), `memory_cost` is tweaked by doing a binary search for a value that leads to key derivation time between three and four seconds. 
 
@@ -649,12 +649,12 @@ In the case where the adversary has not remotely exploited Destination Computer 
 
 ##### Physical data tampering:
 
-Since databases use authenticated encryption (XChaCha20-Poly1305), any tampering of TFC databases results in MAC error when the user enters the correct password. If however the hash or salt in login data has been tampered with, the user only gets a warning that the valid password was incorrect.
+Since databases use authenticated encryption (XChaCha20-Poly1305), any tampering of TFC databases results in MAC error when the user enters the correct password. If however the hash, salt, or key derivation parameters in login data have been tampered with, the user only gets a warning that the entered password was incorrect.
 
 
 ##### Impersonation:
 
-In situations where Source or Destination Computer is left powered on (something the user should never do), but TFC master password has not been entered, encryption of data prevents communication to contacts while impersonating as the user.
+In situations where the Source Computer or the Destination Computer is left powered on (something the user should never do), but TFC master password has not been entered, encryption of data prevents communication to contacts while impersonating as the user.
 
 
 ##### Database metadata:
@@ -692,9 +692,9 @@ Messaging applications have practically always consisted of two parts: input box
 
 Removable media is slow, introduces a running cost and risks data remanence that endangers forward secrecy. Separate direct data diode enforced channel from Source to Destination Computer is problematic as serial name (e.g. `/dev/ttyUSB0`) mapping is not persistent. Even with UIDs and dedicated interfaces, users could still misconfigure data diode wiring: Source Computer might, therefore, output sensitive data intended for Destination Computer to Networked Computer. In such case infected Networked Computer and Destination Computer might fool the user into thinking data was correctly sent: Source Computer cannot tell what device it is outputting data. Destination Computer, on the other hand, might accept volatile commands from Networked Computer (that appear to come from Source Computer over the trusted channel), and for example remove log files or worse, PSKs that might have been exchanged over meetings that required expensive travel.
 
-Commands and message keys need to be encrypted before delivery, and in such case, users might as well route them via the Networked Computer: This simplifies the hardware layout significantly and reduces cost. The symmetric encryption key for this purpose is called the `local key`, and it needs to be delivered from Source Computer to Destination Computer somehow. The key can not be derived from a password, because [on average users choose 40-bit passwords](https://www.microsoft.com/en-us/research/publication/a-large-scale-study-of-web-password-habits/) and brute forcing such key space would be trivial. As stated above, public key cryptography is a bad idea as Destination Computer might have been compromised via Networked Computer. Were the computer use a key pair determined by Mallory, she could undetectably derive the shared key by combining the known Receiver Program's private key with Transmitter Program's public key (as it transits through the Networked Computer). Delivering the key via removable media or trusted serial interface has the same problems as the ones described above regarding message key or command delivery.
+Commands and message keys need to be encrypted before delivery, and in such case, users might as well route them via the Networked Computer: This simplifies the hardware layout significantly and reduces cost. The symmetric encryption key for this purpose is called the `local key`, and it needs to be delivered from Source Computer to Destination Computer somehow. The key should definitely not be derived from a password, because [users choose on average 40-bit passwords](https://www.microsoft.com/en-us/research/publication/a-large-scale-study-of-web-password-habits/) and brute forcing such key space would be trivial. As stated above, public key cryptography is a bad idea as Destination Computer might have been compromised with magic packet received via Networked Computer. Were the computer use a key pair determined by Mallory, she could undetectably derive the shared key by combining the known Receiver Program's private key with the Transmitter Program's public key (as it trabsuts through the Networked Computer). Delivering the key via removable media or trusted serial interface has the same problems as in the cases described above regarding message key or command delivery.
 
-The following image describes how the local key is delivered from Source to Destination Computer.
+The following image describes how the local key is delivered from the Source Computer to the Destination Computer.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
 [Local key delivery protocol](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/9_local_key2.png)
@@ -815,9 +815,9 @@ until the Onion Service acknowledges it has received the contact request. The Re
 
 While TFC by default only shows each contact request once per session, there is no computational overhead* to generate valid Onion addresses. The abuse potential of the anonymous contact request is an unfortunate side effect: Since contact requests can't require authentication, attackers can anonymously spam contact requests to a known Onion URL. It is therefore recommended the user keeps their TFC account secret. This also prevents unauthorized users from knowing when the user's TFC is running. 
 
-The attack is not expected to be a major issue as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam turns out to be a problem, contact requests can optionally turned off with the command `/set accept_contact_requests False`. This does not block adding contacts completely, as the built-in mechanism isn't the only way to exchange Onion addresses.
+The attack is not expected to be a major issue as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam would turn out to be a problem, contact requests can optionally be turned off with the command `/set accept_contact_requests False`. This does not block adding contacts completely, as the built-in mechanism isn't the only way to exchange Onion addresses.
 
-*One possibility to deal with this issue would be to only display vanity Onion Addresses that have first `n` characters set to some value. For example, by accepting only requests from unique Onion Service accounts that start with e.g. `tfc`, it would force the attacker to generate on average 32,768 keys for every spam request. Setting such limits can however hurt the users on slower hardware, and in some situations such as e.g. having hard copies of TFC accounts would reveal the purpose of the Onion addresses to a third party who finds the list. 
+*One possibility to deal with this issue would be to only display vanity Onion Addresses that have their first `n` characters set to some value. For example, by accepting only requests from unique Onion Service accounts that start with e.g. `tfc`, it would force the attacker to generate on average 32,768 keys for every spam request. Setting such limits can however hurt the users on slower hardware, and in some situations such as e.g. having hard copies of TFC accounts would reveal the purpose of the Onion addresses to a third party who finds the list. 
 
 
 ### X448
@@ -949,16 +949,16 @@ The user must always assume the contact's removable media/Yubikey etc. contained
 
 In TFC, a group conversation is nothing but an agreement between multiple users to make their Transmitter Program multi-cast message or file to each member of the group and to create a new window to Receiver Program, into which the members are allowed to redirect their private messages. Redirection is requested by prepending the message with a header that contains the ID of the group. The prepending happens automatically when the group is active. Window creation, management, and selection also happen automatically with encrypted commands, whenever the user edits the members of the group or selects the group.
 
-When the user selects a group, all message and file packets sent to the members of that group are encrypted with the message key that would be used to encrypt private messages to that member. Regardless of to how many packets a message had to be split, it will be delivered to one group member at a time. The design means some members will receive the message sooner than others. However, having the ability to send the message successfully to as many users as possible takes priority over keeping the conversation synchronized. For example, would the serial interface disconnect for a moment, multiple group members would lose the ability to decrypt the long message, as one or more assembly packets would be dropped for each of them.
+When the user selects a group, all message and file packets sent to the members of that group are encrypted with the message key that would be used to encrypt private messages to that member. Regardless of to how many packets a message had to be split, it will be delivered to one group member at a time. The design means some members will receive the message sooner than others. However, having the ability to send the message successfully to as many users as possible takes priority over keeping the conversation synchronized. For example, would the serial interface disconnect from the optocoupler for a moment, multiple group members would lose the ability to decrypt the long message, as one or more assembly packets would be dropped for each of them.
 
 TFC allows the user to choose whether the members of the group are notified about the user adding/removing contacts to/from their side of the group. Removed members by design never get a notification about them being removed. If the user adds a removed contact back to the group and notifies them about it, only an invitation to join the group is displayed to that contact.
 
-Messages about leaving the group are gentlemen's agreements. For example, in a group of three members, Alice, Bob, and Charlie, Bob leaves the group and sends a notification about it. Relay Program of Alice and Charlie will, in that case, warn them that unless they remove Bob from their side of the group, any message they send to the group should be assumed to be still readable by Bob. Bob does not even have to modify his Receiver Program to do that. All he needs to do is join back to the group and not send a notification about it to the contacts; Since by design, groups use the same keys used in private conversations with the contacts, preventing this kind of 'eavesdropping' would require proprietary software clients which is again a horrible idea, and still not safe from a skilled reverse-engineer.
+Messages about leaving the group are gentlemen's agreements. For example, in a group of three members, Alice, Bob, and Charlie, say Bob leaves the group and sends a notification about it. Relay Programs of Alice and Charlie will, in that case, warn them that unless they remove Bob from their side of the group, any message they send to the group should be assumed to be still readable by Bob. Bob does not even have to modify his Receiver Program to do that. All he needs to do is join back to the group and not send a notification about it to the contacts; Since by design, groups use the same keys used in private conversations with the contacts, preventing this kind of 'eavesdropping' would require proprietary software clients which is again a horrible idea, and still not safe from a skilled reverse-engineer.
 
 
 ## Removal of metadata
 
-Below is a dissection of different types attacks to obtain metadata about user activity. These attacks are made by two different attackers: Eve is the eavesdropper that is monitoring traffic at ISP level. Mallory is a malicious active attacker who has compromised Networked Computer and is observing what inputs the computer receives from the network, Source Computer and local peripherals, and what it outputs to Networked Computer's screen and Destination Computer.
+Below is a dissection of different types attacks to obtain metadata about user activity. These attacks are performed by two different attackers: Eve is an eavesdropper who is monitoring traffic at ISP level. Mallory is a malicious active attacker who has compromised the Networked Computer and who is observing what inputs the computer receives from the network, Source Computer and local peripherals, and what it outputs to the Networked Computer's screen and Destination Computer.
 
 The amount of metadata TFC leaks depends on whether traffic masking is enabled. When it is enabled, Transmitter Program will output a constant stream of noise messages to Receiver Program of the selected contact or members of the selected group. 
 
@@ -980,14 +980,14 @@ Networked Computer is a normal computer, that comes with an ever-increasing numb
 
 ##### IP address of user
 
-Ubuntu based Networked Computer does not force all connections via Tor by default, so it can trivially reveal the user's IP-address to Mallory. Use of Tails OS (that enforces Tor routing) on Networked Computer is highly recommended.
+Debian based Networked Computer does not force all connections via Tor by default, so it can trivially reveal the user's IP-address to Mallory. Use of Tails OS (that enforces Tor routing) on Networked Computer is highly recommended.
 
 
 ##### Type of data transmitted
 
 When traffic masking is disabled, sent files appear to Eve as large bursts of Tor cells, which indicates file transmission but only during traffic confirmation attacks. Mallory, however, can see when the user outputs files.
 
-When traffic masking is enabled, Source Computer will output messages and files inside assembly packets, amidst noise packets. As all these packets look identical to Mallory, the type of transferred data is hidden from both Eve and Mallory.
+When traffic masking is enabled, the Source Computer will output messages and files inside assembly packets, amidst noise packets. As all these packets look identical to Mallory, the type of transferred data is hidden from both Eve, and Mallory.
 
 Traffic masking makes an exception to packet output order: when a long message or file is sent to the group, each contact will receive multi-packet transmission roughly at the same time. The reason for this is because to hide the length of the message, each member of the group must receive one packet at a time. One way to see this is, it would be pointless to send a noise message to all other members while one contact receives the long transmission.
 
@@ -1001,7 +1001,7 @@ Regardless of traffic masking, Eve learns nothing about the social graph of the 
 
 When traffic masking is disabled, Eve only sees that a burst of Tor cells was uploaded to the network. However, Mallory can see when and how many messages the user sends to each contact.
 
-When traffic masking is enabled, Source Computer will output a constant stream of noise messages to Networked Computer. To prevent the user from accidentally revealing operation schedule, changing the active recipient of messages is disallowed. That way TFC hides quantity and schedule of output messages from both Eve and Mallory. It should be noted, however, that the use of Networked Computer reveals to Mallory that the user is present. It does not indicate TFC is being used unless user interacts with the TFC's Relay Program (e.g., the user closes and reopens the application).
+When traffic masking is enabled, Source Computer will output a constant stream of noise messages to the Networked Computer. To prevent the user from accidentally revealing operation schedule, changing the active recipient of messages is disallowed. That way TFC hides quantity and schedule of output messages from both Eve and Mallory. It should be noted, however, that the use of Networked Computer reveals to Mallory that the user is present. It does not indicate TFC is being used unless user interacts with the TFC's Relay Program (e.g., the user closes and reopens the application).
 
 
 ##### Message length
@@ -1021,11 +1021,11 @@ Since Mallory is assumed to have control over Networked Computer, she both knows
 
 Under the hood, Transmitter Program handles traffic masking with five processes: input process, sender process, two instances of noise packet generator processes and a logging process. The input process adds headers and padding to message, file and command assembly packets and places them into either message, file or command queue. The noise processes fill noise queues with noise packets.
 
-Sender process is an infinite loop that loads a boolean value for message, file and noise queues' status, and based on the result, picks the highest priority queue that has a 255-byte long block of plaintext data waiting. Selecting the queue by index is constant time (Python is a high-level language, so guarantees are hard to make). The queues are loaded under ConstantTime context manager to reduce the attack surface further: The actual runtime of the function is much shorter on platforms that meet the minimum system requirements of Ubuntu 19.04 (Dual Core 2GHz, 2GB RAM).
+Sender process is an infinite loop that loads a boolean value for message, file and noise queues' status, and based on the result, picks the highest priority queue that has a 255-byte long block of plaintext data waiting. Selecting the queue by index is constant time (Python is a high-level language, so guarantees are hard to make). The queues are loaded under ConstantTime context manager to reduce the attack surface further: The actual runtime of the function is much shorter on platforms that meet the minimum system requirements of Ubuntu 19.10 (Dual Core 2GHz, 4GB RAM).
 
-Once a file or message packet is loaded from a queue, it will be sent to the recipient or members of the group specified after Transmitter Program was started. The delivery of the packet is again done under the ConstantTime context manager that obfuscates slight errors with timing (XChaCha20-Poly1305 is a constant time cipher, but Python code around it might not be). To add even more security, the constant time value is altered with a random delay specified by kernel CSPRNG. Between each sent packet, sender process checks under separate constant time context manager if a command is available and either outputs the awaiting command or a noise command.
+Once a file or message packet is loaded from a queue, it will be sent to the selected recipient or members of the selected group, specified after the Transmitter Program was started. The delivery of the packet is again done under the ConstantTime context manager that obfuscates slight variations in timing (XChaCha20-Poly1305 is a constant time cipher, but Python code around it might not be). To add even more security, the constant time value is altered with a random delay specified by kernel CSPRNG. Between each sent packet, sender process checks under separate constant time context manager if a command is available and either outputs the awaiting command or a noise command.
 
-All output packets are forwarded via multiprocessing queue to logging process that will determine whether the packet will be added to the log file. Using separate processes prevents issues with i/o blocking that might affect sender process and reveal when TFC is being used. If logging for contact is enabled during traffic masking, only sent messages are logged. If the setting `logfile_masking` is also enabled, user's Transmitter and Receiver Programs will log all other sent and received packets (excluding commands) as placeholder data, including whispered messages, and file/noise packets.
+All output packets are forwarded via multiprocessing queue to the logging process that will determine whether the packet will be added to the log file. Using separate processes prevents issues with i/o blocking that might affect sender process and reveal when TFC is being used. If logging for contact is enabled during traffic masking, only sent messages are logged. If the setting `logfile_masking` is also enabled, user's Transmitter and Receiver Programs will log all other sent and received packets (excluding commands) as placeholder data, including whispered messages, and file/noise packets.
 
 The Receiver Program handles noise packets from all contacts without any alterations to settings. To maintain the per-packet forward secrecy, Transmitter Program will have to re-derive keys between each message, which is troublesome. If Networked or Destination Computer of any recipient goes offline for extended periods, catching up with the hash ratchet state after coming back online might take quite some time. The only existing solution for this is to ensure client uptime. The problem can be mitigated by ensuring Destination Computer has a fast CPU.
 
@@ -1037,7 +1037,7 @@ TFC sends files differently depending on whether traffic masking is enabled or d
 
 ##### File transmission without traffic masking
 
-Transmitter Program compresses and encrypts the file, and outputs the ciphertext to the Networked Computer together with a list of all the accounts that should receive a copy of the file. Transmitter Program will then send each recipient a `file key delivery message` that contains a 32-byte BLAKE2b digest of the nonce, file ciphertext, and MAC. The message also contains the file decryption key. This format allows multicasting file with Relay Program. The decryption key for each contact is identical, but existential forgeries are not possible, as any alteration to the plaintext will produce a different ciphertext, the hash of which will not be found on the recipient's `hash - file_decryption_key` lookup table. As Receiver Program will discard the file key from the lookup table immediately after decryption, replay attacks are not possible. 
+Transmitter Program compresses and encrypts the file, and outputs the ciphertext to the Networked Computer together with a list of all the accounts that should receive a copy of the file. Transmitter Program will then send each recipient a `file key delivery message` that contains a 32-byte BLAKE2b digest of the nonce, file ciphertext, and the related tag. The message also contains the file decryption key. This format allows multicasting file with Relay Program. The decryption key for each contact is identical, but existential forgeries are not possible, as any alteration to the plaintext will produce a different ciphertext, the hash of which will not be found on the recipient's `hash - file_decryption_key` lookup table. As Receiver Program will discard the file key from the lookup table immediately after decryption, replay attacks are not possible. 
 
 There is another reason to use same the symmetric key for each recipient: Mallory who has compromised the Networked Computer can with high probability link the encrypted files together. The reason she can do that is no efficient padding scheme can hide the exact file size, so all ciphertexts of same file Source Computer outputs will be of the same size. Multi-casting different looking, roughly equal length ciphertexts next to one another would not fool Mallory, it would only slow down file transmission and increase the duration file transmission reserves the serial interface.
 
@@ -1051,7 +1051,7 @@ Transmitter Program compresses the file, concatenates decryption key to enable s
 
 ### Source Computer pre-compromise
 
-Compromise of the Source Computer completely undermines the security of TFC. To protect the user, the installer `install.sh` is authenticated with 4096-bit RSA signature, the verification key of which is imported from the key server based on pinned SHA1 and SHA256 key fingerprints (embedded to the one-liner used to install TFC). The installer automatically cuts all network connections as soon as all dependencies have been downloaded to minimize the window of opportunity to compromise the system. If the user is targeted by a nation-state actor during the setup and Source Computer is compromised, **no security can be achieved**. The attack applies to all secure communication tools that are obtained from the network. The compromise can, however, be detected to a limited extent: If a packet analyzer such as Wireshark is used, the amount of data in the .pcap file to audit is finite. Additionally, as Source Computer is unable to determine what’s on the receiving side of the data diode, the receiving end can be plugged into a spectrum analyzer. These devices can see hidden signals because no information is missed: the displayed output is the result of FFT calculations. Since optocouplers are not analog, analyzing the output from optocoupler's Rx side should trivially reveal covert channels as any signal that turns the Tx-side LED on enough to activate Rx-side photodiode, will raise the Rx-side V_OUT to Vcc (5V).
+Compromise of the Source Computer completely undermines the security of TFC. To protect the user, the installer `install.sh` is authenticated with 4096-bit RSA signature, the verification key of which is imported from the key server based on pinned SHA256 key fingerprint (embedded to the one-liner used to install TFC). The installer automatically cuts all network connections as soon as all dependencies have been downloaded to minimize the window of opportunity to compromise the system. If the user is targeted by a nation-state actor during the setup and Source Computer is compromised, **no security can be achieved**. The attack applies to all secure communication tools that are obtained from the network. The compromise can, however, be detected to a limited extent: If a packet analyzer such as Wireshark is used, the amount of data in the .pcap file to audit is finite. Additionally, as Source Computer is unable to determine what’s on the receiving side of the data diode, the receiving end can be plugged into a spectrum analyzer. These devices can see hidden signals because no information is missed: the displayed output is the result of FFT calculations. Since optocouplers are not analog, analyzing the output from optocoupler's Rx side should trivially reveal covert channels as any signal that turns the Tx-side LED on enough to activate Rx-side photodiode, will raise the Rx-side V_OUT to Vcc (5V).
 
 
 ### Destination Computer remote exploitation
@@ -1063,9 +1063,9 @@ Even though Receiver Program does its best to drop invalid packets and authentic
 
 Unaddressed covert channels could be used to exfiltrate data from the split TCB:
 
-* User might reuse removable media used to deliver PSKs. In such case Destination Computer could infect Source Computer that could then exfiltrate sensitive data. The PSK transmission media from an untrustworthy contact might also contain a covert transmitter.
+* The user might reuse removable media used to deliver PSKs. In such case Destination Computer could infect Source Computer that could then exfiltrate sensitive data. The PSK transmission media from an untrustworthy contact might also contain a covert transmitter.
 
-* User might forget to remove wireless interfaces such as Wifi, LTE, Bluetooth, and NFC from Source or Destination Computer. The interface could then be used to infiltrate malware or exfiltrate keys. 
+* The user might forget to remove wireless interfaces such as Wifi, LTE, Bluetooth, and NFC from Source or Destination Computer. The interface could then be used to infiltrate malware and exfiltrate keys with the malware. 
 
 * In addition to these channels, multiple covert ones -- that could leak or be used to exfiltrate keys from Source or Destination Computer -- have been found:
      
@@ -1085,7 +1085,7 @@ Unaddressed covert channels could be used to exfiltrate data from the split TCB:
             * Fan pitch changes ([Fansmitter](https://arxiv.org/pdf/1606.05915.pdf))
             * Mechanical drive (ROM, HDD etc) sounds ([DiskFiltration](https://arxiv.org/pdf/1608.03431.pdf))
             * Inaudibly high sounds from speakers to mics ([O`Malley, Choo](https://aisel.aisnet.org/cgi/viewcontent.cgi?referer=&httpsredir=1&article=1168&context=amcis2014), [Hanspach, Goetz](http://www.jocm.us/uploadfile/2013/1125/20131125103803901.pdf))
-            * Inaudibly high sound from speakers to speakers ([MOSQUITO]([MOSQUITO](https://www.bleepingcomputer.com/news/security/data-exfiltration-technique-steals-data-from-pcs-using-speakers-headphones/)))
+            * Inaudibly high sound from speakers to speakers ([MOSQUITO](https://arxiv.org/pdf/1803.03422.pdf)
             * Motherboard capacitor squeal ([Genkin, Shamir, Tromer](https://www.cs.tau.ac.il/~tromer/papers/acoustic-20131218.pdf))
         * Optical channel (eavesdropped by camera in space / outside the window)
             * ROM drive tray position ([CDitter](https://www.anfractuosity.com/projects/cditter/))
@@ -1135,7 +1135,7 @@ If malware on Destination Computer makes Receiver Program display a message such
 
 ### Shoulder surfing
 
-TFC allows the user to quickly clear all screens with command <kbd>space</kbd>, <kbd>space</kbd>, <kbd>enter</kbd>. Messages can then be re-displayed with the command `/msg <nick>`. If the user wishes to clear the ephemeral message log, they can issue the command `/reset`. The user can also enable the setting `double_space_exits` on Transmitter Program to enable panic exit functionality that resets all screens and closes TFC (preventing, e.g., impersonation and log file access without master password). With the setting on, the command `/clear` can still be used to clear TFC screens. The highest protection against physical threats is achieved with `/wipe` command that requires the user to confirm the erasure. The command overwrites all user data on all three computers and powers them down. With full disk encryption and DDR3 memory, this should offer sufficient protection against cold boot attacks.
+TFC allows the user to quickly clear all screens with command <kbd>space</kbd>, <kbd>space</kbd>, <kbd>enter</kbd>. Messages can then be re-displayed with the command `/msg <nick>`. If the user wishes to clear the ephemeral message log, they can issue the command `/reset`. The user can also enable the setting `double_space_exits` on Transmitter Program to enable panic exit functionality that resets all screens and closes TFC. This preventing, e.g., impersonation and log file access without the master password. With the setting on, the command `/clear` can still be used to clear TFC screens. The highest protection against physical threats is achieved with `/wipe` command that requires the user to confirm the erasure. The command overwrites all user data on all three computers and powers them down. With full disk encryption and DDR3 memory, this should offer sufficient protection against cold boot attacks.
 
 Clearing or resetting Relay Program display on Networked Computer is disabled during traffic masking to prevent an adversary who has compromised Networked Computer from figuring out commands are being issued. During traffic masking, the clear-command actuation speed depends on command packet queue length. Also depending on delay settings, it might take a while before the screen clearing command is delivered to the Destination Computer.
 
@@ -1144,9 +1144,9 @@ Clearing or resetting Relay Program display on Networked Computer is disabled du
 
 File reception in TFC is disabled by default for all contacts, and it must be manually enabled. Receiver Program does its best to show the user what kind of file is being received, but this information is gentlemen's agreement and can trivially be spoofed by the sender. GNU/Linux offers robust security and requires the user to add the execution permission to received binaries and to execute them manually. However, zero days might still cause problems: Malware sent by frenemies can again, cause data loss or make Receiver Program show arbitrary messages.
 
-Some defense against malware running with user level privileges comes from the side channel resistance of X448, XChaCha20-Poly1305 and Argon2id. To ensure the malware is not able to [eavesdrop on e.g. keyboard inputs](https://theinvisiblethings.blogspot.com/2011/04/linux-security-circus-on-gui-isolation.html), users should use [Wayland](https://en.wikipedia.org/wiki/Wayland_(display_server_protocol)) display server instead of [X11](https://en.wikipedia.org/wiki/X_Window_System). 
+Some defense against malware running with user level privileges comes from the side channel resistance of X448, XChaCha20-Poly1305 and Argon2id. To ensure the malware is not able to [eavesdrop on e.g. keyboard inputs](https://theinvisiblethings.blogspot.com/2011/04/linux-security-circus-on-gui-isolation.html), users should use the [Wayland](https://en.wikipedia.org/wiki/Wayland_(display_server_protocol)) display server instead of [X11](https://en.wikipedia.org/wiki/X_Window_System). 
 
-TFC's default setting `max_decompress_size` limits the size of received data (after decompression). The default max value is 100 megabytes. The limitation protects the user against zip bombs in received files (as well as messages).
+TFC's default setting `max_decompress_size` limits the size of received data (after decompression). The default max value is 100 megabytes. The limitation protects the user against zip bombs in received files (as well as in messages).
 
 
 ### CT-only attack
@@ -1161,18 +1161,18 @@ The computational security of 128-bit Poly1305 MAC protects against existential 
 
 ### Replay attacks
 
-Receiver Program stores the value followed by the most recent accepted hash ratchet counter value to the key database and raises a replay-attack warning if a previous hash ratchet counter value ever repeats. Additionally, as a new MAC key is derived for every message, the older authentication and decryption key no-longer exists: Even if the counter could be bypassed, the MAC verification would still fail as the message key that works has been overwritten long since.
+Receiver Program stores the value followed by the most recent accepted hash ratchet counter value to the key database and raises a replay-attack warning if a previous hash ratchet counter value ever repeats. Additionally, as a new MAC key is derived for every message, the older authentication and decryption key no-longer exists: Even if the counter could be bypassed, the MAC verification would still fail as the message key that works has already been overwritten.
 
 
 ## Error tolerance
 
 ### Serial interface data transmission errors
 
-Transmitter and Relay Programs add adjustable Reed-Solomon erasure code to all datagrams sent over serial. The erasure code allows reconstruction of packet even in the case of significant errors during transmission.
+Transmitter and Relay Programs add adjustable Reed-Solomon erasure code to all datagrams sent over the serial interface. The erasure code allows reconstruction of packet even in the cases of significant errors during the transmission.
 
 Whereas short transmissions can be trivially resent, long transmissions have to be canceled first. The recipient should notify the sender if errors occur between their Networked and Destination Computer so that the sender can cancel and restart the transmission. The physical architecture of TFC makes automatic requests for packet re-transmission impossible.
 
-Since Reed-Solomon introduces computational overhead, users who experience no errors with their hardware can disable it by setting error correction to 0. This will still enable error detection, that is based on BLAKE2b, the digests of which are truncated to 16 bytes.
+Since Reed-Solomon introduces computational overhead, users who experience no errors with their hardware can disable it by setting error correction to 0. This will still enable BLAKE2b-based error detection with truncated 16-byte digests.
 
 
 ## Code quality and security
@@ -1180,10 +1180,10 @@ Since Reed-Solomon introduces computational overhead, users who experience no er
 
 #### Type annotations
 
-TFC is type checked with [mypy static type checker](http://mypy-lang.org/) to improve code quality. Some warnings still remain so it's a work in progress:
+TFC is type checked with [mypy static type checker](http://mypy-lang.org/) to improve code quality.
 
-* `--strict --ignore-missing-imports`: 4 warnings
-* `--strict`: 31 warnings
+* `--strict --ignore-missing-imports`: 0 warnings
+
 
 #### Unittests
 
@@ -1199,7 +1199,7 @@ Regarding error handling, TFC uses EAFP where race conditions are a significant 
 
 #### Pinned library hashes
 
-TFC installer `install.sh` contains a list of pinned SHA512 hashes for files in TFC's GitHub repository. These include the PIP `requirements*.txt` files that contain pinned SHA512 hashes for dependencies. Dependencies downloaded over APT are verified only with associated certificates. Exfiltration security of private keys of third parties are unfortunately unfixable by us, but TFC downloads APT dependencies first to minimize the reaction time for [MOTS](https://en.wikipedia.org/wiki/Man-on-the-side_attack) or MITM attacks.
+TFC installer `install.sh` contains a list of pinned SHA512 hashes for TFC source files. These include the PIP `requirements*.txt` files that contain pinned SHA512 hashes for dependencies. Dependencies downloaded over APT are verified only with associated certificates. Exfiltration security of private keys of third parties are unfortunately unfixable by us, but TFC downloads APT dependencies first to minimize the reaction time for [MOTS](https://en.wikipedia.org/wiki/Man-on-the-side_attack) or MITM attacks.
 
 
 #### PGP signed installer and private key security
