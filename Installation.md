@@ -12,7 +12,9 @@ Before the user installs TFC on Source/Destination Computer, they must make sure
 * CD/DVD/BR-drives
 * hardware LEDs (covering with thick tape is enough)
 
-The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The Ubuntu 19.04 (or preferably newer) installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
+The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The Ubuntu 19.10 (or preferably newer) installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
+
+The data diode should be plugged between the computers once the installation completes.
 
 ## 1. Preparation of OS
 
