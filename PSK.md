@@ -49,7 +49,7 @@ For this step, the user needs a removable media that is entered into their Sourc
 The Transmitter Program will then export a copy of the keys to the Receiver Program on destination Computer. Enter the [confirmation code](https://github.com/maqp/tfc/wiki/Confirmation-Code) for the keys.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/3.png)
-[Confirmation code prompt for Tx-keys](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/3.png)
+[Confirmation code prompt for Tx-side PSKs](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/3.png)
 
 
 At this point of the key exchange the Transmitter Program's contact list displays a `(No contact key)` message next to the key exchange method. This tells the user they have not yet imported the PSK from contact that allows the user to decrypt incoming messages. The next step is to physically exchange the keys. 
