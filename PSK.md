@@ -81,7 +81,7 @@ To import the PSK, the user must first select the contact, and then enter the co
 
  
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/5.png)
-[Select the PSK file from Receiver Program prompt](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/5.png)
+[Receiver Progam's prompt for PSK file](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/5.png)
 
  ---
  
