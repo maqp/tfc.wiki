@@ -83,8 +83,8 @@ Unlike bit-banged serial communication over GPIO, UART chips most likely have mo
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/7_data_diode_circuit.jpg)
 [Data diode circuit diagram](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/7_data_diode_circuit.jpg)
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/readme/readme_dd.jpg)
-[Completed data diode](https://www.cs.helsinki.fi/u/oottela/wiki/readme/readme_dd.jpg)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/readme/data_diode.jpg)
+[Completed data diode](https://www.cs.helsinki.fi/u/oottela/wiki/readme/data_diode.jpg)
 
 This data diode makes use of two optocouplers, each with two transducers that form a unidirectional gateway. On the sender side, depending on whether the output bit is one or zero, the high or low signal from the FT232R UART interface's Tx-pin turns the LED inside the HCPL-7723 optocoupler on or off. The state of the LED is detected by the optocoupler's photodiode, and the reproduced signal is then amplified by the optocoupler's [TIA](https://en.wikipedia.org/wiki/Transimpedance_amplifier) and the signal is finally fed into the Rx-pin of the receiving UART interface.
 

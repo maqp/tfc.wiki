@@ -1,3 +1,99 @@
+# TFC 1.20.02 Update Log
+
+#### Dependencies
+
+* Updated
+    - Jinja2 to 2.11.1
+    - setuptools to 45.1.0
+    - stem to 1.8.0
+    - six to 1.14.0
+    - urllib3 to 1.25.8
+    - virtualenv to 16.7.9
+    - Werkzeug to 0.16.1
+
+
+#### Hardware
+
+* Instructions for a new PCB-based datadiode with case, designed by cxcorp.
+    * Downloadable Gerber-files for ordering the PCBs.
+    * Stereolithography files for 3D-printing a case for your data diode.
+    * Optional LED-board that displays through the case when data transfer takes place.
+    * As always, step-by-step instructions for assembly.
+
+
+#### UX
+
+* New account and public key import diff viewers
+
+    * When importing a public key, incorrectly entered public key will now be exported back 
+      to the Relay Program together with the associated account. Relay Program will then 
+      display where the user had made typos -- compared to the latest received public key 
+      from that contact.
+      
+      To ensure the user doesn't accidentally shoot themselves in the foot during use,
+      only correct length purported public keys will be exported from Source Computer. 
+      Thus it's very unlikely the user will accidentally do the wost possible thing and 
+      export the local key encryption key (KEK) used in local key exchange. 
+      
+      As an additional layer of protection to prevent that from happening, the BLAKE2b hash of 
+      the B58 encoded local key encryption key is now stored as part of local contact's data 
+      (it replaces the empty tx-fingerprint placeholder value). When the correct size 
+      (but mistyped) B58-encoded public key is entered, Transmitter Program will iterate over 
+      the entire string to form all possible substrings that could be the B58 encoded key 
+      encryption key. It will hash them and compare them against the stored hash of the 
+      original B58 KEK. If a match is found, the public key will not be sent to the Relay 
+      Program for visual diff display.  
+      
+    * When importing contact's TFC account, an incorrectly entered account will also be exported
+      back to the Relay Program. Unlike public keys, in the case of accounts it's not possible
+      to automatically detect errors, as it's not always possible to guess which account the
+      user intended to type. However, there's two ways to help here.
+      
+        * Relay Program will observe received contact requests, and if the account is similar 
+          (difflib.SequenceMatcher ratio >= 0.75), it will display diffs against that one. 
+          
+        * If the ratio is less than 0.75 or no accounts are available, Relay Program will now
+          open a GUI prompt to which the program asks the user to copy-paste the TFC account. 
+          This prompt will only accept valid TFC accounts. Once provided, the Relay Program
+          will then display the diffs between the two.
+
+      To protect from accidental input of KEK to the account prompt, the Transmitter Program only 
+      exports correct length mistyped accounts to the Relay Program for diff comparison. Trying to 
+      copy-paste a KEK into the account prompt will result in length error. Furthermore, even if 
+      the user decides to append arbitrary chars to the KEK to meet the length requirement, they 
+      will only be met with another error about the input not being lower case (the B58 encocded
+      format contains with very high probability at least one upper case char). So in order for 
+      the user to shoot themselves in the foot they would have to
+        - Not understand the difference between account and KEK
+        - Not take the hint from input field size
+        - Copy the KEK to clipboard for pasting to wrong field (which is pointless considering 
+        they're supposed to enter it by hand to Receiver Program on Destination Computer to proceed).
+        - Concatenate arbitrary data around the KEK
+        - Change all upper case KEK chars to lower case
+
+     **Note**: Diff display messages only help with inputting public keys, thus local key 
+      decryption key import has no such feature. Luckily, the format is the most convenient 
+      with its three character segments and the key guide. Out of the three cases, this is 
+      -- by a significant margin -- where the least amount of typos happen. 
+
+
+#### Code quality
+
+* Undid black styling as it actually hurt readability of code.
+
+
+#### Documentation
+
+* Rendered new pictures for the new PCB data diode
+
+* Created new pictures for key diff guides and updated how-to images.
+
+* Clarified stuff here and there
+
+
+---
+
+
 # TFC 1.19.12 Update Log
 
 #### Dependencies
@@ -38,6 +134,7 @@
 * Removed some duplicate code.
 
 * Refactored code here and there.
+
 
 ---
 

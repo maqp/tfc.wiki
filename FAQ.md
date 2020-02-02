@@ -12,7 +12,30 @@ Limiting the direction of data flow with just one Tx-Rx pair and GND wire is cer
 
 End-to-end encryption on a networked system might be more usable, and it does increase the security of all users in a relative sense. However, unless the increased security stops the adversary, the benefit is inadequate. Security that stops determined attackers will always involve more rules, layers, and inconvenience.
 
-TFC is a step back in usability and not a guaranteed solution, but its security architecture provides a level of security no app can ever provide. That being said, TFC is the most convenient tool for anyone who considers adversaries that hack endpoints part of their threat model.
+TFC is a step back in usability and not a guaranteed solution, but its security architecture provides a level of security no app can ever provide. That being said, TFC is the most convenient tool for anyone who considers adversaries, that hack endpoints to defeat end-to-end encryption, part of their threat model.
+
+
+### What's your business model?
+
+There is no business model. TFC is FOSS+FHD for freedom. Here's the deal:
+
+* We pay 
+    * for development out of our own pocket
+    * no overhead costs for development as 
+        * GitHub hosts the code 
+        * The CI environments etc. are free for non-commercial use
+    * no rent on infrastructure as there is none (Tor Project manages the HSDirs etc.)
+
+In return we get the feeling of contributing something actually worthwhile to the society.
+
+* You pay nothing with your data as none whatsoever is collected. Instead you pay
+    * the required hardware from vendors of your own choosing
+    * the electricity bill for keeping the endpoint powered on when you want to be reachable
+    * the bill for your broadband connection
+    * with your time to learn how to use the system securely by reading the documentation
+    * hopefully with a [donatation to the Tor project](https://donate.torproject.org/). This benefits everyone, including all TFC users as well as other great projects like Tor Browser, OnionShare, Cwtch, Briar, and SecureDrop.
+
+In return, you get the most secure messaging system out there.
 
 
 ### Why not offer TFC as a product users can buy?

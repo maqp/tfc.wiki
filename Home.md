@@ -1,6 +1,6 @@
 Welcome to the TFC wiki.
 
-TFC is not a standard encrypted messaging tool that is run on one's everyday computer. For such environments, there already exists more convenient tools, e.g. 
+TFC is not a standard encrypted messaging app that is run on one's everyday computer. For such environments, there already exists more convenient tools, e.g. 
 [Ricochet](https://ricochet.im/) and [Signal desktop client](https://signal.org/download/).
 TFC can be tested on a single computer, but without the security features that set it apart from all the other tools.
 
@@ -29,9 +29,10 @@ TFC is the first messaging tool designed to be run in hardware configuration tha
 &nbsp;&nbsp;&nbsp;&nbsp;[Code quality and secure programming practices](https://github.com/maqp/tfc/wiki/Security-design#code-quality-and-security)<br>
 
 
-Hardware<Br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Data diode (breadboard)](https://github.com/maqp/tfc/wiki/TTL-Data-Diode-(breadboard))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Data diode (perfboard)](https://github.com/maqp/tfc/wiki/TTL-Data-Diode-(perfboard))<br>
+Hardware Data Diode<Br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Bread board version](https://github.com/maqp/tfc/wiki/data_diode_breadboard) (Easy)<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;[Perfboard version](https://github.com/maqp/tfc/wiki/data_diode_perfboard) (Intermediate)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[PCB version](https://github.com/maqp/tfc/wiki/data_diode_PCB) (Advanced)<br>
 
 How to use<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Installation](https://github.com/maqp/tfc/wiki/Installation)<br>
