@@ -90,7 +90,7 @@ The installer is fully automatic. For TCB (Source and Destination Computer) conf
 For TCB and Relay configurations, the installer will prompt the user to insert the USB-to-serial/TTL adapter if they intend to use such for the computer. If the interface is not plugged at this point, serial permissions can not be set for the session, and the user must restart their computer before they can use their serial interfaces. Note that in the case of Tails Relay Program installer configuration, the user `amnesia` is already in the dialout group, thus no restart is required.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)<br>
-[Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)
+[Serial interface permission prompt](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)
 
 ---
 
