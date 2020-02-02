@@ -40,7 +40,7 @@ Whether or not the GUI prompt needed to be displayed, the Relay program will the
 
 #### Public key diff visualization
 
-The diff viewer also works with TFC public keys that together with the guides help a lot with the typing process. The Relay Program always knows which public key the user should be comparing so unlike in the case of TFC accounts, GUI prompt is necessary.
+The diff viewer also works with TFC public keys that together with the guides help a lot with the typing process. The Relay Program always knows which public key the user should be typing so unlike in the case of TFC accounts, GUI prompt is not necessary.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/manual_key_input/2.png)
 [TFC account diffs visualized](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/manual_key_input/2.png)
