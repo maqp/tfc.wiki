@@ -493,8 +493,8 @@ Each of the three values is XORed with the output from CPU HWRNG obtained via `R
 The initialization is completed by setting the `init_time` to a value that causes the ChaCha20 DRNG to reseed from the `input_pool` the next time it's called.
 **[BSI p.33]**
 **[random.c
-[L889](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L889),
-[L1058](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L1058)
+[L810](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L810),
+[L976](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L976)
 ]**
 
 ##### Initial seeding and seeding levels of the DRNG
