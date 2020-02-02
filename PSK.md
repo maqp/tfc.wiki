@@ -90,7 +90,7 @@ To import the PSK, the user must first select the contact, and then enter the co
 The user must then enter the password given to them by their contact to decrypt the contact's PSK.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/6.png)
-[Enter and confirm password that protects the PSK](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/6.png)
+[Enter password received from contact that protects the PSK](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/6.png)
 
 ---
 
