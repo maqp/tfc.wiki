@@ -80,7 +80,7 @@ Receiver Program authenticates all received packets using Poly1305 MACs. Despite
             * Fan noise pitch changes ([Fansmitter](https://arxiv.org/pdf/1606.05915.pdf))
             * Mechanical drive (ROM, HDD etc) sounds ([DiskFiltration](https://arxiv.org/pdf/1608.03431.pdf))
             * Inaudibly high sounds from speakers to mics ([O`Malley, Choo](https://aisel.aisnet.org/cgi/viewcontent.cgi?referer=&httpsredir=1&article=1168&context=amcis2014), [Hanspach, Goetz](http://www.jocm.us/uploadfile/2013/1125/20131125103803901.pdf))
-            * Inaudibly high sound from speakers to speakers ([MOSQUITO]([MOSQUITO](https://www.bleepingcomputer.com/news/security/data-exfiltration-technique-steals-data-from-pcs-using-speakers-headphones/)))
+            * Inaudibly high sound from speakers to speakers ([MOSQUITO](https://arxiv.org/pdf/1803.03422.pdf))
             * Motherboard capacitor squeal ([Genkin, Shamir, Tromer](https://www.cs.tau.ac.il/~tromer/papers/acoustic-20131218.pdf))
         * Optical channel (eavesdropped by camera in space / outside the window)
             * ROM drive tray position ([CDitter](https://www.anfractuosity.com/projects/cditter/))
