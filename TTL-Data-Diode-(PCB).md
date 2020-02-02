@@ -68,7 +68,7 @@ The PCB routing schematics are as follows:
 
 ## The PCB
 
-You can download the gerber files for the PCBs below. The ZIP-files of the boards can be uploaded to e.g. [JLCPCB](https://jlcpcb.com) or [OSH Park](https://oshpark.com/), from where they can then be ordered. For personal safety when assembling, strongly consider selecting lead-free HASL  (or other RoHS compliant finish such as ENIG) when ordering, despite its higher cost. The case has been designed to fit 1.6mm thick PCBs.
+You can download the gerber files for the PCBs below. The ZIP-files containing the gerber-files can be uploaded to e.g. [JLCPCB](https://jlcpcb.com) or [OSH Park](https://oshpark.com/), from where they can then be ordered. For personal safety when assembling, strongly consider selecting lead-free HASL  (or other RoHS compliant finish such as ENIG) when ordering, despite its higher cost. The case has been designed to fit 1.6mm thick PCBs.
 
 ### Main board
 
