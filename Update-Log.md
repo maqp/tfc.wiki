@@ -14,7 +14,7 @@
 
 #### Hardware
 
-* Instructions for a new PCB-based datadiode with case, designed by cxcorp.
+* Instructions for a new PCB-based datadiode with case, designed by cxcorp. Massive kudos!
     * Downloadable Gerber-files for ordering the PCBs.
     * Stereolithography files for 3D-printing a case for your data diode.
     * Optional LED-board that displays through the case when data transfer takes place.
