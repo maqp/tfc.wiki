@@ -30,9 +30,9 @@ TFC is the first messaging tool designed to be run in hardware configuration tha
 
 
 Hardware Data Diode<Br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Bread board version](https://github.com/maqp/tfc/wiki/data_diode_breadboard) (Easy)<br> 
-&nbsp;&nbsp;&nbsp;&nbsp;[Perfboard version](https://github.com/maqp/tfc/wiki/data_diode_perfboard) (Intermediate)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[PCB version](https://github.com/maqp/tfc/wiki/data_diode_PCB) (Advanced)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Breadboard version](https://github.com/maqp/tfc/wiki/TTL-Data-Diode-(breadboard)) (Easy)<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;[Perfboard version](https://github.com/maqp/tfc/wiki/TTL-Data-Diode-(perfboard)) (Intermediate)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[PCB version](https://github.com/maqp/tfc/wiki/TTL-Data-Diode-(PCB)) (Advanced)
 
 How to use<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Installation](https://github.com/maqp/tfc/wiki/Installation)<br>
