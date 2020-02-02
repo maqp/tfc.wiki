@@ -45,7 +45,7 @@ The diff viewer also works with TFC public keys that together with the guides he
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/manual_key_input/2.png)
 [TFC account diffs visualized](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/manual_key_input/2.png)
 
-When the three computer setup is used (as opposed to the local testing mode in the picture above), Relay Program will also use the key input guide make error locations on Transmitter Program even easier to spot:
+When the three computer setup is used (as opposed to the local testing mode in the picture above), Relay Program will also use the key input guide to make error locations on Transmitter Program even easier to spot:
 
      ┌─────────────────────────────────────────────────────────────────────────────────────────────────┐      
      │                         Source Computer received an invalid public key.                         │      
