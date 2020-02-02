@@ -138,9 +138,9 @@ Solder the voltage selector of each FT232R to the 5V setting. Pay attention to t
 
 Attach the data diode main board and the LED board to the case.
 
-<img src="https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_pcb/6_boards_to_case2.JPG" width=500>
+<img src="https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_pcb/6_boards_to_case3.JPG" width=500>
 
-[Data diode in its case](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_pcb/6_boards_to_case2.JPG)
+[Data diode in its case](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_pcb/6_boards_to_case3.JPG)
 
 ---
 
