@@ -55,7 +55,7 @@ The Transmitter Program will then export a copy of the keys to the Receiver Prog
 At this point of the key exchange the Transmitter Program's contact list displays a `(No contact key)` message next to the key exchange method. This tells the user they have not yet imported the PSK from contact that allows the user to decrypt incoming messages. The next step is to physically exchange the keys. 
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/4.png)
-[Select the PSK file from Receiver Program prompt](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/4.png)
+[Transmitter Program displays notification about missing contact key](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/4.png)
 
 ---
 
