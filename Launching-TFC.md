@@ -13,8 +13,8 @@ TFC is launched from one of the launchers in the dash, or from `Internet` submen
 
 Right-clicking the `TFC-Local-Test` launcher allows selection of different layouts:
  
-![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1.png)<br>
-[Right-clicking the TFC-LR allows layout selection](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1.png)
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)<br>
+[Right-clicking the TFC-LR allows layout selection](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)
   
  The default layout is `TFC-Local-Test-LR` that has the TCBs on the left, meaning data passes from left to right. `TFC-Local-Test-RL` is vice versa. These layouts can be used to simulate mirrored hardware setups similar to those in TFC's reference renderings. 
  
