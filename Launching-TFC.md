@@ -18,13 +18,13 @@ Right-clicking the `TFC-Local-Test` launcher allows selection of different layou
   
  The default layout is `TFC-Local-Test-LR` that has the TCBs on the left, meaning data passes from left to right. `TFC-Local-Test-RL` is vice versa. These layouts can be used to simulate mirrored hardware setups similar to those in TFC's reference renderings. 
  
-![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2.png)<br>
-[Standard layout for local testing](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2.png)
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_1.png)<br>
+[Standard layout for local testing](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_1.png)
 
 #### Local testing layouts with Data diode simulators
 
 The `TFC-Local-Test-DD-LR` and `TFC-Local-Test-DD-RL` layouts run additional programs that simulate data transmission through the data diode from the Source Computer to the Networked Computer, and from the Networked Computer to the Destination Computer. The data diode simulator configuration does not provide any of the endpoint security guarantees the hardware data diodes do.
 
 
-![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3.png)<br>
-[Layout for local testing with data diode simulators](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3.png)
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_1.png)<br>
+[Layout for local testing with data diode simulators](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_1.png)
