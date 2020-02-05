@@ -31,7 +31,7 @@ The default layout is `TFC-Local-Test-LR` that has the Transmitter and Receiver 
 The default local testing layout runs the three main programs that normally run on three separate computers, inside Terminator, a tiling terminal emulator. 
 
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_2.png)<br>
-[Comparison between normal operation and local testing mode](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_2.png)
+[Comparison between normal operation and default local testing layout](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_2.png)
 
 #### Data diode simulator layout
 
@@ -41,4 +41,4 @@ The `TFC-Local-Test-DD-LR` and `TFC-Local-Test-DD-RL` layouts run like the defau
 [Layout for local testing with data diode simulators](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_1.png)
 
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_2.png)<br>
-[Comparison between normal operation and local testing mode with data diode simulators](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_2.png)
+[Comparison between normal operation and local testing layout with data diode simulators](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_2.png)
