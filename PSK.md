@@ -27,7 +27,7 @@ Enter the contact's TFC account, nick and select `PSK` as the key exchange metho
 
 PSK needs to be protected during transit, so Transmitter Program prompts the user to enter and confirm a password that needs to be delivered to the contact through some secret channel (e.g., during/after key exchange meeting). 
 
-The password should be strong to ensure an attacker who manages to make a copy of the encrypted PSK cannot access it. Next, the user must select the directory for removable media to store the PSK in. 
+The password should be strong to ensure an attacker who manages to make a copy of the encrypted PSK cannot decrypt it. Next, the user must select the directory for removable media to store the PSK in. 
 
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/1.png)
