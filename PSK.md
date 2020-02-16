@@ -117,7 +117,7 @@ The key exchange is now complete, but there's one more thing to do:
 
 ### WARNING! Do not skip this step
 
-##### Always assume the PSK transmission media received from contact steals sensitive data from Destination Computer. Never give the media back to the contact. It is the responsibility of the contact to know they cannot have their device back. As the Receiver Program's warning instructs, destroy the transmission media to ensure no data escapes the Destination Computer.
+##### Always assume the PSK transmission media received from contact steals sensitive data from Destination Computer. Never give the media back to the contact. It is the [responsibility of the contact to know they cannot have their device back](https://github.com/maqp/tfc/wiki/PSK#note-it-is-unsafe-for-contact-to-return-the-removable-media-so-do-not-expect-to-get-it-back). As the Receiver Program's warning instructs, destroy the transmission media to ensure no data escapes the Destination Computer.
 
 Receiver Program overwrites the PSK file on the removable device after keys have been imported. This is however not a strong guarantee. Would and adversary succeed in recovering the PSK file and guessing the password, they could decrypt all messages trivially, as the PSK is the root key from which the forward secret keys are generated.
 
