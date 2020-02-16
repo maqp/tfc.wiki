@@ -10,6 +10,8 @@ Use of PSKs provides post-quantum security and is recommended in cases where the
 
 The TFC accounts should be exchanged using some [authenticated channel](https://en.wikipedia.org/wiki/Secure_channel). An authenticated (and preferrably confidential) channel such as an end-to-end encrypted [Signal](https://signal.org)-call should also be used to agree on the date and location for exchanging the PSK file.
 
+Since PSK assumes in-person delivery of TFC account, one way to exchange the PSK is to agree beforehand that the TFC accounts will be exchange during the meeting. The TFC account should **not** be stored on the PSK delivery media, to discourage the idea of connecting the PSK delivery media to Source Computer. This would allow copy-pasting the account, but it also **completely voids the endpoint security TFC provides**. Instead, the TFC account should be written on a piece of paper.
+
 #### 2. Select the key exchange
 
 Enter the contact's TFC account, nick and select `PSK` as the key exchange method.
