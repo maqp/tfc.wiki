@@ -74,7 +74,8 @@ After the meeting, the user must insert the removable media of the contact to th
 
 ##### WARNING! If the user accidentally connects the contact's PSK transmission media to their Source Computer instead of their Destination Computer, all security of their TFC endpoint should be assumed to have been lost permanently.
 
-##### WARNING! If the PSK transmission media contains e.g. a covert transmitter, it might leak data on Destination Computer in real time. The user should never trust PSKs from contacts they don't personally know and trust. Always use X448 in such situations.
+##### WARNING! If the PSK transmission media contains e.g. a covert transmitter, it might covertly broadcast sensitive data from Destination Computer in real time. The user should never exchange PSKs with contacts they don't personally know and trust, but instead use X448. Trust but verify is a good strategy, so to mitigate this threat, some help _may_ result from wrapping the PSK transmission media carefully e.g. in aluminum foil to create a [Faraday cage](https://en.wikipedia.org/wiki/Faraday_cage) that could [attenuate](https://en.wikipedia.org/wiki/Attenuation) the covert transmission signal enough.
+
 
 ---
 
