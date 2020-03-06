@@ -1,6 +1,6 @@
 ### Overview
 
-TFC can be installed on its dedicated VMs, and the firewalls of said VMs can be configured with ease using the installer script. However, configuring the Qubes `sys-firewall` VM in similar fashion is problematic because the `sys-firewall` VM does not allow Torifying the download of the installer script. Thus, using an installer script would unnecessarily deanonymize every Qubes user installing TFC.
+The TFC installer script can be used to both install TFC on its dedicated VMs, and to configure the firewalls of said VMs with ease. However, configuring the Qubes `sys-firewall` VM in similar fashion is problematic because the `sys-firewall` VM does not allow Torifying the download of the installer script. Thus, requiring the user to configure their `sys-firewall` VM with a script file would unnecessarily deanonymize the user.
 
 The current best solution for this is to copy the entire firewall configuration script from GitHub across VMs. This allows configuring the `sys-firewall` VM anonymously, by having the user copy the one-liner from the TFC Wiki article using Tor Browser running in the Whonix VM.
 
