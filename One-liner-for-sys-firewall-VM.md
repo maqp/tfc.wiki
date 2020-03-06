@@ -75,7 +75,7 @@ prompt () {
 sudo cp /rw/config/qubes-firewall-user-script{,.backup."$(date +%Y-%m-%d-%H_%M_%S)"}
 ```
 
-5. Get IP addresses from the user
+5. Get TFC VMs' IP addresses from the user
 
 ``` console
 ips=$(prompt)
