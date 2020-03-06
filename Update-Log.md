@@ -1,3 +1,72 @@
+# TFC 1.20.03 Update Log
+
+#### Dependencies
+
+* Updated
+    - cffi to 1.14.0
+    - idna to 2.9
+    - pycparser to 2.20
+    - requests to 2.23.0
+    - setuptools to 45.2.0
+    - Werkzeug to 1.0.0
+    - Virtualenv to 20.0.8 (with following new sub-dependencies)
+        * Appdirs 1.4.3
+        * distlib 0.3.0
+        * filelock 3.0.12
+        * importlib_metadata 1.5.0
+        * zipp 3.1.0
+
+
+#### Platform support
+
+* Support for running TFC on Qubes 4.0.3. 
+
+    - New installation configurations, launchers etc. for Qubes
+    - Add socket based connections for inter-VM communication with UDP packets.
+    - No Reed-Solomon erasure codes are used for packets in the Qubes version.
+    - Installer prompts the user for VM IPs and handles the iptables rules.
+
+* Linux Mint Debian Edition 4 has updated its Tor package: TFC now runs on it.
+
+
+#### UX
+
+* Faster `time cost` search function for Argon2id. Transmitter and Receiver Programs now
+  estimate the time per-round of key derivation to figure out some upper bound for `time 
+  cost`. The upper bound will then be used in binary search to find a suitable `time cost`
+  value much faster. This feature is especially important for low memory platforms such as
+  Qubes VMs where the required `time cost` value can be much higher than in normal 
+  Source/Destination Computers where gigabytes of RAM are usually available. 
+
+
+#### Stability
+
+* Fixed an issue where injected non-ASCII characters in URL-token would show stack traces 
+  in the recipient's Relay-Program (note: this would not crash the Relay Program).
+
+
+#### Code quality
+
+* Greatly refactored the installer
+
+* Fixed typos here and there 
+
+
+#### Documentation
+
+* Unified installation and launching instructions under single wiki
+
+* Threat model and installation wiki articles now categorize information depending on the
+  endpoint configuration used.
+
+* Created a new rendering for threat model that shows differences between different endpoint configurations.
+
+* Hid some of the more detailed information in wiki articles under collapsible sections.  
+
+
+---
+
+
 # TFC 1.20.02 Update Log
 
 #### Dependencies
