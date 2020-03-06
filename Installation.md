@@ -196,11 +196,13 @@ Advanced users should increase the amount of RAM and the number of threads (`VCP
 ### 4. Open the TFC wiki page anonymously
 4.1. Launch Tor Browser by navigating to `Applications` > `Domain: anon-whonix` > `anon-whonix: Tor Browser (AnonDist)`.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/30_navigate_to_tfc_wiki.png)
-[Launching Tor Browser on Whonix domain](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/30_navigate_to_tfc_wiki.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/29_launch_tor_browser.png)
+[Launching Tor Browser on Whonix domain](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/29_launch_tor_browser.png)
 
 4.2. Navigate to this very page (https://github.com/maqp/tfc/wiki/Installation) using the Tor Browser
 
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/30_navigate_to_tfc_wiki.png)
+[TFC installer page open in Tor Browser](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/30_navigate_to_tfc_wiki.png)
 
 ### 5. Run the TFC installer one-liner in the TFC VM terminals
 5.1. From the `Applications` menu, click on the `Terminal` under each TFC VM
