@@ -1,6 +1,16 @@
+## Installation process overview
+
+When obtaining software online, there is usually a long and complicated PGP-verification system where the user needs to import keys, verify key fingerprints, download software and signature, verify the software with the signature and then install the software if everything was ok.
+
+TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above. It does everything except one thing: The signature verification key's SHA-256 fingerprint `bac51291d41a87b150b1720d92a4243b3327e9cf51dd65d8322ae3e95d8b18b1` used in the one-liner must be compared with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is the root of trust for the entire project.
+
+If the user does not have a way to verify the fingerprint, they should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning they will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `Apr 04, 2020`. Users are also protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
+
+For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
+
 ## 0. Preparation of hardware
 
-Before the user installs TFC on Source/Destination Computer, they must make sure both computers have been stripped from all devices that malware might use to covertly leak data:
+Before the user installs TFC on Source/Destination Computer, they must make sure both have been stripped from all devices that malware might use to covertly leak data:
 
 * 3G/LTE/WIFI/Bluetooth/NFC interfaces and antennas
 * speakers (including the one on the motherboard)
@@ -12,13 +22,13 @@ Before the user installs TFC on Source/Destination Computer, they must make sure
 * CD/DVD/BR-drives
 * hardware LEDs (covering with thick tape is enough)
 
-The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The Ubuntu 19.10 (or preferably newer) installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
-
-The data diode should be plugged between the computers once the installation completes.
+The computer should be connected to the network with an Ethernet cable; If the computer has no Ethernet port, a USB-to-Ethernet adapter should be used. The OS installation must be fresh, and full-disk-encryption (not just encryption of home directory) must be enabled during installation.
 
 ## 1. Preparation of OS
 
-#### Debian
+<details>
+  <summary><b>Debian 10 (add sudo privileges)</b> </summary>
+
 If you're installing TFC on Debian, make sure the user has sudo privileges.
 
     $ su -
@@ -29,72 +39,343 @@ After reboot, the user should be able to sudo. You can test this by running e.g.
 
     $ sudo echo test
 
-If the the message `test` is echoed after you enter your password, you now have sudo privileges.
+If the the message `test` is echoed after you enter password, you now have sudo privileges.
+</details>
 
-#### Upgrade packets before installing TFC
-For all operation systems, it's highly recommended you update the OS before installing TFC with
+<details>
+  <summary><b>All (Update packages)</b> </summary>
+
+**For Qubes**, you should [update](https://www.qubes-os.org/doc/updating-qubes-os/) both [Dom0](https://www.qubes-os.org/doc/software-update-dom0/) and all [Template VMs](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC.
+
+**For all other operation systems**, it's highly recommended you update the OS before installing TFC with
 
     $ sudo apt update && sudo apt upgrade -y
 
-This prevents the installer from failing due to background update process with a message like
+This prevents the installer from failing due to background update process with the following message:
 
     E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)
     E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+</details>
 
 
+<details>
+  <summary><b>Enable Wayland</b></summary>
 
-## 2. Installation
+**Warning!** The X11 window manager [does not protect](https://theinvisiblethings.blogspot.com/2011/04/linux-security-circus-on-gui-isolation.html) inputs to e.g. TFC Transmitter Program from other user-level applications running in the background. Use of [Wayland is thus necessary](https://wiki.debian.org/Wayland).
+</details>
 
-When obtaining software online, there is usually a long and complicated PGP-verification system where the user needs to import keys, verify key fingerprints, download software and signature, verify the software with the signature and then install the software if everything was ok.
+---
 
-TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above. It does everything except one thing: The signature verification key's SHA-256 fingerprint `33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69` used in the one-liner must be compared with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is the root of trust for the entire project.
+## 2. Select configuration specific instructions
 
-If the user does not have a way to verify the fingerprint, they should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning they will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `Jan 31, 2022`. Users are also protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
+<details>
+  <summary><b>Hardware-isolated configuration</b> </summary>
 
-TFC has four different installation configurations, each with a dedicated one-liner.
+The `hardware-isolated configuration` should be selected when the communication must stay secure even if an organized crime group or nation state actor tried to remotely hack the devices of the user to steal the keys and messages from the endpoints. See full threat model [here](https://github.com/maqp/tfc/wiki/Threat-model#hardware-isolated-configuration).
 
-##### Source/Destination Computer running *buntu 19.10 / Debian 10 / PureOS 9
+### 3. Execute following one-liner in the terminal:
 
-      c='tcb'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+* Source/Destination Computer (Debian 10 / PureOS 9 / *buntu 19.10 / LMDE 4)
 
+      c='tcb'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-##### Networked Computer running *buntu 19.10 / Debian 10 / PureOS 9
-    
-      c='relay'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+* Networked Computer (Debian 10 / PureOS 9 / *buntu 19.10 / LMDE 4)
 
-##### Networked Computer running Tails 4.0
-    
-      c='relay'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+      c='relay'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-##### Local testing (on a single computer) on *buntu 19.10 / Debian 10 / PureOS 9
+* Networked Computer (Tails 4.0)
 
-      c='local'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+      c='tails'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-
-##### What is local testing?
-
-   Local testing configuration is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single computer. It is intended for developers and users who want to try out and study the system before buying additional computers and building the hardware data diode. **Note that the local testing configuration does not provide endpoint security.** However, under less serious threat model (i.e. when adversary is not assumed to be attempting remote exploitation), the local testing configuration can be used as an alternative  to Signal/Ricochet.
-
-For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
-
-
-## 3. Installation process
-
-The installer is fully automatic. For TCB (Source and Destination Computer) configurations, once everything has been downloaded from the network, the installer will turn down network interfaces for the system. TFC will notify the user about this and wait for the user to hit a key before continuing. The user can confirm the network goes down from the GNOME menu, where the network interface message `Wired Connected` disappears. To guarantee system stays offline, the user should disconnect the Ethernet cable (and USB-to-Ethernet adapter iff used) permanently at this point. The Relay, local testing, and developer installation configurations do not show this behavior as they are not supposed to be disconnected from the network.
+The installer is fully automatic. For TCB (Source and Destination Computer) configurations, once everything has been downloaded from the network, the installer will turn down network interfaces for the system. TFC will notify the user about this and wait for the user to hit a key before continuing. The user can confirm network goes down from the GNOME menu, where the network interface message `Wired Connected` disappears. To guarantee system stays offline, the user should disconnect the Ethernet cable permanently at this point. Other installation configurations do not show this behavior as they are not supposed to be disconnected from the network.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/0.png)<br>
 [Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/0.png)
 
 ----
 
-For TCB and Relay configurations, the installer will prompt the user to insert the USB-to-serial/TTL adapter if they intend to use such for the computer. If the interface is not plugged at this point, serial permissions can not be set for the session, and the user must restart their computer before they can use their serial interfaces. Note that in the case of Tails Relay Program installer configuration, the user `amnesia` is already in the dialout group, thus no restart is required.
+For TCB and Relay configurations, the installer will prompt the user to insert the USB-to-serial/TTL adapter if they intend to use such for the computer. If the interface is not plugged at this point, serial permissions can not be set for the session, and the user must restart their computer before they can use their serial port. Note that in the case of Tails configuration, the user is already in the dialout group, thus no restart is required.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)<br>
-[Serial interface permission prompt](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)
+[Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)
 
 ---
 
-The installer will notify the user when the installation completes. The user can then close the installer by hitting any key.
+The installer will notify the user when the installation completes. The user can close the installer by hitting any key.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)<br>
 [Message about completed installation](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)
+
+### 4. Launch Transmitter / Receiver / Relay Program
+
+For TCB configurations, TFC is launched from the `TFC-Transmitter` and `TFC-Receiver` launcher. which is found in the OS specific app search system or under the `Internet`, `Messaging`, or `Security` submenu of the OS Applications menu.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launchers_tcb.png)<br>
+[Transmitter and Receiver Program launchers](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launchers_tcb.png)
+
+Similarly, the Relay Program for Networked Computer is found in the same place
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launcher_relay.png)<br>
+[Relay Program launcher](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launcher_relay.png)
+
+
+</details>
+
+<details>
+  <summary><b>Qubes-isolated configuration</b> </summary>
+
+Running TFC on [Qubes](https://www.qubes-os.org/) allows [Xen hypervisor](https://xenproject.org/) based isolation for the TCBs. In `Qubes-isolated configuration`, each TFC program runs on a dedicated Debian 10 virtual machine (VM) called a Qube. The isolation from network and unidirectionality of UDP transmissions between the VMs are enforced with strict [iptables firewall](https://www.qubes-os.org/doc/firewall/) rules. In addition to Source, Destination, and Networker VMs' firewall rules, TFC uses Qubes' `sys-firewall` VM to enforce unidirectional forwarding between the VMs and to block network other network connections to/from these VMs.
+
+The `Qubes-isolated configuration` adds **some** protection against remote key/plaintext compromise. It is not (and will never be) as secure as the `hardware-isolated configuration`: If the Networked VM running Relay Program and the hypervisor are compromised with a chain of exploits that include one that allows VM escape, the endpoint security Qubes provides will fail catastrophically. However, architecture-wise, TFC on Qubes is still much, much more secure than e.g. the `local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as host or in a Qubes VM.
+
+The `Qubes-isolated configuration` should thus be used when the adversary is assumed to be in possession of some exploits, but not in possession of rare Xen VM escape exploits and the know-how on how to chain the two. 
+
+To get started, [download](https://www.qubes-os.org/downloads/#qubes-release-4-0-3) the Qubes OS 4.0.3 ISO file, [authenticate](https://www.qubes-os.org/security/verifying-signatures/) it, and [install](https://www.qubes-os.org/doc/installation-guide/) Qubes on your computer.
+
+### 3. Create TFC VMs
+
+The VMs can be created by clicking on the `Applications` button (Qubes OS logo on the top-left corner of the screen), and by clicking the `Create Qubes VM` from the drop-down menu. 
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/1.png)
+[Creating new Qubes VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/1.png)
+
+Create following VMs (it's highly recommend to follow the order below so that the local IP-addresses are assigned in ascending order).
+
+<details>
+  <summary><b>Standalone Source Computer VM</b> </summary>
+
+1. **Name**: TFC-Source
+2. **Label color**: blue
+3. **Type**: Standalone qube copied from a template
+4. **Template**: debian-10
+5. **Networking**: sys-firewall
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2.png)
+
+[TFC-Source VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2.png)
+
+</details>
+
+<details>
+  <summary><b>Standalone Networked Computer VM</b> </summary>
+
+1. **Name**: TFC-Networker
+2. **Label color**: red
+3. **Type**: Standalone qube copied from a template
+4. **Template**: debian-10
+5. **Networking**: sys-firewall
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3.png)
+
+[TFC-Networker VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3.png)
+
+</details>
+
+
+<details>
+  <summary><b>Standalone Destination Computer VM</b> </summary>
+
+1. **Name**: TFC-Destination
+2. **Label color**: yellow
+3. **Type**: Standalone qube copied from a template
+4. **Template**: debian-10
+5. **Networking**: sys-firewall
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/4.png)
+
+[TFC-Destination VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/4.png)
+
+</details>
+
+Advanced users should increase the amount of RAM and the number of threads (`VCPUs no.`) for the Source and Destination VMs to allocate more resources for the Argon2 key derivation.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/5.png)
+[VM Memory/CPU settings](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/5.png)
+
+
+### 4. Open the TFC wiki page anonymously
+4.1. Launch Tor Browser by navigating to `Applications` > `Domain: anon-whonix` > `anon-whonix: Tor Browser (AnonDist)`.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/6.png)
+[Launching Tor Browser on Whonix domain](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/6.png)
+
+4.2. Navigate to this very page (https://github.com/maqp/tfc/wiki/Qubes-Installation-Guide) using the Tor Browser
+
+
+### 5. Run the TFC installer one-liner in the TFC VM terminals
+5.1. From the `Applications` menu, click on the `Terminal` under each TFC VM
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/7.png)
+[Launching TFC VM's terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/7.png)
+
+5.2. [Copy and paste](https://www.qubes-os.org/doc/copy-paste/)  the correct one-liner (below) from the Tor Browser window to the Terminal of the correct VM.
+
+* Source Computer VM
+
+      c='qsrc'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+
+* Networked Computer VM
+
+      c='qnet'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+
+
+* Destination Computer VM
+
+      c='qdst'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/8.png)
+[Launcher scripts copied to TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/8.png)
+
+
+### 6. Open the Qube Manager 
+While TFC is being installed on the three VMs, open the Qube Manager by navigating to `Applications menu` > `System Tools` > `Qube Manager`
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/9.png)
+[Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/9.png)
+
+
+### 7. Make note of the TFC VMs' local IP address
+Each VM's local IP address can be seen in the `IP` column of the `Qube Manager`. These will be needed in the next step. They are most likely three consequtive addresses, e.g.
+
+    TFC-Source      10.137.0.17
+    TFC-Networker   10.137.0.18
+    TFC-Destination 10.137.0.19
+
+**Tip**: The search box in the top bar of the `Qube Manager` allows filtering VMs by name.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/10.png)
+[Qube Manager filtered to show only TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/10.png)
+
+
+### 8. Enter TFC VM IP-addresses
+Each TFC installer will pop up a GUI prompt that asks for the local IP-addresses of the TFC VM(s) it is connected to. Entering the IP-address (obtained in the previous step) allows the installer to automatically configure the internal firewall of the VM. The rest of the installation is fully automatic and the installer will notify the user when the installation completes. The user can close the installer by hitting any key.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/11.png)
+[TFC installer IP-address prompts](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/11.png)
+
+
+### 9. Configure the sys-firewall VM
+**Warning! Do not proceed to this step until all installers have completed successfully.**
+
+The TFC installers have automatically edited the firewall settings they can. However, they do not touch the `sys-firewall` VM. This must be done manually by opening the `sys-firewall` VM's terminal, and by executing the following one-liner in it:
+
+    add () { sudo ${1}; echo "${1}" | sudo tee -a /rw/config/qubes-firewall-user-script;} && valid_ip () { local ip=$1; local ok=1; if [[ ${ip} =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then OIFS=$IFS; IFS='.'; ip=(${ip}); IFS=${OIFS}; [[ ${ip[0]} -le 255 && ${ip[1]} -le 255 && ${ip[2]} -le 255 && ${ip[3]} -le 255 ]]; ok=$?; fi; return ${ok}; } && prompt () { ips=$(zenity --forms --title="TFC" --text="Enter TFC VM IPs" --add-entry="Source" --add-entry="Networker" --add-entry="Destination"); s=$(echo ${ips} | awk -F "|" '{print $1}'); n=$(echo ${ips} | awk -F "|" '{print $2}'); d=$(echo ${ips} | awk -F "|" '{print $3}'); if valid_ip ${s} && valid_ip ${n} && valid_ip ${d}; then echo ${ips}; return; else zenity --info --title='TFC installer' --text='Error: Invalid IP'; prompt; fi; } && sudo cp /rw/config/qubes-firewall-user-script{,.backup."$(date +%Y-%m-%d-%H_%M_%S)"}; ips=$(prompt); src=$(echo ${ips} | awk -F "|" '{print $1}'); net=$(echo ${ips} | awk -F "|" '{print $2}'); dst=$(echo ${ips} | awk -F "|" '{print $3}'); add "iptables -t filter -P FORWARD DROP"; add "iptables -I FORWARD -d ${dst} -p all -j DROP"; add "iptables -I FORWARD -s ${dst} -p all -j DROP"; add "iptables -I FORWARD -d ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${net} -d ${dst} -p udp --dport 2064 -j ACCEPT"; add "iptables -I FORWARD -s ${src} -d ${net} -p udp --dport 2063 -j ACCEPT";
+
+This one-liner opens a [zenity](https://en.wikipedia.org/wiki/Zenity) prompt that prompts for the IP-addresses of the three VMs. It validates the IPs and if they're OK, uses the IP-addresses to configure the firewall that isolates the Source and Destination Computer from Network and that allows Source VM to send packets to Networker VM and Networker VM to send packets to Destination VM. The one-liner also creates a backup of the original firewall script in case something goes wrong. For a more detailed dissection of the one-liner, see [this](https://github.com/maqp/tfc/wiki/One-liner-for-sys-firewall) article.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/qfw.png)
+[Firewall VM configuration commands](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/qfw.png)
+
+
+### 10. Setup TFC Launchers
+
+10.1. open the `Dom0 terminal` from the `Applications` menu...
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/14.png)
+
+[Dom0 terminal location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/14.png)
+
+10.2. ...and enter the following commands
+
+        qvm-sync-appmenus TFC-Source
+        qvm-sync-appmenus TFC-Networker
+        qvm-sync-appmenus TFC-Destination
+
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/15.png)
+[Qubes application menu sync commands chained](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/15.png)
+
+10.3. In the `Qube Manager`, right-click each TFC VM and select `Qube Settings`
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/16.png)
+[Qube settings location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/16.png)
+
+10.4. In the settings panel, go to the `Applications` tab, select the TFC application, and press the `>` button to add TFC to selected applications.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/17.png)
+[Adding TFC to the application menu of its VM](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/17.png)
+
+
+### 11. Launch TFC
+TFC can now by launched from the dedicated launcher under each TFC VM in the Qubes' `Applications` menu.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/18.png)
+[TFC's VM specific launcher](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/18.png)
+
+TFC can alternatively be launched by entering
+
+* `tfc-transmitter` into the `TFC-Source` VM's terminal
+* `tfc-receiver`    into the `TFC-Destination` VM's terminal
+* `tfc-relay`       into the `TFC-Networker` VM's terminal
+
+
+### 12. Create master passwords and proceed with the use
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/19.png)
+[TFC applications running on their dedicated VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/19.png)
+
+**Tip**: During the use, you can save time by using the Qubes' 
+[inter-VM clipboard](https://www.qubes-os.org/doc/copy-paste/) 
+to copy values -- that you'd normally need to type by hand -- around in a reasonably secure way.
+
+Use of TFC is quite straightforward, but you need further assistance, please refer to the `How to use` articles in the [TFC Wiki](https://github.com/maqp/tfc/wiki). It's a good idea to access access to wiki using the Whonix VM's Tor Browser.
+</details>
+
+<details>
+  <summary><b>Local testing configuration</b> </summary>
+
+The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS like Debian/PureOS/Ubuntu. It is only intended for users who want to try out the features and study the system on a normal, single OS like  before buying additional computers and building the data diode. 
+
+**Warning! The local testing configuration does not provide endpoint security.**
+
+If however, the threat model does not include a situation where someone is going to try to remotely hack the user, the `local testing configuration` still offers superior protection against adversaries in the network who would try to observe content and/or metadata of the users' communication. The `local testing configuration` is thus a secure alternative to normal end-to-end encrypted apps like Signal (that does not anonymize the user with Tor by default), and Ricochet (that uses older generation Onion Services).
+
+### 3. Execute following one-liner in the terminal:
+
+* `Local testing configuration` (Debian 10 / PureOS 9 / *buntu 19.10 / LMDE 4)
+
+      c='local'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+
+The installer is fully automatic and will notify the user when the installation completes. The user can close the installer by hitting any key.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)<br>
+[Message about completed installation](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)
+
+### 4. Launch the Local testing configuration
+
+The `local testing configuration` is launched with the `TFC-Local-Testing` launcher which is found in the OS specific app search system or under the `Internet`, `Messaging`, or `Security` submenu of the OS Applications menu.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launcher_local_test.png)<br>
+[Local Testing configuration launcher](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launcher_local_test.png)
+
+
+### Local testing launcher layouts
+
+Right-clicking the `TFC-Local-Test` launcher allows selection of different local testing layouts:
+ 
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)<br>
+[Right-clicking the TFC-LR allows layout selection](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)
+
+#### Default layout
+
+The default layout is `TFC-Local-Test-LR` that has the Transmitter and Receiver Programs on the left side of the Relay Program. They layout of `TFC-Local-Test-RL` is vice versa. These layouts can be used to simulate mirrored hardware setups similar to those in TFC's README rendering.
+
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_1.png)<br>
+[Default layout for local testing](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_1.png)
+
+The default local testing layout runs the three main programs that normally run on three separate computers, inside Terminator, a tiling terminal emulator. 
+
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_2.png)<br>
+[Comparison between normal operation and default local testing layout](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/2_2.png)
+
+#### Data diode simulator layout
+
+The `TFC-Local-Test-DD-LR` and `TFC-Local-Test-DD-RL` layouts run like the default layout, with the exception two additional programs called data diode simulators are launched. These two programs simulate data transmission through the data diode from the Source Computer to the Networked Computer, and from the Networked Computer to the Destination Computer. The terminal emulator places the data diode simulators between Transmitter and Relay Program, and between Relay and Receiver Program. It automatically orients the direction of data diode simulator's Tx and Rx end depending on whether the user chooses the `LR` or `RL` configuration. The data diode simulators do not provide any of the endpoint security guarantees the hardware data diodes do.
+
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_1.png)<br>
+[Layout for local testing with data diode simulators](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_1.png)
+
+![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_2.png)<br>
+[Comparison between normal operation and local testing layout with data diode simulators](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_2.png)
+
+</details>
