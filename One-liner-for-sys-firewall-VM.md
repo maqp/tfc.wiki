@@ -84,15 +84,19 @@ net=$(echo ${ips} | awk -F "|" '{print $2}')
 dst=$(echo ${ips} | awk -F "|" '{print $3}')
 ```
 
-6. Use the IP-addresses to set new `iptables` rules to the sys-firewall VM
+
+6. Ensure that the default policy for forwarded packets is to block them
 
 ``` console
-# Ensure that the default policy for forwarded packets is to block them
 add "iptables -t filter -P FORWARD DROP"
+```
 
-# Since we are are inserting, the following firewall rules need to 
-# be read in reverse order. So start reading them from the bottom:
+7. Use the IP-addresses to set new `iptables` rules to the sys-firewall VM
 
+Since we are are inserting, the following firewall rules need to 
+be read in reverse order. So start reading them from the bottom:
+
+``` console
 # 6. If packet to Destination VM hasn't been accepted yet, drop it.
 add "iptables -I FORWARD -d ${dst} -p all -j DROP"
 
