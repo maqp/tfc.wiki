@@ -2,13 +2,13 @@
 
 The TFC installer script can be used to both install TFC on its dedicated VMs, and to configure the firewalls of said VMs, with ease. Unfortunately, the Qubes `sys-firewall` VM does not allow Torifying the download of the installer script. Thus, such a method would unnecessarily deanonymize the user.
 
-The current best solution is to copy the entire firewall configuration script from the GitHub Wiki article on installation across the VMs using the Qubes inter-VM clipboard feature. This way, if the one-liner is copied from Tor Browser running on the Whonix VM, the `sys-firewall` VM can be configured anonymously.
+The current best solution is to copy the entire firewall configuration script from the GitHub Wiki article on installation, to the `sys-firewall` VM's terminal, using the Qubes inter-VM clipboard feature. This way, if the Wiki-article containing the one-liner is opened using Tor Browser running on the Whonix VM, the `sys-firewall` VM can be configured anonymously.
 
-In theory we could give the user the `iptables` edit commands directly, but as the order of the rules matters and typos can really damage the security, it's better to do majority of the work for the user, including IP-address validation. This unfortunately means a more complicated and harder-to-read one-liner:
+In theory the Wiki article could contain only the `iptables` edit commands, but as the order of the rules matters and typos can really damage the security of the endpoint, it's better to do majority of the work for the user, including IP-address validation. This unfortunately means a more complicated and harder-to-read one-liner:
 
     add () { sudo ${1}; echo "${1}" | sudo tee -a /rw/config/qubes-firewall-user-script;} && valid_ip () { local ip=$1; local ok=1; if [[ ${ip} =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then OIFS=$IFS; IFS='.'; ip=(${ip}); IFS=${OIFS}; [[ ${ip[0]} -le 255 && ${ip[1]} -le 255 && ${ip[2]} -le 255 && ${ip[3]} -le 255 ]]; ok=$?; fi; return ${ok}; } && prompt () { ips=$(zenity --forms --title="TFC" --text="Enter TFC VM IPs" --add-entry="Source" --add-entry="Networker" --add-entry="Destination"); s=$(echo ${ips} | awk -F "|" '{print $1}'); n=$(echo ${ips} | awk -F "|" '{print $2}'); d=$(echo ${ips} | awk -F "|" '{print $3}'); if valid_ip ${s} && valid_ip ${n} && valid_ip ${d}; then echo ${ips}; return; else zenity --info --title='TFC installer' --text='Error: Invalid IP'; prompt; fi; } && sudo cp /rw/config/qubes-firewall-user-script{,.backup."$(date +%Y-%m-%d-%H_%M_%S)"}; ips=$(prompt); src=$(echo ${ips} | awk -F "|" '{print $1}'); net=$(echo ${ips} | awk -F "|" '{print $2}'); dst=$(echo ${ips} | awk -F "|" '{print $3}'); add "iptables -t filter -P FORWARD DROP"; add "iptables -I FORWARD -d ${dst} -p all -j DROP"; add "iptables -I FORWARD -s ${dst} -p all -j DROP"; add "iptables -I FORWARD -d ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${net} -d ${dst} -p udp --dport 2064 -j ACCEPT"; add "iptables -I FORWARD -s ${src} -d ${net} -p udp --dport 2063 -j ACCEPT";
 
-The users who want to understand what they're running should refer to the dissection below.
+The users who want to understand what the one-liner does before running it, should refer to the dissection below.
 
 ---
 
