@@ -68,14 +68,14 @@ prompt () {
 }
 ```
 
-4. Create a backup of the current persistent firewall rules
+4. Create a backup of the current persistent firewall rules.
 
 ``` console
 
 sudo cp /rw/config/qubes-firewall-user-script{,.backup."$(date +%Y-%m-%d-%H_%M_%S)"}
 ```
 
-5. Get TFC VMs' IP addresses from the user
+5. Get TFC VMs' IP addresses from the user.
 
 ``` console
 ips=$(prompt)
@@ -85,7 +85,7 @@ dst=$(echo ${ips} | awk -F "|" '{print $3}')
 ```
 
 
-6. Ensure that the default policy for forwarded packets is to block them
+6. Ensure that the default policy for forwarded packets is to block them.
 
 ``` console
 add "iptables -t filter -P FORWARD DROP"
@@ -94,7 +94,7 @@ add "iptables -t filter -P FORWARD DROP"
 7. Use the IP-addresses to set new `iptables` rules to the sys-firewall VM
 
 Since we are are inserting, the following firewall rules need to 
-be read in reverse order. So start reading them from the bottom:
+be read in reverse order. So start reading them from the bottom.
 
 ``` console
 # 6. If packet to Destination VM hasn't been accepted yet, drop it.
