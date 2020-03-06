@@ -54,14 +54,14 @@
 
 #### Documentation
 
-* Unified installation and launching instructions under single wiki
+* Unified installation and launching instructions under single wiki article.
 
-* Threat model and installation wiki articles now categorize information depending on the
+* Threat model and installation wiki articles now categorize information based on the
   endpoint configuration used.
 
 * Created a new rendering for threat model that shows differences between different endpoint configurations.
 
-* Hid some of the more detailed information in wiki articles under collapsible sections.  
+* Hid some of the more detailed information in wiki articles under collapsible sections.
 
 
 ---
