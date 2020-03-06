@@ -14,7 +14,7 @@ The users who want to understand what the one-liner does before running it, shou
 
 ### One-liner dissection
 
-1. Define a function called 'add' that adds an iptables rule and makes it persistent by writing it `sys-firewall` VMs' configuration file `/rw/config/qubes-firewall-user-script`
+1. Define a function called `add` that adds an `iptables` firewall rule, and makes it persistent by writing it to `sys-firewall` VMs' configuration file `/rw/config/qubes-firewall-user-script`.
 
 ```console
 
@@ -24,7 +24,7 @@ add () {
 }
 ```
 
-2. Define a function that checks that an IP-address is valid. This function is explained in detail [here](https://www.linuxjournal.com/content/validating-ip-address-bash-script):
+2. Define a function called `valid_ip` that checks that an IP-address is valid. This function is explained in detail [here](https://www.linuxjournal.com/content/validating-ip-address-bash-script).
 
 ```console
 
@@ -43,7 +43,7 @@ valid_ip () {
 }
 ```
 
-3. Define function that asks for IP-addresses, validates them, and either returns three valid addresses or asks for new ones.
+3. Define a function called `prompt` that asks for IP-addresses, validates them, and either returns three valid addresses or asks for new ones.
 
 ```console
 prompt () {
@@ -61,7 +61,7 @@ prompt () {
         echo ${ips}
         return
     else
-        # If validation fails, display error message and ask for new set of IP-addresses
+        # If validation fails, display error message and ask for a new set of IP-addresses
         zenity --info --title='TFC installer' --text='Error: Invalid IP'
         prompt
     fi
