@@ -94,7 +94,7 @@ add "iptables -t filter -P FORWARD DROP"
 7. Use the IP-addresses to set new `iptables` rules to the sys-firewall VM.
 
 Since we are are inserting, the following firewall rules need to 
-be read in reverse order. So start reading them from the bottom.
+be read in reverse order.
 
 ``` console
 # 6. If packet to Destination VM hasn't been accepted yet, drop it.
