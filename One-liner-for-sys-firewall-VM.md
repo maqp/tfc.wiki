@@ -68,7 +68,7 @@ prompt () {
 }
 ```
 
-4. Create backup of current persistent firewall rules
+4. Create a backup of the current persistent firewall rules
 
 ``` console
 
