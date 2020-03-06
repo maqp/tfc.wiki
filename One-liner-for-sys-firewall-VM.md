@@ -1,10 +1,13 @@
-The `sys-firewall` VM's one-liner allows easy configuration of the iptables firewall's rules.
+Configuring the Qubes `sys-firewall` VM with an installer script like the normal VMs is problematic, because `sys-firewall` does not allow routing connections via Tor with `torsocks`/`torify` applications. While smaller one-liner could be used to download the tfc installer script without anonyomity, mandating such method would break the anonymity of everyone who installs TFC on Qubes.
 
-The one-liner is however hard to read and thus hard to audit:
+The current best solution for this is to copy the entire firewall configuration script from GitHub across VMs. This allows executing the commands anonymously when the one-liner is obtained from Tor Browser on Whonix VM.
+
+In theory we could give the user the `iptables` edit commands directly, but as the order of commands matters and typos can really damage the security, it's better to do majority of the work for the user, including ip-address validation. This unfortunately means a more complicated and harder-to-read one-liner:
 
     add () { sudo ${1}; echo "${1}" | sudo tee -a /rw/config/qubes-firewall-user-script;} && valid_ip () { local ip=$1; local ok=1; if [[ ${ip} =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then OIFS=$IFS; IFS='.'; ip=(${ip}); IFS=${OIFS}; [[ ${ip[0]} -le 255 && ${ip[1]} -le 255 && ${ip[2]} -le 255 && ${ip[3]} -le 255 ]]; ok=$?; fi; return ${ok}; } && prompt () { ips=$(zenity --forms --title="TFC" --text="Enter TFC VM IPs" --add-entry="Source" --add-entry="Networker" --add-entry="Destination"); s=$(echo ${ips} | awk -F "|" '{print $1}'); n=$(echo ${ips} | awk -F "|" '{print $2}'); d=$(echo ${ips} | awk -F "|" '{print $3}'); if valid_ip ${s} && valid_ip ${n} && valid_ip ${d}; then echo ${ips}; return; else zenity --info --title='TFC installer' --text='Error: Invalid IP'; prompt; fi; } && sudo cp /rw/config/qubes-firewall-user-script{,.backup."$(date +%Y-%m-%d-%H_%M_%S)"}; ips=$(prompt); src=$(echo ${ips} | awk -F "|" '{print $1}'); net=$(echo ${ips} | awk -F "|" '{print $2}'); dst=$(echo ${ips} | awk -F "|" '{print $3}'); add "iptables -t filter -P FORWARD DROP"; add "iptables -I FORWARD -d ${dst} -p all -j DROP"; add "iptables -I FORWARD -s ${dst} -p all -j DROP"; add "iptables -I FORWARD -d ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${net} -d ${dst} -p udp --dport 2064 -j ACCEPT"; add "iptables -I FORWARD -s ${src} -d ${net} -p udp --dport 2063 -j ACCEPT";
 
-The following dissection of the formatted version of the one-liner explains in detail what each command of the one-liner does.
+Users who want to understand what they're running should refer to below to understand what the script does.
+
 
 ```console
 
