@@ -2,7 +2,7 @@
 
 The TFC installer script can be used to both install TFC on its dedicated VMs, and to configure the firewalls of said VMs, with ease. Unfortunately, the Qubes `sys-firewall` VM does not allow Torifying the download of the installer script. Thus, such a method would unnecessarily deanonymize the user.
 
-The current best solution is to copy the entire firewall configuration script from GitHub across VMs. This way, if the one-liner is copied from Tor Browser running on the Whonix VM, the `sys-firewall` VM can be configured anonymously.
+The current best solution is to copy the entire firewall configuration script from the GitHub Wiki article on installation across the VMs using the Qubes inter-VM clipboard feature. This way, if the one-liner is copied from Tor Browser running on the Whonix VM, the `sys-firewall` VM can be configured anonymously.
 
 In theory we could give the user the `iptables` edit commands directly, but as the order of the rules matters and typos can really damage the security, it's better to do majority of the work for the user, including IP-address validation. This unfortunately means a more complicated and harder-to-read one-liner:
 
