@@ -136,8 +136,8 @@ To get started, [download](https://www.qubes-os.org/downloads/#qubes-release-4-0
 
 The VMs can be created by clicking on the `Applications` button (Qubes OS logo on the top-left corner of the screen), and by clicking the `Create Qubes VM` from the drop-down menu. 
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/1.png)
-[Creating new Qubes VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/1.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/23_create_qubes_vm_location.png)
+[Creating new Qubes VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/23_create_qubes_vm_location.png)
 
 Create following VMs (it's highly recommend to follow the order below so that the local IP-addresses are assigned in ascending order).
 
@@ -150,9 +150,9 @@ Create following VMs (it's highly recommend to follow the order below so that th
 4. **Template**: debian-10
 5. **Networking**: sys-firewall
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/24_vm_parameters_source.png)
 
-[TFC-Source VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2.png)
+[TFC-Source VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/24_vm_parameters_source.png)
 
 </details>
 
@@ -165,9 +165,9 @@ Create following VMs (it's highly recommend to follow the order below so that th
 4. **Template**: debian-10
 5. **Networking**: sys-firewall
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/25_vm_parameters_networker.png)
 
-[TFC-Networker VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3.png)
+[TFC-Networker VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/25_vm_parameters_networker.png)
 
 </details>
 
@@ -181,32 +181,32 @@ Create following VMs (it's highly recommend to follow the order below so that th
 4. **Template**: debian-10
 5. **Networking**: sys-firewall
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/4.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/26_vm_parameters_destination.png)
 
-[TFC-Destination VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/4.png)
+[TFC-Destination VM creation](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/26_vm_parameters_destination.png)
 
 </details>
 
 Advanced users should increase the amount of RAM and the number of threads (`VCPUs no.`) for the Source and Destination VMs to allocate more resources for the Argon2 key derivation.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/5.png)
-[VM Memory/CPU settings](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/5.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/28_qube_memory_parameters.png)
+[VM Memory/CPU settings](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/28_qube_memory_parameters.png)
 
 
 ### 4. Open the TFC wiki page anonymously
 4.1. Launch Tor Browser by navigating to `Applications` > `Domain: anon-whonix` > `anon-whonix: Tor Browser (AnonDist)`.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/6.png)
-[Launching Tor Browser on Whonix domain](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/6.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/30_navigate_to_tfc_wiki.png)
+[Launching Tor Browser on Whonix domain](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/30_navigate_to_tfc_wiki.png)
 
-4.2. Navigate to this very page (https://github.com/maqp/tfc/wiki/Qubes-Installation-Guide) using the Tor Browser
+4.2. Navigate to this very page (https://github.com/maqp/tfc/wiki/Installation) using the Tor Browser
 
 
 ### 5. Run the TFC installer one-liner in the TFC VM terminals
 5.1. From the `Applications` menu, click on the `Terminal` under each TFC VM
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/7.png)
-[Launching TFC VM's terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/7.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/31_tfc_source_terminal_location.png)
+[Launching TFC VM's terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/31_tfc_source_terminal_location.png)
 
 5.2. [Copy and paste](https://www.qubes-os.org/doc/copy-paste/)  the correct one-liner (below) from the Tor Browser window to the Terminal of the correct VM.
 
@@ -223,15 +223,15 @@ Advanced users should increase the amount of RAM and the number of threads (`VCP
 
       c='qdst'; f='33ddcdda770e080f9a511884a3c18c138cc9b5fbb2dac1d64c6e3a36599bac69'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/8.png)
-[Launcher scripts copied to TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/8.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/36_copied_tfc_installation_commands.png)
+[Launcher scripts copied to TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/36_copied_tfc_installation_commands.png)
 
 
 ### 6. Open the Qube Manager 
 While TFC is being installed on the three VMs, open the Qube Manager by navigating to `Applications menu` > `System Tools` > `Qube Manager`
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/9.png)
-[Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/9.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
+[Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
 
 
 ### 7. Make note of the TFC VMs' local IP address
@@ -243,37 +243,47 @@ Each VM's local IP address can be seen in the `IP` column of the `Qube Manager`.
 
 **Tip**: The search box in the top bar of the `Qube Manager` allows filtering VMs by name.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/10.png)
-[Qube Manager filtered to show only TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/10.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/37_qube_manager_filtered_tfc_vm_ip_addresses.png)
+[Qube Manager filtered to show only TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/37_qube_manager_filtered_tfc_vm_ip_addresses.png)
 
 
 ### 8. Enter TFC VM IP-addresses
-Each TFC installer will pop up a GUI prompt that asks for the local IP-addresses of the TFC VM(s) it is connected to. Entering the IP-address (obtained in the previous step) allows the installer to automatically configure the internal firewall of the VM. The rest of the installation is fully automatic and the installer will notify the user when the installation completes. The user can close the installer by hitting any key.
+Each TFC installer will pop up a GUI prompt that asks for the local IP-addresses of the TFC VM(s) it is connected to. Entering the IP-address (obtained in the previous step) allows the installer to automatically configure the internal firewall of the VM.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/11.png)
-[TFC installer IP-address prompts](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/11.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/41_tfc_vm_ip_address_prompts_filled.png)
+[TFC installer IP-address prompts](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/41_tfc_vm_ip_address_prompts_filled.png)
+
+The rest of the installation is fully automatic and the installer will notify the user when the installation completes. The user can close the installer by hitting any key.
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/43_completed_tfc_vm_installations.png)
+[Completed TFC installers](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/43_completed_tfc_vm_installations.png)
 
 
 ### 9. Configure the sys-firewall VM
 **Warning! Do not proceed to this step until all installers have completed successfully.**
 
-The TFC installers have automatically edited the firewall settings they can. However, they do not touch the `sys-firewall` VM. This must be done manually by opening the `sys-firewall` VM's terminal, and by executing the following one-liner in it:
+The TFC installers have automatically edited the firewall settings they can. However, they do not touch the `sys-firewall` VM. This must be done manually by opening the `sys-firewall` VM's terminal...
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/44_sys_firewall_terminal_location.png)
+[The sys-firewall terminal location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/44_sys_firewall_terminal_location.png)
+
+...and by executing the following one-liner in it:
 
     add () { sudo ${1}; echo "${1}" | sudo tee -a /rw/config/qubes-firewall-user-script;} && valid_ip () { local ip=$1; local ok=1; if [[ ${ip} =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then OIFS=$IFS; IFS='.'; ip=(${ip}); IFS=${OIFS}; [[ ${ip[0]} -le 255 && ${ip[1]} -le 255 && ${ip[2]} -le 255 && ${ip[3]} -le 255 ]]; ok=$?; fi; return ${ok}; } && prompt () { ips=$(zenity --forms --title="TFC" --text="Enter TFC VM IPs" --add-entry="Source" --add-entry="Networker" --add-entry="Destination"); s=$(echo ${ips} | awk -F "|" '{print $1}'); n=$(echo ${ips} | awk -F "|" '{print $2}'); d=$(echo ${ips} | awk -F "|" '{print $3}'); if valid_ip ${s} && valid_ip ${n} && valid_ip ${d}; then echo ${ips}; return; else zenity --info --title='TFC installer' --text='Error: Invalid IP'; prompt; fi; } && sudo cp /rw/config/qubes-firewall-user-script{,.backup."$(date +%Y-%m-%d-%H_%M_%S)"}; ips=$(prompt); src=$(echo ${ips} | awk -F "|" '{print $1}'); net=$(echo ${ips} | awk -F "|" '{print $2}'); dst=$(echo ${ips} | awk -F "|" '{print $3}'); add "iptables -t filter -P FORWARD DROP"; add "iptables -I FORWARD -d ${dst} -p all -j DROP"; add "iptables -I FORWARD -s ${dst} -p all -j DROP"; add "iptables -I FORWARD -d ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${net} -d ${dst} -p udp --dport 2064 -j ACCEPT"; add "iptables -I FORWARD -s ${src} -d ${net} -p udp --dport 2063 -j ACCEPT";
 
 This one-liner opens a [zenity](https://en.wikipedia.org/wiki/Zenity) prompt that prompts for the IP-addresses of the three VMs. It validates the IPs and if they're OK, uses the IP-addresses to configure the firewall that isolates the Source and Destination Computer from Network and that allows Source VM to send packets to Networker VM and Networker VM to send packets to Destination VM. The one-liner also creates a backup of the original firewall script in case something goes wrong. For a more detailed dissection of the one-liner, see [this](https://github.com/maqp/tfc/wiki/One-liner-for-sys-firewall-VM) article.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/qfw.png)
-[Firewall VM configuration commands](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/qfw.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/47_firewall_ip_prompt_filled.png)
+[Firewall VM configuration prompt](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/47_firewall_ip_prompt_filled.png)
 
 
 ### 10. Setup TFC Launchers
 
 10.1. open the `Dom0 terminal` from the `Applications` menu...
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/14.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/49_dom0_launch_terminal.png)
 
-[Dom0 terminal location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/14.png)
+[Dom0 terminal location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/49_dom0_launch_terminal.png)
 
 10.2. ...and enter the following commands
 
@@ -282,25 +292,25 @@ This one-liner opens a [zenity](https://en.wikipedia.org/wiki/Zenity) prompt tha
         qvm-sync-appmenus TFC-Destination
 
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/15.png)
-[Qubes application menu sync commands chained](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/15.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/50_dom0_qvm_sync_appmenu_commands_chained.png)
+[Qubes application menu sync commands chained](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/50_dom0_qvm_sync_appmenu_commands_chained.png)
 
 10.3. In the `Qube Manager`, right-click each TFC VM and select `Qube Settings`
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/16.png)
-[Qube settings location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/16.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/52_qube_setting_location.png)
+[Qube settings location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/52_qube_setting_location.png)
 
 10.4. In the settings panel, go to the `Applications` tab, select the TFC application, and press the `>` button to add TFC to selected applications.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/17.png)
-[Adding TFC to the application menu of its VM](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/17.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/53_qube_settings_add_launcher.png)
+[Adding TFC to the application menu of its VM](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/53_qube_settings_add_launcher.png)
 
 
 ### 11. Launch TFC
 TFC can now by launched from the dedicated launcher under each TFC VM in the Qubes' `Applications` menu.
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/18.png)
-[TFC's VM specific launcher](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/18.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/54_tfc_launcher_gui.png)
+[TFC's VM specific launcher](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/54_tfc_launcher_gui.png)
 
 TFC can alternatively be launched by entering
 
@@ -308,17 +318,25 @@ TFC can alternatively be launched by entering
 * `tfc-receiver`    into the `TFC-Destination` VM's terminal
 * `tfc-relay`       into the `TFC-Networker` VM's terminal
 
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/55_tfc_launcher_terminal.png)
+[Launching TFC application from VM's terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/55_tfc_launcher_terminal.png)
 
 ### 12. Create master passwords and proceed with the use
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/19.png)
-[TFC applications running on their dedicated VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/19.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/56_launched_tfc_applications.png)
+[TFC applications running on their dedicated VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/56_launched_tfc_applications.png)
 
 **Tip**: During the use, you can save time by using the Qubes' 
 [inter-VM clipboard](https://www.qubes-os.org/doc/copy-paste/) 
-to copy values -- that you'd normally need to type by hand -- around in a reasonably secure way.
+to copy values -- that you'd normally need to type by hand -- around in a reasonably secure way:
 
-Use of TFC is quite straightforward, but you need further assistance, please refer to the `How to use` articles in the [TFC Wiki](https://github.com/maqp/tfc/wiki). It's a good idea to access access to wiki using the Whonix VM's Tor Browser.
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/57_local_key_copied.png)
+[Copied local key](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/57_local_key_copied.png)
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/58_local_key_pasted.png)
+[Pasted local key](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/58_local_key_pasted.png)
+
+Use of TFC is quite straightforward, but you need further assistance, please refer to the `How to use` articles in the [TFC Wiki](https://github.com/maqp/tfc/wiki). Again, for the sake of privacy, it's best to access the wiki only using the Whonix VM's Tor Browser.
 </details>
 
 <details>
