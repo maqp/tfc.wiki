@@ -1,3 +1,5 @@
+### Overview
+
 Configuring the Qubes `sys-firewall` VM with an installer script like the normal VMs is problematic, because `sys-firewall` does not allow routing connections via Tor with `torsocks`/`torify` applications. While smaller one-liner could be used to download the TFC installer script without anonymity, mandating use of such mechanism would break the anonymity of everyone who installs TFC on Qubes.
 
 The current best solution for this is to copy the entire firewall configuration script from GitHub across VMs. This allows executing the commands anonymously when the one-liner is obtained from the TFC Wiki article using Tor Browser running in the Whonix VM.
@@ -6,18 +8,26 @@ In theory we could give the user the `iptables` edit commands directly, but as t
 
     add () { sudo ${1}; echo "${1}" | sudo tee -a /rw/config/qubes-firewall-user-script;} && valid_ip () { local ip=$1; local ok=1; if [[ ${ip} =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then OIFS=$IFS; IFS='.'; ip=(${ip}); IFS=${OIFS}; [[ ${ip[0]} -le 255 && ${ip[1]} -le 255 && ${ip[2]} -le 255 && ${ip[3]} -le 255 ]]; ok=$?; fi; return ${ok}; } && prompt () { ips=$(zenity --forms --title="TFC" --text="Enter TFC VM IPs" --add-entry="Source" --add-entry="Networker" --add-entry="Destination"); s=$(echo ${ips} | awk -F "|" '{print $1}'); n=$(echo ${ips} | awk -F "|" '{print $2}'); d=$(echo ${ips} | awk -F "|" '{print $3}'); if valid_ip ${s} && valid_ip ${n} && valid_ip ${d}; then echo ${ips}; return; else zenity --info --title='TFC installer' --text='Error: Invalid IP'; prompt; fi; } && sudo cp /rw/config/qubes-firewall-user-script{,.backup."$(date +%Y-%m-%d-%H_%M_%S)"}; ips=$(prompt); src=$(echo ${ips} | awk -F "|" '{print $1}'); net=$(echo ${ips} | awk -F "|" '{print $2}'); dst=$(echo ${ips} | awk -F "|" '{print $3}'); add "iptables -t filter -P FORWARD DROP"; add "iptables -I FORWARD -d ${dst} -p all -j DROP"; add "iptables -I FORWARD -s ${dst} -p all -j DROP"; add "iptables -I FORWARD -d ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${src} -p all -j DROP"; add "iptables -I FORWARD -s ${net} -d ${dst} -p udp --dport 2064 -j ACCEPT"; add "iptables -I FORWARD -s ${src} -d ${net} -p udp --dport 2063 -j ACCEPT";
 
-The users who want to understand what they're running should refer to the dissection below:
+The users who want to understand what they're running should refer to the dissection below.
 
+---
+
+### One-liner dissection
+
+1. Define a function called 'add' that adds an iptables rule and makes it persistent by writing it `sys-firewall` VMs' configuration file `/rw/config/qubes-firewall-user-script`
 
 ```console
 
-# Define a method called 'add' that adds an iptables rule and makes it persistent by writing it to the qubes-firewall-user-script file.
 add () {
     sudo ${1}
     echo "${1}" | sudo tee -a /rw/config/qubes-firewall-user-script
 }
+```
 
-# Validate IP-address. Explained in detail here: https://www.linuxjournal.com/content/validating-ip-address-bash-script
+2. Define a function that checks that an IP-address is valid. This function is explained in detail [here](https://www.linuxjournal.com/content/validating-ip-address-bash-script):
+
+```console
+
 valid_ip () {
     local ip=$1
     local ok=1
@@ -31,9 +41,11 @@ valid_ip () {
     fi
     return ${ok}
 }
+```
 
-# Define function that asks for IP-addresses, validates them,
-# and either returns three valid addresses or asks for new ones.
+3. Define function that asks for IP-addresses, validates them, and either returns three valid addresses or asks for new ones.
+
+```console
 prompt () {
     # Prompt IP-addresses from user.
     ips=$(zenity --forms --title="TFC" --text="Enter TFC VM IPs" --add-entry="Source" --add-entry="Networker" --add-entry="Destination")
@@ -54,22 +66,32 @@ prompt () {
         prompt
     fi
 }
+```
 
-# Create backup of persistent rules
+4. Create backup of current persistent firewall rules
+
+``` console
+
 sudo cp /rw/config/qubes-firewall-user-script{,.backup."$(date +%Y-%m-%d-%H_%M_%S)"}
+```
 
-# Get IP addresses from the user
+5. Get IP addresses from the user
+
+``` console
 ips=$(prompt)
 src=$(echo ${ips} | awk -F "|" '{print $1}')
 net=$(echo ${ips} | awk -F "|" '{print $2}')
 dst=$(echo ${ips} | awk -F "|" '{print $3}')
+```
 
-# We now have IP-addresses, so we can apply iptables rules to sys-firewall VM
+6. Use the IP-addresses to set new `iptables` rules to the sys-firewall VM
 
-# Ensure by default forwarded packets are dropped
+``` console
+# Ensure that the default policy for forwarded packets is to block them
 add "iptables -t filter -P FORWARD DROP"
 
-# Since we are are inserting, the following firewall rules need to be read in reverse order, so start from the bottom:
+# Since we are are inserting, the following firewall rules need to 
+# be read in reverse order. So start reading them from the bottom:
 
 # 6. If packet to Destination VM hasn't been accepted yet, drop it.
 add "iptables -I FORWARD -d ${dst} -p all -j DROP"
@@ -89,3 +111,4 @@ add "iptables -I FORWARD -s ${net} -d ${dst} -p udp --dport 2064 -j ACCEPT"
 # 1. Accept UDP packets from Source VM to Networker VM's port 2063
 add "iptables -I FORWARD -s ${src} -d ${net} -p udp --dport 2063 -j ACCEPT"
 ```
+
