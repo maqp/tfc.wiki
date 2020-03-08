@@ -132,14 +132,16 @@ The `Qubes-isolated configuration` should thus be used when the adversary is ass
 
 To get started, [download](https://www.qubes-os.org/downloads/#qubes-release-4-0-3) the Qubes OS 4.0.3 ISO file, [authenticate](https://www.qubes-os.org/security/verifying-signatures/) it, and [install](https://www.qubes-os.org/doc/installation-guide/) Qubes on your computer. 
 
-Make sure to also [update](https://www.qubes-os.org/doc/updating-qubes-os/) both [Dom0](https://www.qubes-os.org/doc/software-update-dom0/) and all [Template VMs](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC. 
+### 3. Update QubesOS
+
+[Update](https://www.qubes-os.org/doc/updating-qubes-os/) both the [dom0](https://www.qubes-os.org/doc/software-update-dom0/) and `debian-10` and `fedora-30` [Template VMs](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC. 
 
 This can be done by opening the `Qube Manager` by navigating to `Applications menu` > `System Tools` > `Qube Manager`...
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
 [Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
 
-...and by right-clicking the `dom0`, `debian-10` TemplateVM, and the `fedora-30` TemplateVM, and by selecting `Update qube` from the context menu:
+...and by right-clicking the `dom0`, `debian-10` Template VM, and the `fedora-30` Template VM, and by selecting `Update qube` from the context menu:
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3_dom0_update_via_qube_manager.png)
 [Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3_dom0_update_via_qube_manager.png)
@@ -149,7 +151,7 @@ This can be done by opening the `Qube Manager` by navigating to `Applications me
 [Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
 
 
-### 3. Create TFC VMs
+### 4. Create TFC VMs
 
 The VMs can be created by clicking on the `Applications` button (Qubes OS logo on the top-left corner of the screen), and by clicking the `Create Qubes VM` from the drop-down menu. 
 
@@ -210,24 +212,24 @@ Advanced users should increase the amount of RAM and the number of available thr
 [VM Memory/CPU settings](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/28_qube_memory_parameters.png)
 
 
-### 4. Open the TFC wiki page anonymously
-4.1. Launch the Tor Browser by navigating to `Applications` > `Domain: anon-whonix` > `anon-whonix: Tor Browser (AnonDist)`.
+### 5. Open the TFC wiki page anonymously
+5.1. Launch the Tor Browser by navigating to `Applications` > `Domain: anon-whonix` > `anon-whonix: Tor Browser (AnonDist)`.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/29_launch_tor_browser.png)
 [Launching Tor Browser on Whonix domain](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/29_launch_tor_browser.png)
 
-4.2. Navigate to this very page (https://github.com/maqp/tfc/wiki/Installation) using the Tor Browser
+5.2. Navigate to this very page (https://github.com/maqp/tfc/wiki/Installation) using the Tor Browser
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/30_navigate_to_tfc_wiki.png)
 [TFC installer page open in Tor Browser](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/30_navigate_to_tfc_wiki.png)
 
-### 5. Run the TFC installer one-liner in the TFC VM terminals
-5.1. From the `Applications` menu, click on the `Terminal` under each TFC VM
+### 6. Run the TFC installer one-liner in the TFC VM terminals
+6.1. From the `Applications` menu, click on the `Terminal` under each TFC VM
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/31_tfc_source_terminal_location.png)
 [Launching TFC VM's terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/31_tfc_source_terminal_location.png)
 
-5.2. [Copy and paste](https://www.qubes-os.org/doc/copy-paste/) the correct one-liner (below) from the Tor Browser window into the Terminal of the correct VM.
+6.2. [Copy and paste](https://www.qubes-os.org/doc/copy-paste/) the correct one-liner (below) from the Tor Browser window into the Terminal of the correct VM.
 
 * Source Computer VM
 
@@ -246,14 +248,14 @@ Advanced users should increase the amount of RAM and the number of available thr
 [Installer one-liners copied to TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/36_copied_tfc_installation_commands.png)
 
 
-### 6. Open the Qube Manager 
+### 7. Open the Qube Manager 
 While TFC is being installed on the three VMs, open the `Qube Manager` by navigating to `Applications menu` > `System Tools` > `Qube Manager`
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
 [Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
 
 
-### 7. Make note of the TFC VMs' local IP-addresses
+### 8. Make note of the TFC VMs' local IP-addresses
 Each VM's local IP-address can be seen in the `IP` column of the `Qube Manager`. They are most likely three consequtive addresses, e.g.
 
     TFC-Source      10.137.0.17
@@ -268,7 +270,7 @@ The IP-addresses will be needed in the next step.
 [Qube Manager filtered to show only TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/37_qube_manager_filtered_tfc_vm_ip_addresses.png)
 
 
-### 8. Enter TFC VM IP-addresses
+### 9. Enter TFC VM IP-addresses
 Each TFC installer will pop a GUI-prompt that asks for the local IP-addresses of the TFC VM(s) it is connected to. Entering the IP-address (obtained in the previous step) allows the installer to automatically configure the internal firewall of the VM.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/41_tfc_vm_ip_address_prompts_filled.png)
@@ -280,7 +282,7 @@ The rest of the installation is fully automatic and the installer will notify th
 [Completed TFC installers](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/43_completed_tfc_vm_installations.png)
 
 
-### 9. Configure the sys-firewall VM
+### 10. Configure the sys-firewall VM
 **Warning! Do not proceed to this step until all installers have completed successfully.**
 
 The TFC installers have automatically edited the firewall settings they can. However, they do not touch the `sys-firewall` VM. This must be done manually by opening the `sys-firewall` VM's terminal...
@@ -298,15 +300,15 @@ This one-liner opens a [zenity](https://en.wikipedia.org/wiki/Zenity) prompt tha
 [Firewall VM configuration prompt](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/47_firewall_ip_prompt_filled.png)
 
 
-### 10. Setup TFC Launchers
+### 11. Setup TFC Launchers
 
-10.1. open the `Dom0 terminal` from the `Applications` menu...
+11.1. open the `Dom0 terminal` from the `Applications` menu...
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/49_dom0_launch_terminal.png)
 
 [Dom0 terminal location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/49_dom0_launch_terminal.png)
 
-10.2. ...and enter the following commands
+11.2. ...and enter the following commands
 
     qvm-sync-appmenus TFC-Source
     qvm-sync-appmenus TFC-Networker
@@ -317,18 +319,18 @@ This one-liner opens a [zenity](https://en.wikipedia.org/wiki/Zenity) prompt tha
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/50_dom0_qvm_sync_appmenu_commands_chained.png)
 [Qubes application menu sync commands chained](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/50_dom0_qvm_sync_appmenu_commands_chained.png)
 
-10.3. In the `Qube Manager`, right-click each TFC VM and select `Qube Settings`
+11.3. In the `Qube Manager`, right-click each TFC VM and select `Qube Settings`
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/52_qube_setting_location.png)
 [Qube settings location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/52_qube_setting_location.png)
 
-10.4. In the settings panel, go to the `Applications` tab, select the TFC application, and press the `>` button to add TFC to the `Selected` applications.
+11.4. In the settings panel, go to the `Applications` tab, select the TFC application, and press the `>` button to add TFC to the `Selected` applications.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/53_qube_settings_add_launcher.png)
 [Adding TFC to the application menu of its VM](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/53_qube_settings_add_launcher.png)
 
 
-### 11. Launch TFC
+### 12. Launch TFC
 TFC can now by launched from the dedicated launcher under each TFC VM in the Qubes' `Applications` menu.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/54_tfc_launcher_gui.png)
@@ -343,7 +345,7 @@ TFC can alternatively be launched by entering
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/55_tfc_launcher_terminal.png)
 [Launching TFC application from VM's terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/55_tfc_launcher_terminal.png)
 
-### 12. Create master passwords and proceed with the use
+### 13. Create master passwords and proceed with the use
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/56_launched_tfc_applications.png)
 [TFC applications running on their dedicated VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/56_launched_tfc_applications.png)
