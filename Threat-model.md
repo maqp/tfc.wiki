@@ -198,7 +198,7 @@ The `Qubes-isolated configuration` should thus be used when the adversary is ass
 
 ## Local testing configuration
 
-The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS like Debian/PureOS/Ubuntu/LMDE. It is only intended for users who want to try out the features and study the system before buying additional computers and building the data diode. 
+The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS like Debian/PureOS/Ubuntu/LMDE. It is only intended for users who want to try out the features and study the system before buying additional computers and building the data diode (or before installing Qubes for the related TFC configuration). 
 
 **Warning! The `local testing configuration` does not provide endpoint security.**
 
