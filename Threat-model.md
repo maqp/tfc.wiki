@@ -1,8 +1,8 @@
 # Understanding security
 
-Security is a process, not a product. It is also about economics. Briefly explained, each attacker has a set of capabilities, privileges, and a certain amount of budget, time and motivation. Given enough of these resources, security of any process will fail; The goal when securing a system is to add layers of security that make attacks too expensive. Nation-state actors have massive budgets, and no single system can be made secure enough against targeted attacks. However, if widely deployed, systems that cannot be compromised with automated attacks, increase the attacker's cost linearly and thus force the attacker to pick targets. Such systems are the only way to make mass surveillance infeasibly expensive.
+Security is a process, not a product. It is also about economics. Briefly explained, each attacker has a set of capabilities, privileges, and a certain amount of budget, time and motivation. Given enough of these resources, the security of any process will fail; The goal when securing a system is to add layers of security that make attacks too expensive. Nation-state actors have massive budgets, and no single system can be made secure enough against targeted attacks. However, if widely deployed, systems that cannot be compromised with automated attacks, increase the attacker's cost linearly and thus force the attacker to pick targets. Such systems are the only way to make mass surveillance infeasibly expensive.
 
-The primary goal of TFC is to provide secure communications under the emerging threat of automated remote exploitation. The scalability of these attacks is enabled by the fact [zero-day exploit deployment cost is negligible compared to the sunk cost of its development](https://media.ccc.de/v/33c3-8136-stopping_law_enforcement_hacking#t=1440). As the security layers of TFC are not perfect and vary depending on configuration, the benefits and limitations of the layers need to be explained. This article attempts to explain the full threat model TFC is designed against so that you (the user) can make an informed decision on whether the configuration and processes around it are secure enough for your needs.
+The primary goal of TFC is to provide secure communications under the emerging threat of automated remote exploitation. The scalability of these attacks is enabled by the fact [zero-day exploit deployment cost is negligible compared to the sunk cost of its development](https://media.ccc.de/v/33c3-8136-stopping_law_enforcement_hacking#t=1440). As the security layers of TFC are not perfect and vary depending on the configuration used, the benefits and limitations of the layers need to be explained. This article attempts to explain the full threat model TFC is designed against so that you (the user) can make an informed decision on whether the configuration and the processes around it are secure enough for your needs.
 
 # TFC configurations
 
@@ -14,9 +14,9 @@ TFC runs in three distinct configurations that offer varying levels of endpoint 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/threat_model/tfc-configurations_small.png)
 [TFC configurations (even larger image)](https://www.cs.helsinki.fi/u/oottela/wiki/threat_model/tfc-configurations.png)
 
-The user and their peers must select the one they consider secure enough for their needs.
+While the configurations are inter-compatible in use, the user and their peers **must all** select the configuration they consider secure enough for their needs.
 
-**Note:** Majority of the screenshots of TFC are taken from the `local testing configuration`, as it's the easiest way to take screenshots and to capture the state of all three programs at the same time. This does not mean users should run TFC in the `local testing configuration`!
+**Note:** Majority of the screenshots of TFC are taken from the `local testing configuration`, as it's the easiest way to take screenshots that capture the state of all three programs at the same time. This does **not** mean users should run TFC in the `local testing configuration`!
 
 ## Hardware-isolated configuration
 
@@ -55,7 +55,7 @@ The `hardware-isolated configuration` should be selected when the communication 
 <details>
   <summary><b>Context-aware content manipulation<b></summary>
 
-  Since there is no way for attacker to exfiltrate plaintexts, it's extremely difficult change the content of messages in a way that takes into account the context in which the message is being displayed.
+  Since there is no way for attacker to exfiltrate plaintexts, it's extremely difficult change the content of messages in a way that takes into account the context (what is being discussed at that moment).
 </details>
 
 ### Does not protect from
@@ -64,18 +64,18 @@ The `hardware-isolated configuration` should be selected when the communication 
   <summary><b>Key/plaintext exfiltration with malware installed remotely before/during setup</b>
 </summary>
 
-  If the Source Computer is compromised before or during setup, it can later covertly transmit private keys through the serial interface to malware on Networked Computer that then forwards the keys to an adversary in the network. The risk is real, but in comparison, all other end-to-end encrypted protocols such as the [Signal protocol](https://signal.org/docs/specifications/doubleratchet/) and [OTR](https://otr.cypherpunks.ca/Protocol-v3-4.1.1.html) are vulnerable to key exfiltration attacks **all the time**, as the operation of applications using the protocols requires that the TCB remain connected to the Internet. In TFC the window of opportunity to exfiltrate keys from Source Computer closes permanently after installation.
+  If the Source Computer is compromised before or during setup, it can later covertly transmit private keys through the data diode to malware on the Networked Computer that then forwards the keys to an adversary in the network. The risk is real, but in comparison, all other end-to-end encrypted protocols such as the [Signal protocol](https://signal.org/docs/specifications/doubleratchet/) and [OTR](https://otr.cypherpunks.ca/Protocol-v3-4.1.1.html) are vulnerable to key exfiltration attacks **all the time**, as the operation of applications using the protocols requires that the TCB remain connected to the Internet. In TFC, the window of opportunity to exfiltrate keys from the Source Computer closes permanently after installation.
 
 **TLS-MITM attack during installation**
 
-As long as the user has a way (face to face meeting with the developer or web of trust) to obtain the authentic fingerprint of the PGP key used to sign the installer, installation is mostly secure against MITM attacks. TFC is installed with a one-liner, the pinned SHA256 fingerprint of which authenticates the 4096-bit PGP/RSA signature verification key, which in turn authenticates the installer. If the attacker has a sufficient universal quantum computer that is capable of running Shor's algorithm, the authenticity of the installer cannot be reliably guaranteed with PGP signatures. The installer comes with pinned SHA512 hashes of all files downloaded from TFC's GitHub repository. These files include the requirements*.txt-files that contain the SHA512 hashes for dependencies downloaded over PIP. However, TFC requires dependencies (namely git, libssl-dev, net-tools, python3-pip, python3-setuptools, python3-tk, and Tor) that are downloaded with APT, and while the related public signature verification key is pinned to the OS, the exfiltration security of the private signing keys of third parties cannot be guaranteed.
+As long as the user has a way (face-to-face meeting with the developer or web of trust) to obtain the authentic fingerprint of the PGP key used to sign the installer, installation is mostly secure against MITM attacks. TFC is installed with a one-liner, the pinned SHA256 fingerprint of which authenticates the 4096-bit PGP/RSA signature verification key, which in turn authenticates the installer. If the attacker has a sufficient universal quantum computer that is capable of running Shor's algorithm, the authenticity of the installer cannot be reliably guaranteed with PGP signatures. The installer comes with pinned SHA512 hashes of all files downloaded from TFC's GitHub repository. These files include the requirements*.txt-files that contain the SHA512 hashes for dependencies downloaded over PIP. However, TFC requires dependencies (namely git, libssl-dev, net-tools, python3-pip, python3-setuptools, python3-tk, and Tor) that are downloaded with APT, and while the related public signature verification key is pinned to the OS, the exfiltration security of the private signing keys of third parties cannot be guaranteed.
 
 </details>
 
 <details>
   <summary><b>Remote compromise of Destination Computer</b></summary>
 
-  Receiver Program authenticates all received packets using Poly1305 MACs. Despite best efforts, it is impossible to guarantee Destination Computer cannot be infected by a sophisticated attacker. This is because the [security problem](http://people.cs.bris.ac.uk/~ian/history/teaching/algorithms/chapter5.html) (`Given a security scheme for an operating system, test whether it can be broken, just by using normal commands`) is an intractrable problem similar to the [halting problem](https://en.wikipedia.org/wiki/Halting_problem). In the situation where the Destination Computer is compromised, the attacker will have the capability to
+  The Receiver Program authenticates all received packets using Poly1305 MACs. Despite best efforts, it is impossible to guarantee Destination Computer cannot be infected by a sophisticated attacker. This is because the [security problem](http://people.cs.bris.ac.uk/~ian/history/teaching/algorithms/chapter5.html) (`Given a security scheme for an operating system, test whether it can be broken, just by using normal commands`) is an intractrable problem similar to the [halting problem](https://en.wikipedia.org/wiki/Halting_problem). In the situation where the Destination Computer is compromised, the attacker will have the capability to
 
   1. Destroy data with, e.g., an injected shell command.
 
@@ -166,9 +166,9 @@ If hardware such as computers/optocouplers user has bought is pre-compromised to
 
 ## Qubes-isolated configuration
 
-Running TFC on [Qubes](https://www.qubes-os.org/) allows [Xen hypervisor](https://xenproject.org/) based isolation for the TCBs. In `Qubes-isolated configuration`, each TFC program runs on a dedicated Debian 10 virtual machine (VM) called a Qube. The isolation from network and unidirectionality of UDP transmissions between the VMs are enforced with strict [iptables firewall](https://www.qubes-os.org/doc/firewall/) rules. In addition to Source, Destination, and Networker VMs' firewall rules, TFC uses Qubes' `sys-firewall` VM to enforce unidirectional forwarding between the VMs and to block network other network connections to/from these VMs.
+Running TFC on [Qubes](https://www.qubes-os.org/) allows [Xen hypervisor](https://xenproject.org/) based isolation for the TCBs. In `Qubes-isolated configuration`, each TFC program runs on a dedicated Debian 10 virtual machine (VM) called a Qube. The isolation from network and unidirectionality of UDP transmissions between the VMs are enforced with strict [iptables firewall](https://www.qubes-os.org/doc/firewall/) rules. In addition to Source, Destination, and Networker VMs' firewall rules, TFC uses Qubes' `sys-firewall` VM to enforce unidirectional forwarding between the VMs and to block other network connections to/from these VMs.
 
-The `Qubes-isolated configuration` adds **some** protection against remote key/plaintext compromise. It is not (and will never be) as secure as the `hardware-isolated configuration`: If the Networked VM running Relay Program and the hypervisor are compromised with a chain of exploits that include one that allows VM escape, the endpoint security Qubes provides will fail catastrophically. However, architecture-wise, TFC on Qubes is still much, much more secure than e.g. the TFC `local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as host or in a Qubes VM.
+The `Qubes-isolated configuration` adds **some** protection against remote key/plaintext compromise. It is not (and will never be) as secure as the `hardware-isolated configuration`: If the Networked VM running the Relay Program and the hypervisor are compromised with a chain of exploits where one allows VM escape, the endpoint security Qubes provides will fail catastrophically. However, architecture-wise, TFC on Qubes is still much, much more secure than e.g. the TFC `local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as host or in a Qubes VM.
 
 The `Qubes-isolated configuration` should thus be used when the adversary is assumed to be in possession of some exploitation capability, but not to have the advanced know-how and capability to chain exploits with rare Xen VM escape exploits.
 
@@ -184,7 +184,7 @@ The `Qubes-isolated configuration` should thus be used when the adversary is ass
 <details>
   <summary><b>Malware/CNE that utilizes a VM escape exploit</b></summary>
 
-  Malware and exploits that manage to bypass the Xen hypervisor have access to everything running in lower privilege level. This includes every VM in which TFC programs run. This attack is called VM escape, and it completely validates the endpoint security with Qubes. It is however also the case Xen is easier to secure than the entire OS, and only [60 Xen vulnerabilities](https://www.qubes-os.org/security/xsa/) over the past ~9 years have affected Qubes. 
+  Malware and exploits that manage to bypass the Xen hypervisor have access to everything running in lower privilege level. This includes every VM in which TFC programs run. This attack is called VM escape, and it completely invalidates the endpoint security with Qubes. It is however also the case Xen is easier to secure than the entire OS, and only [60 Xen vulnerabilities](https://www.qubes-os.org/security/xsa/) over the past ~9 years have affected Qubes. 
 </details>
 
 * Key/plaintext exfiltration with malware installed remotely before/during setup
@@ -198,15 +198,15 @@ The `Qubes-isolated configuration` should thus be used when the adversary is ass
 
 ## Local testing configuration
 
-The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS like Debian/PureOS/Ubuntu. It is only intended for users who want to try out the features and study the system on a normal, single OS like  before buying additional computers and building the data diode. 
+The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS like Debian/PureOS/Ubuntu/LMDE. It is only intended for users who want to try out the features and study the system before buying additional computers and building the data diode. 
 
 **Warning! The `local testing configuration` does not provide endpoint security.**
 
-If however, the threat model does not include a situation where someone is going to try to remotely hack the user, the `local testing configuration` still offers superior protection against adversaries in the network who would try to observe content and/or metadata of the users' communication. The `local testing configuration` is thus a secure alternative to normal end-to-end encrypted apps like Signal (that does not anonymize the user with Tor by default), and Ricochet (that uses older generation Onion Services).
+If however, the threat model does not include a scenario where someone is going to try to remotely hack the user, the `local testing configuration` still offers superior protection against adversaries in the network who would try to observe content and/or metadata of users' communication. The `local testing configuration` is thus an alternative to normal end-to-end encrypted apps like Signal (that does not anonymize the user with Tor by default), and Ricochet (that uses older generation Onion Services) under similar threat model.
 
 #### Window manager isolation
 
-**Warning!** The X11 window manager [does not protect](https://theinvisiblethings.blogspot.com/2011/04/linux-security-circus-on-gui-isolation.html) inputs to e.g. TFC Transmitter Program from other user-level applications running in the background. Use of [Wayland is thus necessary](https://wiki.debian.org/Wayland) when running TFC in the local testing configuration.
+**Warning!** The X11 window manager [does not protect](https://theinvisiblethings.blogspot.com/2011/04/linux-security-circus-on-gui-isolation.html) inputs to e.g. TFC Transmitter Program from other user-level applications running in the background. Use of [Wayland is thus necessary](https://wiki.debian.org/Wayland) when running TFC in the `local testing configuration `.
 
 
 ### Assuming no remote CNE / malware, protects from
