@@ -132,7 +132,22 @@ The `Qubes-isolated configuration` should thus be used when the adversary is ass
 
 To get started, [download](https://www.qubes-os.org/downloads/#qubes-release-4-0-3) the Qubes OS 4.0.3 ISO file, [authenticate](https://www.qubes-os.org/security/verifying-signatures/) it, and [install](https://www.qubes-os.org/doc/installation-guide/) Qubes on your computer. 
 
-Make sure to also [update](https://www.qubes-os.org/doc/updating-qubes-os/) both [Dom0](https://www.qubes-os.org/doc/software-update-dom0/) and all [Template VMs](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC.
+Make sure to also [update](https://www.qubes-os.org/doc/updating-qubes-os/) both [Dom0](https://www.qubes-os.org/doc/software-update-dom0/) and all [Template VMs](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC. 
+
+This can be done by opening the `Qube Manager` by navigating to `Applications menu` > `System Tools` > `Qube Manager`...
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
+[Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
+
+...and by right-clicking the `dom0`, `debian-10` TemplateVM, and the `fedora-30` TemplateVM, and by selecting `Update qube` from the context menu:
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3_dom0_update_via_qube_manager.png)
+[Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3_dom0_update_via_qube_manager.png)
+
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
+[Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
+
 
 ### 3. Create TFC VMs
 
