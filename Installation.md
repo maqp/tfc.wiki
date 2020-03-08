@@ -134,7 +134,7 @@ To get started, [download](https://www.qubes-os.org/downloads/#qubes-release-4-0
 
 ### 3. Update QubesOS
 
-[Update](https://www.qubes-os.org/doc/updating-qubes-os/) both the [dom0](https://www.qubes-os.org/doc/software-update-dom0/) and `debian-10` and `fedora-30` [Template VMs](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC. 
+[Update](https://www.qubes-os.org/doc/updating-qubes-os/) the [dom0](https://www.qubes-os.org/doc/software-update-dom0/) system, and both the `debian-10` and the `fedora-30` [Template VM](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC. 
 
 This can be done by opening the `Qube Manager` by navigating to `Applications menu` > `System Tools` > `Qube Manager`...
 
