@@ -353,7 +353,7 @@ This is very important, because if malware would try to jump over the isolation,
 
 ---
 
-Use of TFC is quite straightforward, but you need further assistance, please refer to the `How to use` articles in the [TFC Wiki](https://github.com/maqp/tfc/wiki). Again, for the sake of privacy, it's best to access the wiki only using the Whonix VM's Tor Browser.
+Use of TFC is quite straightforward, but if you need further assistance, please refer to the `How to use` articles in the [TFC Wiki](https://github.com/maqp/tfc/wiki). Again, for the sake of privacy, it's best to access the wiki only using the Whonix VM's Tor Browser.
 </details>
 
 <details>
