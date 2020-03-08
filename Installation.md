@@ -147,10 +147,6 @@ This can be done by opening the `Qube Manager` by navigating to `Applications me
 [Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3_dom0_update_via_qube_manager.png)
 
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
-[Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/2_qube_manager_location.png)
-
-
 ### 4. Create TFC VMs
 
 The VMs can be created by clicking on the `Applications` button (Qubes OS logo on the top-left corner of the screen), and by clicking the `Create Qubes VM` from the drop-down menu. 
