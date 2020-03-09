@@ -198,7 +198,7 @@ The `Qubes-isolated configuration` should thus be used when the adversary is ass
 
 ## Local testing configuration
 
-The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS like Debian/PureOS/Ubuntu/LMDE. It is only intended for users who want to try out the features and study the system before buying additional computers and building the data diode (or before installing Qubes for the related TFC configuration). 
+The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS (Debian/PureOS/Ubuntu/LMDE). It is mainly intended for users who want to try out the features and study the system before buying additional computers and building the data diode (or before installing Qubes for the related TFC configuration). 
 
 **Warning! The `local testing configuration` does not provide endpoint security.**
 
@@ -206,7 +206,7 @@ If however, the threat model does not include a scenario where someone is going 
 
 #### Window manager isolation
 
-**Warning!** The X11 window manager [does not protect](https://theinvisiblethings.blogspot.com/2011/04/linux-security-circus-on-gui-isolation.html) inputs to e.g. TFC Transmitter Program from other user-level applications running in the background. Use of [Wayland is thus necessary](https://wiki.debian.org/Wayland) when running TFC in the `local testing configuration `.
+**Warning!** The X11 window manager [does not protect](https://theinvisiblethings.blogspot.com/2011/04/linux-security-circus-on-gui-isolation.html) inputs to e.g. TFC Transmitter Program from other user-level applications running in the background. Use of [Wayland](https://wiki.debian.org/Wayland) is thus necessary when running TFC in the `local testing configuration`.
 
 
 ### Assuming no remote CNE / malware, protects from
