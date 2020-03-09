@@ -313,6 +313,7 @@ This one-liner opens a [zenity](https://en.wikipedia.org/wiki/Zenity) prompt tha
 **Tip:** You can chain these commands by adding a semicolon (`;`) after each command.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/50_dom0_qvm_sync_appmenu_commands_chained.png)
+
 [Qubes application menu sync commands chained](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/50_dom0_qvm_sync_appmenu_commands_chained.png)
 
 11.3. In the `Qube Manager`, right-click each TFC VM and select `Qube Settings`
@@ -372,12 +373,12 @@ Use of TFC is quite straightforward, but if you need further assistance, please 
 <details>
   <summary><b>Local testing configuration</b> </summary>
 
-The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS like Debian/PureOS/Ubuntu/LMDE. It is only intended for users who want to try out the features and study the system before buying additional computers and building the data diode (or before installing Qubes for the related TFC configuration). 
+The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS (Debian/PureOS/Ubuntu/LMDE). It is mainly intended for users who want to try out the features and study the system before buying additional computers and building the data diode (or before installing Qubes for the related TFC configuration). 
 
 **Warning! The local testing configuration does not provide endpoint security.**
 
-
 If however, the threat model does not include a scenario where someone is going to try to remotely hack the user, the `local testing configuration` still offers superior protection against adversaries in the network who would try to observe content and/or metadata of users' communication. The `local testing configuration` is thus an alternative to normal end-to-end encrypted apps like Signal (that does not anonymize the user with Tor by default), and Ricochet (that uses older generation Onion Services) under similar threat model.
+
 
 ### 3. Execute the following one-liner in the terminal:
 
@@ -400,10 +401,10 @@ The `local testing configuration` is launched with the `TFC-Local-Testing` launc
 
 ### Local testing launcher layouts
 
-Right-clicking the `TFC-Local-Test` launcher allows selection of different local testing layouts:
+Right-clicking the local testing launcher allows selection of different local testing layouts:
  
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)<br>
-[Right-clicking the TFC-LR allows layout selection](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)
+[Right-clicking the launcher allows layout selection](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)
 
 #### The default layout
 
