@@ -44,3 +44,16 @@ Computers, accessories, and components ordered from manufacturers or subcontract
 [interdiction by nation-state actors](https://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/). 
 Additionally, a company selling the products might be 
 [coerced by the government](https://en.wikipedia.org/wiki/National_security_letter) to add a backdoor under the pretext of national security. Security-wise, it is better to distribute TFC design to users who can buy inconspicuous, commercial, off-the-shelf hardware of their choosing, and build the data diodes themselves. An ideal finished product is a well-written software and a guide on how to setup the hardware, install TFC, and use it securely.
+
+
+### The "requirements" badge in ReadMe shows as "outdated", is this a security risk?
+
+No. It just means the pinned version of at least one dependency is not the latest release anymore. 
+
+Each dependency in non-developer installation configurations uses a pinned hash, which means that the user uses the same exact dependency as us. This protects users from targeted attacks where e.g. crypto libraries are replaced with backdoored versions during installation. (It does not protect against backdoors injected to the actual library however.)
+
+That being said, if the requirements badge shows that the libraries are insecure...
+
+![](https://requires.io/static/3.15/badges/flat/insecure.svg)
+
+...that's when you should not install TFC and wait for the dependencies to be updated. Would it ever occur, the fix would be done within minutes, hours, or at most, days.
