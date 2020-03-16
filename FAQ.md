@@ -58,4 +58,4 @@ That being said, if the requirements badge shows that the libraries are insecure
 
 ![](https://requires.io/static/3.15/badges/flat/insecure.svg)
 
-...that's when you should not install TFC and wait for the dependencies to be updated. Would it ever occur, the fix would be done within minutes, hours, or at most, days.
+...that's when you should not install TFC, but wait until the dependencies are updated. Would such an event occur, the updated requirements file would be released within minutes, hours, or at most, days.
