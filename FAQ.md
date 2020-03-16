@@ -52,6 +52,8 @@ No. It just means the pinned version of at least one dependency is not the lates
 
 Each dependency in non-developer installation configurations uses a pinned hash, which means that the user uses the same exact dependency as us. This protects users from targeted attacks where e.g. crypto libraries are replaced with backdoored versions during installation. (It does not protect against backdoors injected to the actual library however.)
 
+Each release of TFC involves secure signing of the installer (that pins the hashes of requirements files that in turn pin the hashes of dependencies). The secure signing of the installer involves manual labor such as typing the signature from airgapped signing device to development environment, by hand. This is too much work to just keep the badge green, especially because many dependencies update very frequently, e.g. [virtualenv](https://pypi.org/project/virtualenv/#history).
+
 That being said, if the requirements badge shows that the libraries are insecure...
 
 ![](https://requires.io/static/3.15/badges/flat/insecure.svg)
