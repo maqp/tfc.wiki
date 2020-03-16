@@ -43,7 +43,7 @@ Send file to the active contact or group.
 
 
 ### /fw
-View active file transmissions from contacts. (Only shows files sent by contacts that use traffic masking.)
+View the **f**ile **w**indow on Receiver Program that shows transmission progress of incoming files from contacts. (Only files sent by contacts that use traffic masking are displayed in the file window.)
 
 
 ### /help
