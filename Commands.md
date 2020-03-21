@@ -158,8 +158,8 @@ Displays list of windows for contacts and groups on Receiver Program that have u
 Displays the public key fingerprints of the user and the contact on Transmitter Program and asks the user to verify them. This command only works if X448 was used to exchange keys (as opposed to PSKs).
 
 
-### /whisper Hi Bob
-Send an "off-the-record*" message `Hi Bob` to the contact. The message will not be logged -- even if the recipient has enabled message logging for the contact -- unless the recipient has modified their Receiver Program: It does not protect the user from the recipient, only from third parties in cases where the recipient can be trusted.
+### /whisper
+`/whisper Hi Bob` sends an "off-the-record*" message `Hi Bob` to the contact. The message will not be logged -- even if the recipient has enabled message logging for the contact -- unless the recipient has modified their Receiver Program: It does not protect the user from the recipient, only from third parties in cases where the recipient can be trusted.
 
 *Nothing to do with the OTR-protocol.
 
