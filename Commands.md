@@ -159,7 +159,7 @@ Displays the public key fingerprints of the user and the contact on Transmitter 
 
 
 ### /whisper
-Send an "off-the-record*" message to the contact. The message will not be logged unless the recipient has modified their Receiver Program: It does not protect the user from the recipient, only from third parties in cases where the recipient can be trusted.
+Send an "off-the-record*" message to the contact. The message will not be logged -- even if the recipient has enabled message logging for the contact -- unless the recipient has modified their Receiver Program: It does not protect the user from the recipient, only from third parties in cases where the recipient can be trusted.
 
 *Nothing to do with the OTR-protocol.
 
