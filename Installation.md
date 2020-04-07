@@ -298,30 +298,18 @@ This one-liner opens a [zenity](https://en.wikipedia.org/wiki/Zenity) prompt tha
 
 ### 11. Setup TFC Launchers
 
-11.1. open the `Dom0 terminal` from the `Applications` menu...
-
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/49_dom0_launch_terminal.png)
-
-[Dom0 terminal location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/49_dom0_launch_terminal.png)
-
-11.2. ...and enter the following commands
-
-    qvm-sync-appmenus TFC-Source
-    qvm-sync-appmenus TFC-Networker
-    qvm-sync-appmenus TFC-Destination
-
-**Tip:** You can chain these commands by adding a semicolon (`;`) after each command.
-
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/50_dom0_qvm_sync_appmenu_commands_chained.png)
-
-[Qubes application menu sync commands chained](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/50_dom0_qvm_sync_appmenu_commands_chained.png)
-
-11.3. In the `Qube Manager`, right-click each TFC VM and select `Qube Settings`
+11.1. In the `Qube Manager`, right-click each TFC VM and select `Qube Settings`
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/52_qube_setting_location.png)
 [Qube settings location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/52_qube_setting_location.png)
 
-11.4. In the settings panel, go to the `Applications` tab, select the TFC application, and press the `>` button to add TFC to the `Selected` applications.
+11.2. In the settings panel
+
+1. go to the `Applications` tab
+2. press the `Refresh Applications` button
+3. select the TFC application, and 
+4. press the `>` button to add TFC to the `Selected` applications.
+5. Finally, press `OK` to close the AppVM settings.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/53_qube_settings_add_launcher.png)
 [Adding TFC to the application menu of its VM](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/53_qube_settings_add_launcher.png)
