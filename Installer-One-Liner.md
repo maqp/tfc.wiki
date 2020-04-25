@@ -6,13 +6,13 @@ The article on [installation](https://github.com/maqp/tfc/wiki/Installation) lis
 
 An example of such one-liner is the local test configuration:
 
-    c='local'; f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+    c='local'; f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
     
 One-liner is meant to be quick to copy-and-paste, but in itself, it is quite unreadable. Here is the one-liner in 
 formatted form:
 
     c='local'
-    f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'
+    f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'
     p='pubkey.asc'
     i='install.sh'
     s=$i.asc
@@ -24,6 +24,7 @@ formatted form:
 
     sudo apt update && 
     sudo apt install tor -y &&
+    sudo systemctl start tor &&
     sudo torsocks apt install wget -y &&
     cd $HOME && 
     torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && 
@@ -44,7 +45,7 @@ And finally, here is thorough explanation of what each line does:
 
 `c='local'` sets the installation **c**onfiguration to variable `c`. This is the main difference between the one-liners.
 
-`f='20b51fc9aaea3a5493c7cf513a3c875764980ebd33eea2689748761ae697652f'` sets the SHA256 **f**ingerprint of TFC signature verification key to variable `f`. The fingerprint is the SHA256 hash of the ASCII armored public key. The reason the fingerprint is non-standard, is the [stagnation of OpenPGP standardization for v5 fingerprints](https://www.ietf.org/mail-archive/web/openpgp/current/msg08959.html) that was to fix the [weak collision resistance](https://www.theregister.co.uk/2017/02/23/google_first_sha1_collision) of SHA-1 that is still used in normal PGP fingerprints, and that has recently been [broken in practice](https://eprint.iacr.org/2020/014.pdf).
+`f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'` sets the SHA256 **f**ingerprint of TFC signature verification key to variable `f`. The fingerprint is the SHA256 hash of the ASCII armored public key. The reason the fingerprint is non-standard, is the [stagnation of OpenPGP standardization for v5 fingerprints](https://www.ietf.org/mail-archive/web/openpgp/current/msg08959.html) that was to fix the [weak collision resistance](https://www.theregister.co.uk/2017/02/23/google_first_sha1_collision) of SHA-1 that is still used in normal PGP fingerprints, and that has recently been [broken in practice](https://eprint.iacr.org/2020/014.pdf).
 
 `p='pubkey.asc'` sets the TFC **p**ublic signature verification key's file name `pubkey.asc` to variable `p`.
 
@@ -60,6 +61,8 @@ enter the sudo password and wait until background installation processes of APT 
 `sudo apt update` updates the list of software available via APT package manager.
 
 `sudo apt install tor -y` installs Tor that allows anonymous installation of TFC.
+
+`sudo systemctl start tor` launches the Tor service on the OS.
 
 `sudo torsocks apt install wget -y` installs wget (that's not installed on Debian by default) over Tor. Wget is used to download the installer, the signature and the public key.
 

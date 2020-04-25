@@ -1,3 +1,50 @@
+# TFC 1.20.04 Update Log
+
+#### Dependencies
+
+* Updated
+    - Certifi to 2020.4.5.1
+    - Click to 7.1.1
+    - cryptography to 2.9.2
+    - Flask to 1.1.2
+    - importlib-metadata to 1.6.0 
+    - Jinja2 to 2.11.2
+    - setuptools to 46.1.3
+    - urllib3 to 1.25.9
+    - virtualenv to 20.0.18
+    - Werkzeug to 1.0.1
+
+
+#### Security
+
+* Updated signing key prematurely for new signing environment
+
+
+#### Platform support
+
+* Support for running TFC on *buntu 20.04 LTS with the bundled Python 3.8
+
+
+#### Stability
+
+* Fixed issue where canceling file transmission gave incorrect error about missing file.
+  This was most likely due to API change within Tkinter.
+
+* Updated Argon2 master.zip digest in unittests
+
+
+#### Code quality
+
+* Fixed some type annotations
+
+* Removed unnecessary f-strings
+
+* Removed unnecessary setuptools removal from uninstaller
+
+
+---
+
+
 # TFC 1.20.03 Update Log
 
 #### Dependencies
