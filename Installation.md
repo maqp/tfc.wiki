@@ -144,7 +144,7 @@ This can be done by opening the `Qube Manager` by navigating to `Applications me
 ...and by right-clicking the `dom0`, `debian-10` Template VM, and the `fedora-30` Template VM, and by selecting `Update qube` from the context menu:
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3_dom0_update_via_qube_manager.png)
-[Qube Manager location](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3_dom0_update_via_qube_manager.png)
+[Updating qube from context menu](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/3_dom0_update_via_qube_manager.png)
 
 
 ### 4. Create TFC VMs
