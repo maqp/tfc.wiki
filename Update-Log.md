@@ -1,3 +1,32 @@
+# TFC 1.20.07 Update Log
+
+#### Dependencies
+
+* Updated
+    - appdirs to 1.4.4
+    - argon2-cffi to 20.1.0
+    - certifi to 2020.6.20
+    - click to 7.1.2
+    - distlib to 0.3.1
+    - idna to 2.10
+    - importlib-metadata to 1.7.0
+    - PyNaCl to 1.4.0
+    - requests 2.24.0
+    - setuptools to 47.3.1
+    - six to 1.15.0
+    - virtualenv to 20.0.25
+
+
+#### Platform support
+
+* Linux Mint 20 has updated its Tor package: TFC now runs on it.
+
+
+#### Code quality
+
+* Minor code quality improvements
+
+
 # TFC 1.20.04 Update Log
 
 #### Dependencies
@@ -13,6 +42,8 @@
     - urllib3 to 1.25.9
     - virtualenv to 20.0.18
     - Werkzeug to 1.0.1
+
+
 
 
 #### Security
