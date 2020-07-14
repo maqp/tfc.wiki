@@ -75,11 +75,11 @@ The `hardware-isolated configuration` should be selected when the communication 
 
 ### 3. Execute following one-liner in the terminal:
 
-* Source/Destination Computer (Debian 10 / PureOS 9 / *buntu 20.04 / LMDE 4)
+* Source/Destination Computer (Debian 10 / PureOS 9 / *buntu 20.04 / Mint 20 / LMDE 4)
 
       c='tcb'; f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-* Networked Computer (Debian 10 / PureOS 9 / *buntu 20.04 / LMDE 4)
+* Networked Computer (Debian 10 / PureOS 9 / *buntu 20.04 / Mint 20 / LMDE 4)
 
       c='relay'; f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
@@ -370,7 +370,7 @@ If however, the threat model does not include a scenario where someone is going 
 
 ### 3. Execute the following one-liner in the terminal:
 
-* `Local testing configuration` (Debian 10 / PureOS 9 / *buntu 20.04 / LMDE 4)
+* `Local testing configuration` (Debian 10 / PureOS 9 / *buntu 20.04 / Mint 20 / LMDE 4)
 
       c='local'; f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
