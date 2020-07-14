@@ -361,7 +361,7 @@ Use of TFC is quite straightforward, but if you need further assistance, please 
 <details>
   <summary><b>Local testing configuration</b> </summary>
 
-The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS (Debian/PureOS/Ubuntu/LMDE). It is mainly intended for users who want to try out the features and study the system before buying additional computers and building the data diode (or before installing Qubes for the related TFC configuration). 
+The `local testing configuration` is an easy way to emulate a complete TFC system (software and hardware) with just software, on a single Linux OS (Debian/PureOS/Ubuntu/Mint/LMDE). It is mainly intended for users who want to try out the features and study the system before buying additional computers and building the data diode (or before installing Qubes for the related TFC configuration). 
 
 **Warning! The local testing configuration does not provide endpoint security.**
 
