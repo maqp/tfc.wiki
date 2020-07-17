@@ -4,7 +4,7 @@ In TFC, the Transmitter Program needs to share data securely to the Receiver Pro
 
 Local key is the most important key to keep secret because it protects the delivery of all encryption keys that protect the communication. Because this key needs to be delivered from Transmitter to Receiver Program via the Networked Computer (that might be compromised), it needs protection. The protection is done by encrypting the local key with another key called the `key encryption key`. This key must be [manually typed](https://github.com/maqp/tfc/wiki/Manual-key-typing) into the Receiver Program's prompt. 
 
-#### WARNING! The key the Transmitter Program displays is the **SECRET** `key encryption key`. An attacker who has hacked the Networked Computer can steal the encrypted local key. If they can also see the `key encryption key`, they can decrypt ALL user's communications. It is therefore VITAL to make sure the user is in a safe physical environment when they perform the local key setup.
+#### WARNING! The key the Transmitter Program displays is the **SECRET** `key encryption key`. An attacker who has hacked the Networked Computer can steal the encrypted `local key`. If they can also see the `key encryption key`, they can decrypt ALL user's communications. It is therefore VITAL to make sure the user is in a safe physical environment when they perform the local key setup.
 
 The user must type the local key decryption key to the Receiver program.
 
