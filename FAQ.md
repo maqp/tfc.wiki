@@ -60,7 +60,7 @@ That being said, if the requirements badge shows that the libraries are insecure
 
 ...that's when you should not install TFC, but wait until the dependencies are updated. Would such an event occur, the updated requirements file would be released within hours, or at most, days.
 
-### Can TFC endpoint be used as an endpoint secure server from which data can be requested?
+### Can TFC endpoint be used as an endpoint secure server from which data can be automatically requested?
 
 Unfortunately, no. Making a usable `endpoint secure chat system` is comparable to putting the man on the moon. Making an `endpoint secure server system` is comparable to putting the man on the sun. Securing chats alone is a big goal and just because there are limitations doesn't mean there isn't huge value in doing what can be done -- protecting our communication. 
 
