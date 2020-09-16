@@ -19,16 +19,16 @@ TFC is a step back in usability and not a guaranteed solution, but its security 
 
 There is no business model. TFC is FOSS+FHD for freedom. Here's the deal:
 
-* We pay 
-    * for development out of our own pocket
-    * no overhead costs for development as 
-        * GitHub hosts the code 
-        * The CI environments etc. are free for non-commercial use
-    * no rent on infrastructure as there is none (Tor Project manages the HSDirs etc.)
+We pay 
+  * for development out of our own pocket
+  * no rent on infrastructure as there is none (Tor Project manages the HSDirs etc.)
+  * no overhead costs for development as 
+    * GitHub hosts the code 
+    * The CI environments etc. are free for non-commercial use
 
 In return we get the feeling of contributing something actually worthwhile to the society.
 
-* You pay nothing with your data as none whatsoever is collected. Instead you pay
+You pay nothing with your data as none whatsoever is collected. Instead you pay
     * the required hardware from vendors of your own choosing
     * the electricity bill for keeping the endpoint powered on when you want to be reachable
     * the bill for your broadband connection
