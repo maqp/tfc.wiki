@@ -243,7 +243,7 @@ Advanced users should increase the amount of RAM and the number of available thr
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/31_tfc_source_terminal_location.png)
 [Launching TFC VM's terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/31_tfc_source_terminal_location.png)
 
-6.2. [Copy and paste](https://www.qubes-os.org/doc/copy-paste/) the correct one-liner (below) from the Tor Browser window into the Terminal of the correct VM, and press <kbd>Enter</kbd> to start the installation.
+6.2. [Copy and paste](https://www.qubes-os.org/doc/copy-paste/) the correct one-liner (below) from the Tor Browser window into the Terminal of the correct VM.
 
 * TFC-Source
 
@@ -262,7 +262,7 @@ Advanced users should increase the amount of RAM and the number of available thr
 [Installer one-liners copied to TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/36_copied_tfc_installation_commands.png)
 
 
-The rest of the installation is fully automatic and the installer will notify the user when the installation completes. The user can then close the installer by hitting any key when the VM is focused.
+It's important to double-check that the correct command was copied into each terminal. Once they have verified this, the user can press <kbd>Enter</kbd> in each terminal to start the installation. The rest of the installation is fully automatic and the installer will notify  the user when the installation completes. The user can then close the installer by hitting any key when the VM is focused.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/43_completed_tfc_vm_installations.png)
 [Completed TFC installers](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/43_completed_tfc_vm_installations.png)
