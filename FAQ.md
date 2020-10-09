@@ -19,21 +19,23 @@ TFC is a step back in usability and not a guaranteed solution, but its security 
 
 There is no business model. TFC is FOSS+FHD for freedom. Here's the deal:
 
-* We pay 
-    * for development out of our own pocket
-    * no overhead costs for development as 
-        * GitHub hosts the code 
-        * The CI environments etc. are free for non-commercial use
-    * no rent on infrastructure as there is none (Tor Project manages the HSDirs etc.)
+We pay 
+  * for development out of our own pocket
+  * no rent on infrastructure as there is none (Tor Project manages the HSDirs etc.)
+  * no overhead costs for development as 
+    * GitHub hosts the code 
+    * The CI environments etc. are free for non-commercial use
 
 In return we get the feeling of contributing something actually worthwhile to the society.
 
-* You pay nothing with your data as none whatsoever is collected. Instead you pay
-    * the required hardware from vendors of your own choosing
-    * the electricity bill for keeping the endpoint powered on when you want to be reachable
-    * the bill for your broadband connection
-    * with your time to learn how to use the system securely by reading the documentation
-    * hopefully with a [donatation to the Tor project](https://donate.torproject.org/). This benefits everyone, including all TFC users as well as other great projects like Tor Browser, OnionShare, Cwtch, Briar, and SecureDrop.
+---
+
+You pay nothing with your data as none whatsoever is collected. Instead you pay
+  * the required hardware from vendors of your own choosing
+  * the electricity bill for keeping the endpoint powered on when you want to be reachable
+  * the bill for your broadband connection
+  * with your time to learn how to use the system securely by reading the documentation
+  * hopefully with a [donatation to the Tor project](https://donate.torproject.org/). This benefits everyone, including all TFC users as well as other great projects like Tor Browser, OnionShare, Cwtch, Briar, and SecureDrop.
 
 In return, you get the most secure messaging system out there.
 
@@ -56,6 +58,12 @@ Each release of TFC involves secure signing of the installer (that pins the hash
 
 That being said, if the requirements badge shows that the libraries are insecure...
 
-![](https://requires.io/static/3.15/badges/flat/insecure.svg)
+![](https://i.imgur.com/UvawlXE.png)
 
 ...that's when you should not install TFC, but wait until the dependencies are updated. Would such an event occur, the updated requirements file would be released within hours, or at most, days.
+
+### Can TFC endpoint be used as an endpoint secure server from which data can be automatically requested?
+
+Unfortunately, no. Making a usable `endpoint secure chat system` is comparable to putting the man on the moon. Making an `endpoint secure server system` is comparable to putting the man on the sun. Securing chats alone is a big goal and just because there are limitations doesn't mean there isn't huge value in doing what can be done -- protecting our communication. 
+
+See [this](https://github.com/maqp/tfc/issues/12) issue for detailed dissection of the problem.
