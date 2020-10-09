@@ -1,16 +1,16 @@
 ## Installation process overview
 
-When obtaining software online, there is usually a long and complicated PGP verification process where the user needs to import keys, verify key fingerprints, download the software and its detached signature, verify the software with the signature, and then install the software if everything was okay.
+When obtaining software online, there is usually a long and complicated PGP verification process where you need to import keys, verify key fingerprints, download the software and its detached signature, verify the software with the signature, and then install the software if everything was okay.
 
-TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above. It does everything except one thing: The signature verification key's SHA-256 fingerprint `0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a` used in the one-liner must be compared with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is the root of trust for the entire project.
+TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above for you. It does everything except one thing: You must compare the signature verification key's SHA-256 fingerprint `0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a` used in the one-liner with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is the root of trust for the entire project.
 
-If the user does not have a way to verify the fingerprint, they should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning they will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `Apr 25, 2021`. Users are also protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
+If you don't not have a way to verify the fingerprint, you should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning you will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `Apr 25, 2021`. Your connection will also be protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
 
 For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
 
 ## 0. Preparation of hardware
 
-Before the user installs TFC on Source/Destination Computer, they must make sure both have been stripped from all devices that malware might use to covertly leak data:
+Before installing TFC on Source/Destination Computer, you must make sure both have been stripped from all devices that malware might use to covertly leak data:
 
 * 3G/LTE/WIFI/Bluetooth/NFC interfaces and antennas
 * speakers (including the one on the motherboard)
@@ -35,7 +35,7 @@ If you're installing TFC on Debian, make sure the user has sudo privileges.
     # usermod -aG sudo <username>
     # reboot
 
-After reboot, the user should be able to sudo. You can test this by running e.g.
+After reboot, the you should be able to sudo. You can test this by running e.g.
 
     $ sudo echo test
 
@@ -71,49 +71,49 @@ This prevents the installer from failing due to background update process with t
 <details>
   <summary><b>Hardware-isolated configuration</b> </summary>
 
-The `hardware-isolated configuration` should be selected when the communication must stay secure even if an organized crime group or nation state actor tried to remotely hack the devices of the user to steal the keys and messages from the endpoints. See full threat model [here](https://github.com/maqp/tfc/wiki/Threat-model#hardware-isolated-configuration).
+You should select the `hardware-isolated configuration` when the communication must stay secure even if an organized crime group or nation state actor tried to remotely hack your devices to steal the keys and messages from the endpoints. See full threat model [here](https://github.com/maqp/tfc/wiki/Threat-model#hardware-isolated-configuration).
 
 ### 3. Execute following one-liner in the terminal:
 
-* Source/Destination Computer (Debian 10 / PureOS 9 / *buntu 20.04 / Mint 20 / LMDE 4)
+* Source/Destination Computer (Debian 10.6 / PureOS 9.0 / *buntu 20.04 / Mint 20 / LMDE 4)
 
       c='tcb'; f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-* Networked Computer (Debian 10 / PureOS 9 / *buntu 20.04 / Mint 20 / LMDE 4)
+* Networked Computer (Debian 10.6 / PureOS 9.0 / *buntu 20.04 / Mint 20 / LMDE 4)
 
       c='relay'; f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-* Networked Computer (Tails 4.0)
+* Networked Computer (Tails 4.11)
 
       c='tails'; f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'; p='pubkey.asc'; i='install.sh'; s=$i.asc; cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-The installer is fully automatic. For TCB (Source and Destination Computer) configurations, once everything has been downloaded from the network, the installer will turn down the network interfaces of the system. TFC will notify the user about this and wait for the user to hit a key before continuing. The user can confirm their network connection goes down from the GNOME menu, where the network interface message `Wired Connected` disappears. To guarantee the system stays offline, the user should disconnect the Ethernet cable permanently at this point. Other installation configurations do not show this behavior as they are not supposed to be disconnected from the network.
+The installer is fully automatic. For TCB (Source and Destination Computer) configurations, once everything has been downloaded from the network, the installer will turn down the network interfaces of the system. TFC will notify you about this and wait for you to hit a key before continuing. You can confirm the network connection goes down from the GNOME menu, where the network interface message `Wired Connected` disappears. To guarantee the system stays offline, you should disconnect the Ethernet cable permanently at this point. Other installation configurations do not show this behavior as they are not supposed to be disconnected from the network.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/0.png)<br>
 [Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/0.png)
 
 ----
 
-For TCB and Relay configurations, the installer will prompt the user to insert the USB-to-serial/TTL adapter if they intend to use such for the computer. If the interface is not plugged at this point, serial permissions can not be set for the session, and the user must restart their computer before they can use their serial port. Note that in the case of Tails configuration, the user is already in the dialout group, thus no restart is required.
+For TCB and Relay configurations, the installer will prompt you to insert the USB-to-serial/TTL adapter if you intend to use such for the computer. If the interface is not plugged at this point, serial permissions can not be set for the session, and you must restart your computer before TFC can use the serial port. Note that in the case of Tails configuration, the user `amnesia` is already in the dialout group, thus no restart is required.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)<br>
 [Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)
 
 ---
 
-The installer will notify the user when the installation completes. The user can then close the installer by hitting any key.
+The installer will notify you when the installation completes. You can then close the installer by hitting any key.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)<br>
 [Message about completed installation](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)
 
 ### 4. Launch Transmitter / Receiver / Relay Program
 
-In the case of TCB configurations, TFC is launched from the `TFC-Transmitter` and `TFC-Receiver` launcher which is found in the OS specific app search system, or under the `Internet`, `Messaging`, or `Security` submenu of the OS's Applications menu.
+In the case of TCB configurations, TFC is launched from the `TFC-Transmitter` and `TFC-Receiver` launcher which you can find in the OS specific app search system, or under the `Internet`, `Messaging`, or `Security` submenu of the OS's Applications menu.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launchers_tcb.png)<br>
 [Transmitter and Receiver Program launchers](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launchers_tcb.png)
 
-The launcher for Relay Program for Networked Computer is found the same way.
+You can find the launcher for Relay Program for Networked Computer the same way.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launcher_relay.png)<br>
 [Relay Program launcher](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launcher_relay.png)
@@ -129,7 +129,7 @@ Running TFC on [Qubes](https://www.qubes-os.org/) allows [Xen hypervisor](https:
 The `Qubes-isolated configuration` adds **some** protection against remote key/plaintext compromise. It is not (and will never be) as secure as the `hardware-isolated configuration`: 
 * If the Networked VM running the Relay Program and the hypervisor are compromised with a chain of exploits where one allows VM escape, the endpoint security of the entire host OS will fail catastrophically.
 * If the Networked VM is compromised and the attacker manages to compromise the Destination VM through the qrexec's vchan channel, the attacker can then exfiltrate keys and plaintexts [via Xen's shared memory](https://github.com/QubesOS/qubes-issues/issues/6102#issuecomment-704593163
-), or establish a slow, control flow based covert channel, where e.g. the RPC buffer's "full" status is used to signal whether a bit in some sensitive key is one or zero.
+), or they can establish a slow, control flow based covert channel, where e.g. the RPC buffer's "full" status is used to signal whether a bit in some sensitive key is one or zero.
 * Furthermore, there are numerous bugs in CPUs that allow VMs to [access sensitive data of another VM via CPU cache](https://github.com/QubesOS/qubes-issues/issues/6102#issuecomment-704593163
 ).
 
@@ -165,14 +165,14 @@ This can be done by opening the `Qube Manager` by navigating to `Applications me
 
 ### 4. Create TFC VMs
 
-The VMs can be created by clicking on the `Applications` button (Qubes OS logo on the top-left corner of the screen), and by clicking the `Create Qubes VM` from the drop-down menu. 
+You can create the VMs by clicking on the `Applications` button (Qubes OS logo on the top-left corner of the screen), and by clicking the `Create Qubes VM` from the appearing drop-down menu. 
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/23_create_qubes_vm_location.png)
 [Creating new Qubes VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/23_create_qubes_vm_location.png)
 
 Create following VMs for TFC.
 
-#### WARNING: The VM names are hard-coded into TFC. Use the same names for your TFC VMs.
+#### WARNING: The VM names are hard-coded into TFC. Use the exact same names for your TFC VMs.
 
 <details>
   <summary><b>Standalone Source Computer VM</b> </summary>
@@ -220,7 +220,7 @@ Create following VMs for TFC.
 
 </details>
 
-Advanced users should increase the amount of RAM and the number of available threads (`VCPUs no.`) for the Source and Destination VMs to allocate more resources for the Argon2 key derivation.
+If you're an advanced user, you should increase the amount of RAM and the number of available threads (`VCPUs no.`) for the Source and Destination VMs to allocate more resources for the Argon2 key derivation.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/28_qube_memory_parameters.png)
 [VM Memory/CPU settings](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/28_qube_memory_parameters.png)
@@ -262,7 +262,7 @@ Advanced users should increase the amount of RAM and the number of available thr
 [Installer one-liners copied to TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/36_copied_tfc_installation_commands.png)
 
 
-It's important to double-check that the correct command was copied into each terminal. Once they have verified this, the user can press <kbd>Enter</kbd> in each terminal to start the installation. The rest of the installation is fully automatic and the installer will notify  the user when the installation completes. The user can then close the installer by hitting any key when the VM is focused.
+Make sure to double-check that you copied the correct command into each terminal. Once you've verified the command, you can press <kbd>Enter</kbd> in each terminal to start the installation for that VM. The rest of the installation is fully automatic and the installer will notify you when the installation completes. You can then close the installer by focusing the VM and hitting any key.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/43_completed_tfc_vm_installations.png)
 [Completed TFC installers](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/43_completed_tfc_vm_installations.png)
@@ -313,12 +313,12 @@ Remember to repeat this for the `TFC-Destination` VM!
 
 
 ### 10. Launch TFC
-TFC can now by launched from the dedicated launcher under each TFC VM in the Qubes' `Applications` menu.
+You can now launch TFC from the dedicated launcher under each TFC VM in the Qubes' `Applications` menu.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/54_tfc_launcher_gui.png)
 [TFC's VM specific launcher](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/54_tfc_launcher_gui.png)
 
-TFC can alternatively be launched by entering
+You can also launch TFC by entering
 
 * `tfc-transmitter` into the `TFC-Source` VM's terminal
 * `tfc-receiver`    into the `TFC-Destination` VM's terminal
@@ -362,23 +362,23 @@ The `local testing configuration` is an easy way to emulate a complete TFC syste
 
 **Warning! The local testing configuration does not provide endpoint security.**
 
-If however, the threat model does not include a scenario where someone is going to try to remotely hack the user, the `local testing configuration` still offers superior protection against adversaries in the network who would try to observe content and/or metadata of users' communication. The `local testing configuration` is thus an alternative to normal end-to-end encrypted apps like Signal (that does not anonymize the user with Tor by default), and Ricochet (that uses older generation Onion Services) under similar threat model.
+If however, the threat model does not include a scenario where someone is going to try to remotely hack your endpoint, the `local testing configuration` still offers superior protection against adversaries in the network who would try to observe content and/or metadata of users' communication. The `local testing configuration` is thus an alternative to normal end-to-end encrypted apps like Signal (that does not anonymize the user with Tor by default), and Ricochet (that uses older generation Onion Services) under similar threat model.
 
 
 ### 3. Execute the following one-liner in the terminal:
 
-* `Local testing configuration` (Debian 10 / PureOS 9 / *buntu 20.04 / Mint 20 / LMDE 4)
+* `Local testing configuration` (Debian 10.6 / PureOS 9-0 / *buntu 20.04 / Mint 20 / LMDE 4)
 
       c='local'; f='0c39909b1a7d5213603764da832265d6932314ecdb12e32906cfcb976a00eb7a'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-The installer is fully automatic and will notify the user when the installation completes. The user can then close the installer by hitting any key.
+The installer is fully automatic and will notify you when the installation completes. You can then close the installer by hitting any key.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)<br>
 [Message about completed installation](https://www.cs.helsinki.fi/u/oottela/wiki/installation/2.png)
 
 ### 4. Launch the Local testing configuration
 
-The `local testing configuration` is launched with the `TFC-Local-Testing` launcher which is found in the OS specific app search system, or under the `Internet`, `Messaging`, or `Security` submenu of the OS's Applications menu.
+You can launch the `local testing configuration` with the `TFC-Local-Testing` launcher which you can find in the OS specific app search system, or under the `Internet`, `Messaging`, or `Security` submenu of the OS's Applications menu.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launcher_local_test.png)<br>
 [Local Testing configuration launcher](https://www.cs.helsinki.fi/u/oottela/wiki/installation/launcher_local_test.png)
@@ -386,7 +386,7 @@ The `local testing configuration` is launched with the `TFC-Local-Testing` launc
 
 ### Local testing launcher layouts
 
-Right-clicking the local testing launcher allows selection of different local testing layouts:
+By right-clicking the local testing launcher, you can select different local testing layouts:
  
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)<br>
 [Right-clicking the launcher allows layout selection](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/1_1.png)
@@ -405,7 +405,7 @@ The default local testing layout runs the three main programs that normally run 
 
 #### Data diode simulator layout
 
-The `TFC-Local-Test-DD-LR` and `TFC-Local-Test-DD-RL` layouts run like the default layout, with the exception two additional programs called `data diode simulators` are launched. These two programs simulate and visualize data transmission through the data diode from the Source Computer to the Networked Computer, and from the Networked Computer to the Destination Computer. The tiling terminal emulator places the data diode simulators between Transmitter and Relay Program, and between Relay and Receiver Program. It automatically orients the direction of data diode simulator's Tx and Rx end depending on whether the user chooses the `LR` or `RL` configuration. The data diode simulators do not provide any of the endpoint security guarantees the hardware data diodes do.
+The `TFC-Local-Test-DD-LR` and `TFC-Local-Test-DD-RL` layouts run like the default layout, with the exception two additional programs called `data diode simulators` are launched. These two programs simulate and visualize data transmission through the data diode from the Source Computer to the Networked Computer, and from the Networked Computer to the Destination Computer. The tiling terminal emulator places the data diode simulators between Transmitter and Relay Program, and between Relay and Receiver Program. It automatically orients the direction of data diode simulator's Tx and Rx end depending on whether the user chooses the `LR` or `RL` configuration. Please note that the data diode simulators do not provide any of the endpoint security guarantees the hardware data diodes do.
 
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_1.png)<br>
 [Layout for local testing with data diode simulators](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/launch/3_1.png)
