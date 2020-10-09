@@ -274,8 +274,12 @@ Copy the two following commands into dom0's terminal. These allow the VMs to tal
     echo "TFC-Source TFC-Networker allow" > /etc/qubes-rpc/policy/tfc.SourceNetworker
     echo "TFC-Networker TFC-Destination allow" > /etc/qubes-rpc/policy/tfc.NetworkerDestination
 
+![](https://i.imgur.com/4dVMgAY.png)<br>
+[Adding the dom0-side qrexec policy](https://i.imgur.com/4dVMgAY.png)
+
 ### 8. Disable network from Source and Destination VM
 
+WARNING! Do not proceed to this step until installation has completed on `TFC-Source` and `TFC-Destination` VMs.
 Repeat following steps for both `TFC-Source` and `TFC-Destination` VMs:
 
 1. In the `Qube Manager`, right-click the VM name and select `Kill qube`, and click `Yes` in the confirmation dialogue
@@ -283,6 +287,9 @@ Repeat following steps for both `TFC-Source` and `TFC-Destination` VMs:
 3. In the `Qube Settings` panel, stay on the `Basic` tab and click the `Networking` drop-down menu.
 4. Select `(none)` in the drop-down menu
 5. Click `OK` in the bottom right corner.
+
+![](https://i.imgur.com/IDZ2Xb9.png)
+[VM settings with disabled networking](https://i.imgur.com/IDZ2Xb9.png)
 
 Remember to repeat this for the `TFC-Destination` VM!
 
