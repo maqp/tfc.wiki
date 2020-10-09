@@ -268,7 +268,7 @@ Repeat following steps for both `TFC-Source` and `TFC-Destination` VMs:
 4. Select `(none)` in the drop-down menu
 5. Click `OK` in the bottom right corner.
 
-Remember to repeat this for `TFC-Destination`!
+Remember to repeat this for the `TFC-Destination` VM!
 
 ### 9. Setup TFC Launchers
 
