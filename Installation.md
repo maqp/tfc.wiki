@@ -124,11 +124,27 @@ The launcher for Relay Program for Networked Computer is found the same way.
 <details>
   <summary><b>Qubes-isolated configuration</b> </summary>
 
-Running TFC on [Qubes](https://www.qubes-os.org/) allows [Xen hypervisor](https://xenproject.org/) based isolation for the TCBs. In `Qubes-isolated configuration`, each TFC program runs on a dedicated Debian 10 virtual machine (VM) called a Qube. The isolation from network and unidirectionality of UDP transmissions between the VMs are enforced with strict [iptables firewall](https://www.qubes-os.org/doc/firewall/) rules. In addition to Source, Destination, and Networker VMs' firewall rules, TFC uses Qubes' `sys-firewall` VM to enforce unidirectional forwarding between the VMs and to block other network connections to/from these VMs.
+Running TFC on [Qubes](https://www.qubes-os.org/) allows [Xen hypervisor](https://xenproject.org/) based isolation for the TCBs. In `Qubes-isolated configuration`, each TFC program runs on a dedicated Debian 10 virtual machine (VM) called a Qube. The Source and Destination VMs are isolated from the network by the hypervisor, and inter-VM data transfers are handled with [qrexec](https://www.qubes-os.org/doc/qrexec/) RPC calls.
 
-The `Qubes-isolated configuration` adds **some** protection against remote key/plaintext compromise. It is not (and will never be) as secure as the `hardware-isolated configuration`: If the Networked VM running the Relay Program and the hypervisor are compromised with a chain of exploits where one allows VM escape, the endpoint security Qubes provides will fail catastrophically. However, architecture-wise, the `Qubes-isolated configuration` is still much, much more secure than e.g. the `local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as host or in a Qubes VM.
+The `Qubes-isolated configuration` adds **some** protection against remote key/plaintext compromise. It is not (and will never be) as secure as the `hardware-isolated configuration`: 
+* If the Networked VM running the Relay Program and the hypervisor are compromised with a chain of exploits where one allows VM escape, the endpoint security of the entire host OS will fail catastrophically.
+* If the Networked VM is compromised and the attacker manages to compromise the Destination VM through the qrexec's vchan channel, the attacker can then exfiltrate keys and plaintexts [via Xen's shared memory](https://github.com/QubesOS/qubes-issues/issues/6102#issuecomment-704593163
+), or establish a slow, control flow based covert channel, where e.g. the RPC buffer's "full" status is used to signal whether a bit in some sensitive key is one or zero.
+* Furthermore, there are numerous bugs in CPUs that allow VMs to [access sensitive data of another VM via CPU cache](https://github.com/QubesOS/qubes-issues/issues/6102#issuecomment-704593163
+).
 
-The `Qubes-isolated configuration` should thus be used when the adversary is assumed to be in possession of some exploits, but not in possession of rare Xen VM escape exploits and the know-how on how to chain the two. 
+That being said, architecture-wise, the `Qubes-isolated configuration` is still much, much more secure than e.g. the 
+`local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as
+host or as a Qubes guest VM. An attacker can compromise a networked OS via many paths, and if keys and plaintexts 
+reside in that system, they are trivial to exfiltrate. In contrast, TFC's `Qubes-isolated configuration` has extremely
+small attack surface, as compromise of Destination VM requires compromising the qrexec framework, or TFC's RPC service:
+
+* Xen / qrexec is much easier to secure than an entire OS, and only [60 Xen vulnerabilities](https://www.qubes-os.org/security/xsa/) over the past ~9 years have affected Qubes. 
+* The TFC's RPC service merely caches the incoming ciphertexts into files. Furthermore, the stored data is always
+  encoded in Base85 which adds to the execution prevention that's already provided by the guest OS's access control 
+  lists.
+
+The `Qubes-isolated configuration` should thus be used when the adversary is assumed to be in possession of some exploits, but not in possession of rare Xen exploits.
 
 To get started, [download](https://www.qubes-os.org/downloads/#qubes-release-4-0-3) the Qubes OS 4.0.3 ISO file, [authenticate](https://www.qubes-os.org/security/verifying-signatures/) it, and [install](https://www.qubes-os.org/doc/installation-guide/) Qubes on your computer. 
 
