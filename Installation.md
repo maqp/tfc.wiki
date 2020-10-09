@@ -262,7 +262,7 @@ Copy the two following commands into dom0's terminal. These allow the VMs to tal
 
 Repeat following steps for both `TFC-Source` and `TFC-Destination` VMs:
 
-1. In the `Qube Manager`, right-click the VM name and select `Kill qube`, and click `Yes` in the confirmation Dialogue
+1. In the `Qube Manager`, right-click the VM name and select `Kill qube`, and click `Yes` in the confirmation dialogue
 2. Right-click the VM name and select `Qube Settings`
 3. In the `Qube Settings` panel, stay on the `Basic` tab and click the `Networking` drop-down menu.
 4. Select `(none)` in the drop-down menu
