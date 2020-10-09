@@ -1,8 +1,12 @@
 # Understanding security
 
-Security is a process, not a product. It is also about economics. Briefly explained, each attacker has a set of capabilities, privileges, and a certain amount of budget, time and motivation. Given enough of these resources, the security of any process will fail; The goal when securing a system is to add layers of security that make attacks too expensive. Nation-state actors have massive budgets, and no single system can be made secure enough against targeted attacks. However, if widely deployed, systems that cannot be compromised with automated attacks, increase the attacker's cost linearly and thus force the attacker to pick targets. Such systems are the only way to make mass surveillance infeasibly expensive.
+Security is a process, not a product. It is also about economics. Briefly explained, each attacker has a set of capabilities, privileges, and a certain amount of budget, time and motivation. Given enough of these resources, the security of any process will fail; The goal when securing a system is to add layers of security that make attacks too expensive. 
 
-The primary goal of TFC is to provide secure communications under the emerging threat of automated remote exploitation. The scalability of these attacks is enabled by the fact [zero-day exploit deployment cost is negligible compared to the sunk cost of its development](https://media.ccc.de/v/33c3-8136-stopping_law_enforcement_hacking#t=1440). As the security layers of TFC are not perfect and vary depending on the configuration used, the benefits and limitations of the layers need to be explained. This article attempts to explain the full threat model TFC is designed against so that you (the user) can make an informed decision on whether a configuration and the processes around it are secure enough for your needs.
+Nation-state actors have massive budgets, and no single system can be made secure enough against targeted attacks. However, if widely deployed, systems that cannot be compromised with automated attacks, increase the attacker's cost linearly and thus force the attacker to pick targets. Such systems are the only way to make mass surveillance infeasibly expensive.
+
+The primary goal of TFC is to provide secure communications under the emerging threat of automated remote exploitation. The scalability of these attacks is enabled by the fact [zero-day exploit deployment cost is negligible compared to the sunk cost of its development](https://media.ccc.de/v/33c3-8136-stopping_law_enforcement_hacking#t=1440). 
+
+As the security layers of TFC are not perfect and vary depending on the configuration used, the benefits and limitations of the layers need to be explained. This article attempts to explain the full threat model TFC is designed against so that you (the user) can make an informed decision on whether a configuration and the processes around it are secure enough for your needs.
 
 # TFC configurations
 
@@ -14,9 +18,9 @@ TFC runs in three distinct configurations that offer varying levels of endpoint 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/threat_model/tfc-configurations_small.png)
 [TFC configurations (even larger image)](https://www.cs.helsinki.fi/u/oottela/wiki/threat_model/tfc-configurations.png)
 
-While the configurations are inter-compatible in use, the user and their peers **must all** select the configuration they consider secure enough for their needs.
+While the configurations are inter-compatible in use, the user and their peers **must all** collectively select the configuration they consider secure enough for their needs.
 
-**Note:** Majority of the screenshots of TFC are taken from the `local testing configuration`, as it's the easiest way to take screenshots that capture the state of all three programs at the same time. This does **not** mean users should run TFC in the `local testing configuration`!
+**Note:** Majority of the screenshots of TFC are taken from the `local testing configuration`, as it's the easiest way to take screenshots that capture the state of all three programs of one endpoint at the same time. This does **not** mean users should run TFC in the `local testing configuration`!
 
 ## Hardware-isolated configuration
 
@@ -53,7 +57,7 @@ The `hardware-isolated configuration` should be selected when the communication 
 </details>
 
 <details>
-  <summary><b>Context-aware content manipulation<b></summary>
+  <summary><b>Context-aware content manipulation</b></summary>
 
   Since there is no way for attacker to exfiltrate plaintexts, it's extremely difficult change the content of messages in a way that takes into account the context (what is being discussed at that moment).
 </details>
@@ -162,34 +166,59 @@ If hardware such as computers/optocouplers user has bought is pre-compromised to
   It is a truism TFC is not able to maintain connection in a situation where the ISP / nation state turns off access to the Internet or if they're successful in censoring the Tor network.
 </details>
 
-* [Traffic confirmation attacks](https://blog.torproject.org/one-cell-enough-break-tors-anonymity)
+<details>
+  <summary><b>Traffic confirmation attacks</b></summary>
+
+To quote Roger Dingledine, the director of Tor Project:
+
+>The way we generally explain it is that Tor tries to protect against traffic analysis, where an attacker tries to learn whom to investigate, but Tor can't protect against traffic confirmation (also known as end-to-end correlation), where an attacker tries to confirm a hypothesis by monitoring the right locations in the network and then doing the math. [Source](https://blog.torproject.org/one-cell-enough-break-tors-anonymity)
+  
+</details>
+
 
 ## Qubes-isolated configuration
 
-Running TFC on [Qubes](https://www.qubes-os.org/) allows [Xen hypervisor](https://xenproject.org/) based isolation for the TCBs. In `Qubes-isolated configuration`, each TFC program runs on a dedicated Debian 10 virtual machine (VM) called a Qube. The isolation from network and unidirectionality of UDP transmissions between the VMs are enforced with strict [iptables firewall](https://www.qubes-os.org/doc/firewall/) rules. In addition to Source, Destination, and Networker VMs' firewall rules, TFC uses Qubes' `sys-firewall` VM to enforce unidirectional forwarding between the VMs and to block other network connections to/from these VMs.
+Running TFC on [Qubes](https://www.qubes-os.org/) allows [Xen hypervisor](https://xenproject.org/) based isolation for the TCBs. In `Qubes-isolated configuration`, each TFC program runs on a dedicated Debian 10 virtual machine (VM) called a Qube. The Source and Destination VMs are isolated from the network by the hypervisor, and inter-VM data transfers are handled with [qrexec](https://www.qubes-os.org/doc/qrexec/) RPC calls.
 
-The `Qubes-isolated configuration` adds **some** protection against remote key/plaintext compromise. It is not (and will never be) as secure as the `hardware-isolated configuration`: If the Networked VM running the Relay Program and the hypervisor are compromised with a chain of exploits where one allows VM escape, the endpoint security Qubes provides will fail catastrophically. However, architecture-wise, the `Qubes-isolated configuration` is still much, much more secure than e.g. the `local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as host or in a Qubes VM.
+The `Qubes-isolated configuration` adds **some** protection against remote key/plaintext compromise. It is not (and will never be) as secure as the `hardware-isolated configuration`: 
+* If the Networked VM running the Relay Program and the hypervisor are compromised with a chain of exploits where one allows VM escape, the endpoint security of the entire host OS will fail catastrophically.
+* If the Networked VM is compromised and the attacker manages to compromise the Destination VM through the qrexec's vchan channel, the attacker can then exfiltrate keys and plaintexts [via Xen's shared memory](https://github.com/QubesOS/qubes-issues/issues/6102#issuecomment-704593163
+), or establish a slow, control flow based covert channel, where e.g. the RPC buffer's "full" status is used to signal whether a bit in some sensitive key is one or zero.
+* Furthermore, there are numerous bugs in CPUs that allow VMs to [access sensitive data of another VM via CPU cache](https://github.com/QubesOS/qubes-issues/issues/6102#issuecomment-704593163
+).
 
-The `Qubes-isolated configuration` should thus be used when the adversary is assumed to be in possession of some exploits, but not in possession of rare Xen VM escape exploits and the know-how on how to chain the two. 
+That being said, architecture-wise, the `Qubes-isolated configuration` is still much, much more secure than e.g. the 
+`local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as
+host or as a Qubes guest VM. An attacker can compromise a networked OS via many paths, and if keys and plaintexts 
+reside in that system, they are trivial to exfiltrate. In contrast, TFC's `Qubes-isolated configuration` has extremely
+small attack surface, as compromise of Destination VM requires compromising the qrexec framework, or TFC's RPC service:
 
-### Assuming no VM escape, protects from
+* Xen / qrexec is much easier to secure than an entire OS, and only [60 Xen vulnerabilities](https://www.qubes-os.org/security/xsa/) over the past ~9 years have affected Qubes. 
+* The TFC's RPC service merely caches the incoming ciphertexts into files. Furthermore, the stored data is always
+  encoded in Base85 which adds to the execution prevention that's already provided by the guest OS's access control 
+  lists.
+
+The `Qubes-isolated configuration` should thus be used when the adversary is assumed to be in possession of some exploits, but not in possession of rare Xen exploits. 
+
+### Assuming no VM escape or propagation to Destination VM, protects from
 * Passive eavesdropping
 * Compromise of server-side logs
 * MITM attacks against end-to-end encryption
-* Computer Network Exploitation (CNE) of VM after setup
+* Computer Network Exploitation (CNE) of Networker VM after setup
 * Context-aware content manipulation
 
 ### Does not protect from
 
-<details>
-  <summary><b>Malware/CNE that utilizes a VM escape exploit</b></summary>
-
-  Malware and exploits that manage to bypass the Xen hypervisor have access to everything running in lower privilege level. This includes every VM in which TFC programs run. This attack is called VM escape, and it completely invalidates the endpoint security with Qubes. It is however also the case Xen is easier to secure than the entire OS, and only [60 Xen vulnerabilities](https://www.qubes-os.org/security/xsa/) over the past ~9 years have affected Qubes. 
-</details>
-
 * Key/plaintext exfiltration with malware installed remotely before/during setup
-* Remote compromise of Destination Computer
-* Key/plaintext exfiltration over any covert channel the user has not addressed
+* Malware/CNE that utilizes a VM escape exploit
+* Malware/CNE that breaks into Networker and Destination VM and that exfiltrates keys through 
+    * CPU cache
+    * Xen shared memory
+    * control flow based covert channel  
+* Remote compromise of Destination VM that results in
+    * existential forgeries
+    * loss of data 
+* Key/plaintext exfiltration over any other covert channel the user has not addressed
 * Covert channel based on user interaction
 * Close proximity surveillance and house intrusion
 * Interdiction of hardware
@@ -217,8 +246,8 @@ If however, the threat model does not include a scenario where someone is going 
 
 ### Does not protect from
 
-* Key/plaintext exfiltration with Malware or via Computer Network Exploitation (CNE) of the OS
-* Existential forgeries with Malware or via Computer Network Exploitation (CNE) of the OS
+* Key/plaintext exfiltration with Malware or via Computer Network Exploitation (CNE) of the host OS
+* Existential forgeries and/or data loss with Malware or via Computer Network Exploitation (CNE) of the host OS
 * Key/plaintext exfiltration over any covert channel the user has not addressed
 * Covert channel based on user interaction
 * Close proximity surveillance and house intrusion

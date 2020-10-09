@@ -1,3 +1,37 @@
+# TFC 1.20.10 Update Log
+
+#### Dependencies
+
+* Updated
+    - cffi to 1.14.3
+    - cryptography to 3.1.1
+    - importlib-metadata to 2.0.0
+    - setuptools to 50.3.0
+    - urllib3 to 1.25.10
+    - virtualenv to 20.0.33
+    - zipp to 3.3.0
+    
+
+#### Security
+
+* Switched inter-VM communication of TFC Qubes endpoint from UDP packets via sys-firewall 
+  to Qubes' qrexec RPC calls. This removes TCP/IP stack, which in turn makes the attack
+  surface much smaller and ensures better TCB isolation.
+
+
+#### Stability
+
+* Fixed improper exception throwing on Transmitter Program.
+
+
+#### Code quality
+
+* Small fixes here and there
+
+
+---
+
+
 # TFC 1.20.07 Update Log
 
 #### Dependencies
@@ -200,17 +234,18 @@
           (difflib.SequenceMatcher ratio >= 0.75), it will display diffs against that one. 
           
         * If the ratio is less than 0.75 or no accounts are available, Relay Program will now
-          open a GUI prompt to which the program asks the user to copy-paste the TFC account. 
+          open a GUI prompt into which the program asks the user to copy-paste the TFC account. 
           This prompt will only accept valid TFC accounts. Once provided, the Relay Program
-          will then display the diffs between the two.
+          will then display the diffs between the paste one and the one manually typed into
+          the Transmitter Program.
 
-      To protect from accidental input of KEK to the account prompt, the Transmitter Program only 
-      exports correct length mistyped accounts to the Relay Program for diff comparison. Trying to 
-      copy-paste a KEK into the account prompt will result in length error. Furthermore, even if 
-      the user decides to append arbitrary chars to the KEK to meet the length requirement, they 
-      will only be met with another error about the input not being lower case (the B58 encocded
-      format contains with very high probability at least one upper case char). So in order for 
-      the user to shoot themselves in the foot they would have to
+      To protect from accidental input of sensitive values (such as the local key encryption key (KEK))
+       to the account prompt, the Transmitter Program only exports correct length mistyped accounts to 
+       the Relay Program for diff comparison. Trying to copy-paste a KEK into the account prompt will 
+       result in length error. Furthermore, even if the user decides to append arbitrary chars to the 
+       KEK to meet the length requirement, they will only be met with another error about the input not 
+       being lower case (the B58 encocded format contains with very high probability at least one upper 
+       case char). So in order for the user to shoot themselves in the foot they would have to
         - Not understand the difference between account and KEK
         - Not take the hint from input field size
         - Copy the KEK to clipboard for pasting to wrong field (which is pointless considering 
@@ -218,10 +253,10 @@
         - Concatenate arbitrary data around the KEK
         - Change all upper case KEK chars to lower case
 
-     **Note**: Diff display messages only help with inputting public keys, thus local key 
-      decryption key import has no such feature. Luckily, the format is the most convenient 
-      with its three character segments and the key guide. Out of the three cases, this is 
-      -- by a significant margin -- where the least amount of typos happen. 
+     **Note**: Diff display messages only help with inputting TFC accounts and public keys, thus 
+     local key decryption key (same as KEK) import has no such feature. Luckily, the format of KEKs is 
+     the most convenient with its three character segments and the key guide. Out of the three cases, 
+     this is -- by a significant margin -- where the least amount of typos happen. 
 
 
 #### Code quality
@@ -260,8 +295,8 @@
 
 #### Usability
 
-* Initial master key derivation now displays parameters being tested and the key derivation time once it finishes. This
-  ensures the user is aware of what is going on while the process takes place.
+* Initial master key derivation now displays parameters being tested and the key derivation time once the parameter 
+testing round finishes. This ensures the user is aware of what is going on while the process is taking place.
 
 
 #### Code quality
@@ -300,7 +335,7 @@
 
 #### Security
 
-* Enabled `--no-deps` flag for PIP installation. This prevents any third party packages not explicitly allowed.
+* Enabled `--no-deps` flag for dependency installation via PIP. This prevents any third party packages not explicitly allowed.
 
 
 #### Confidentiality
@@ -395,7 +430,8 @@
 Tor requires accurate time information. If the system time has any offset (encountered at least with PureOS and Debian
 during testing), torsocks refuses to function properly and the TFC won't install.
 
-To protect users' privacy, TFC is installed over Tor. Speed of Tor varies, so sometimes some component can time-out, and TFC won't install in those cases. There is no better fix than to try running the installer again.
+To protect users' privacy, TFC is installed over Tor. Speed of Tor varies, so sometimes some component can time-out, and 
+TFC won't install in those cases. There is no better fix than to try running the installer again.
 
 
 ---
@@ -454,7 +490,7 @@ To protect users' privacy, TFC is installed over Tor. Speed of Tor varies, so so
   HWRNG is not trusted, in addition to `fast_pool`, the DRNG also seeds itself from the `input_pool` before considering 
   itself fully seeded.
 
-* Removed the `check_kernel_entropy` function as input_pool state does not reflect the ChaCha20 DRNG seed level or state.
+* Removed the `check_kernel_entropy` function as `input_pool` state does not reflect the ChaCha20 DRNG seed level or state.
 
 
 #### Code quality
@@ -679,7 +715,7 @@ dependencies for TCB configuration.
     - six         to 1.12.0
     - virtualenv  to 16.2.0
 
-* New dependencies (dependencies of dependencies are indented):
+* New dependencies (subdependencies of dependencies are indented):
 
     - Cryptography 2.5
         - Asn1crypto 0.24.0

@@ -119,21 +119,21 @@ When the window notification is enabled, and a message is received to another wi
 
 
 ### /psk
-Send command to Receiver Program that opens a file selection prompt that allows importing the PSK of contact for Receiver Program on the Destination Computer. 
+Sends a command to the Receiver Program that instructs it to open a file selection prompt. This prompt allows the user to select the PSK file from the contact's removable media, which is then imported.
 
-##### WARNING! The removable media containing the PSK must be connected to Destination Computer for the command. Accidentally conneting the PSK transmission media to Source Computer can break endpoint security!
+##### WARNING! The removable media containing the PSK must be connected to the user's Destination Computer. Accidentally connecting the PSK transmission media to Source Computer can completely break TFC's endpoint security!
 
 
 ### /reset
-Resets the screens of all three computers and erases the ephemeral message log for the active contact/group. This command does not remove logged messages. During traffic masking when this command is issued, the window of Relay Program is not reset, so as to keep hidden when TFC is being used.
+Resets the screens of all three computers and erases the ephemeral message log for the active contact/group. This command does not remove logged messages. During traffic masking when this command is issued, the window of Relay Program is not reset, so as not to reveal to an attacker on the Networked Computer when TFC is being used.
 
 
 ### /rm
-`/rm Alice` removes the contact with nick `Alice`.
+`/rm Alice` removes the contact with the nick `Alice`.
 
 
 ### /rmlogs
-`/rmlogs Alice` removes all logs associated with the contact currently associated with nick Alice.
+`/rmlogs Alice` removes all logs associated with the contact currently associated with the nick `Alice`.
 
 `/rmlogs <account>` removes all logs with the account, even if it is no longer a contact in TFC.
 
@@ -155,13 +155,13 @@ Displays list of windows for contacts and groups on Receiver Program that have u
 
 
 ### /verify
-Displays the public key fingerprints of the user and the contact on Transmitter Program and asks the user to verify them. This command only works if X448 was used to exchange keys (as opposed to PSKs).
+Displays the public key fingerprints of the user and the contact on Transmitter Program and asks the user to verify them. This command is only available if X448 was used to exchange keys (as opposed to PSKs).
 
 
 ### /whisper
 `/whisper Hi Bob` sends an "off-the-record*" message `Hi Bob` to the contact. The message will not be logged -- even if the recipient has enabled message logging for the contact -- unless the recipient has modified their Receiver Program: It does not protect the user from the recipient, only from third parties in cases where the recipient can be trusted.
 
-*Nothing to do with the OTR-protocol.
+*Nothing to do with the [OTR-protocol](https://otr.cypherpunks.ca/).
 
 
 ### /whois
@@ -216,7 +216,7 @@ When one or more existing members are removed from the group, the Transmitter Pr
 
 `/group rm myGroup` removes group `myGroup`.
 
-When a group is removed, the Transmitter Program of the user asks them if it should send a notification to existing group members about the user leaving the group. If a contact sends the user a message about leaving the group, they must themselves remove the contact from the group to prevent the contact from being able to secretly read messages the user sends to the group. Such "eavesdropping" cannot be prevented as the encryption key is the same as the one used to encrypt private messages to the contact who claimed to have left the group.
+When a group is removed, the Transmitter Program of the user asks them if it should send a notification to existing group members about the user leaving the group. If a contact sends the user a message about leaving the group, the user(s) must themselves remove the contact from the group to prevent the contact from being able to secretly read messages the user sends to the group. Such "eavesdropping" cannot be prevented as the encryption key is the same as the one used to encrypt private messages to the contact who claimed to have left the group.
 
 
 ## 13. Settings
@@ -228,14 +228,14 @@ Settings can be changed with
 
     /set <setting name> <setting value>
 
-Note that settings that affect serial interface require all TFC programs to be restarted. Make sure each program displays a notification that settings will take effect on restart. In the case serial settings are out of sync, the user should either edit each `$HOME/tfc/user_data/*_serial_settings.json` file with text editor, or delete the settings file on all computers to reset the serial interface settings. 
+Note that settings that affect serial interfaces require all TFC programs to be restarted. Make sure each program displays a notification that new serial settings will take effect on restart. If you find yourself in a situation where serial settings are out of sync, you can either edit each `$HOME/tfc/user_data/*_serial_settings.json` file with a text editor, or you can close all three TFC programs, and delete the `*_serial_settings.json` file on all three computers. This will reset the serial interface settings. 
 
 ## 14. Traffic masking
 
-Traffic masking is a special mode of operation for Transmitter Program that protects metadata about the type, quantity and schedule of communication at the inconvenience of having to lock a contact or group as recipient.
+Traffic masking is a special mode of operation for Transmitter Program that protects metadata about the type, quantity and schedule of communication at the inconvenience of having to lock to a single window (i.e. single contact or group) as the recipient.
 
-During traffic masking Transmitter Program will output a constant stream of noise data, and inject file/message packets when due. This prevents even an attacker who remotely compromises the Networked Computer from determining if and when, and how much communication takes place, as well as the type of communicated data.
+During traffic masking Transmitter Program will output a constant stream of noise data, into which it inserts file/message packets when due. This prevents even an attacker who remotely compromises the Networked Computer of user from determining if and when, and how much communication takes place, as well as the type (message/file) of communicated data.
 
-Traffic masking is enabled with the command `/set traffic_masking True`. This deselects the active window and requires the user to choose a contact or group for the duration of traffic masking. Traffic masking can be disabled again with the command `/set traffic_masking False` that immediately stops outputting the stream of noise messages. Issuing the latter command also deselects the contact.
+Traffic masking is enabled with the command `/set traffic_masking True`. This deselects the active window and requires the user to choose a contact or group for the duration of traffic masking. Once enabled, traffic masking mode can be disabled with the command `/set traffic_masking False` that immediately stops outputting the stream of noise messages. Issuing the latter command also deselects the contact.
 
-The transmitter Program will remember the traffic masking stetting status across restarts but not the active group for the traffic masking.
+The transmitter Program will remember the traffic masking setting status across restarts but not the active group for the traffic masking.

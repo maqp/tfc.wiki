@@ -106,7 +106,7 @@ Once Receiver Program has decrypted the PSK file, it will copy the keys to its k
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/7.png)
 [Enter confirmation code](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/7.png)
 
-This code is verifies the user has indeed imported the PSK, so Transmitter Program knows to remove the trailing `(No contact key)` label from the key exchange type (`PSK`) when viewing contact details with the `/names` command.
+This code verifies the user has indeed imported the PSK, so the Transmitter Program knows to remove the trailing `(No contact key)` label from the key exchange type (`PSK`), shown when the user views contact details with the `/names` command.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/8.png)
 [The warning about "missing contact key" has been removed](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/8.png)

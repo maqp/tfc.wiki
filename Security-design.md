@@ -1217,7 +1217,9 @@ Currently running the checker with `--strict --ignore-missing-imports` flags yie
 
 #### Unittests
 
-TFC uses Travis CI with unittest coverage report to improve stability and security of the software. Cryptographic functions and the TFC API are tested with official test vectors. The links to the official sources of test vectors are listed in the docstrings of related unittests. 
+TFC uses Travis CI with unittest coverage report to improve stability and security of the software. Cryptographic functions and the TFC API are 
+[tested](https://en.wikipedia.org/wiki/Authenticated_encryption)
+ with official test vectors. The links to the official sources of test vectors are listed in the docstrings of related unittests. 
 
 TFC's code has 100% coverage with 0 skips. The tests are however still a work in progress in terms of readability and meaningfulness. 
 
@@ -1242,7 +1244,9 @@ For error handling, TFC uses EAFP where race conditions are a significant issue 
 
 #### Pinned library hashes
 
-TFC's installer `install.sh` contains a list of pinned SHA512 hashes for TFC source files. These include the PIP `requirements*.txt` files that contain pinned SHA512 hashes for dependencies. The dependencies downloaded over APT are verified only with associated certificates. Exfiltration security of private keys of third parties are unfortunately unfixable by us, but TFC downloads APT dependencies first to minimize the attackers' reaction time for [MOTS](https://en.wikipedia.org/wiki/Man-on-the-side_attack) or MITM attacks.
+TFC's installer `install.sh` contains a list of pinned SHA512 hashes for TFC source files. These include the PIP `requirements*.txt` files that contain pinned SHA512* hashes for dependencies. The dependencies downloaded over APT are verified only with associated certificates. Exfiltration security of private keys of third parties are unfortunately unfixable by us, but TFC downloads APT dependencies first to minimize the attackers' reaction time for [MOTS](https://en.wikipedia.org/wiki/Man-on-the-side_attack) or MITM attacks.
+
+*Note: SHA512 is used over SHA256 only because it's faster due to its larger block size: every millisecond counts during the installation routine for Source Computer. 
 
 
 #### PGP signed installer and private key security
