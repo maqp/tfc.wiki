@@ -15,8 +15,8 @@ TFC runs in three distinct configurations that offer varying levels of endpoint 
 * Qubes-isolated configuration (high security)
 * Local testing configuration (low security)
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/threat_model/tfc-configurations_small.png)
-[TFC configurations (even larger image)](https://www.cs.helsinki.fi/u/oottela/wiki/threat_model/tfc-configurations.png)
+![](https://i.imgur.com/MeduSz4.png)
+[TFC configurations (even larger image)](https://i.imgur.com/4tGyUBU.jpg)
 
 While the configurations are inter-compatible in use, the user and their peers **must all** collectively select the configuration they consider secure enough for their needs.
 
