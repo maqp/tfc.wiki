@@ -269,7 +269,7 @@ The rest of the installation is fully automatic and the installer will notify th
 
 ### 7. Create dom0 policy files
 
-Copy the two following commands into dom0's terminal. These allow the VMs to talk to one another over qrexec.
+The installation of TFC on the three VMs takes a few minutes. In the meantime, you should open the dom0 terminal and type these two commands into dom0's terminal. These commands set the policies that allow the VMs to talk to one another over qrexec.
 
     echo "TFC-Source TFC-Networker allow" > /etc/qubes-rpc/policy/tfc.SourceNetworker
     echo "TFC-Networker TFC-Destination allow" > /etc/qubes-rpc/policy/tfc.NetworkerDestination
