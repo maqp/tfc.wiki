@@ -1146,7 +1146,7 @@ TFC mitigates against the different variations of this attack to the furthest ex
 1. The first variant is a timing attack, where malware on the Destination Computer delays the display of received public key by, e.g., an hour. If the first bit of the key to be exfiltrated is 1, the attacker who monitors the Networked Computer can determine that bit by reasonable confidence if the user (re-)initializes the key exchange and outputs a public key to the Networked Computer after one hour. This attack is prevented by displaying received public keys on Relay Program only.
 
 2. The second variant is a timing attack, where malware displays or delays messages from a friendly contact, and looks for effect on the user's replies to the contact. This attack is mitigated by having the Relay Program determine the timestamp when the message packet was received, and deliver that information to the Destination Computer, where the Receiver Program will display it next to the message content. The timestamp is displayed with 10ms resolution. The user can detect this variation of the attack if
-    1. receiver Program displays the message with identical timestamp much later than the Relay Program, or
+    1. Receiver Program displays the message with identical timestamp much later than the Relay Program, or
     2. no packet with the exact same timestamp exists on the Relay Program's ephemeral packet log.
 
 3. The third variation is oblivious exfiltration of key data to an adversary on the Networked Computer. If the malware on the Destination Computer makes the Receiver Program display a message such as
