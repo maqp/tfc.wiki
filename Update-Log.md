@@ -12,7 +12,7 @@
 
 #### Security
 
-* Updated cryptography to fix CVE-2020-25659. Note that since TFC exclusively uses 
+* Updated cryptography to fix [CVE-2020-25659](https://github.com/advisories/GHSA-hggm-jpg3-v476). Note that since TFC exclusively uses 
   X448 (the public key exchange algorithm is hard coded), this timing attack does 
   not concern TFC. Users do not need take any action. 
 
