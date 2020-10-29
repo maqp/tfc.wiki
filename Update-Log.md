@@ -1,3 +1,40 @@
+# TFC 1.20.11 Update Log
+
+#### Dependencies
+
+* Updated
+    - cryptography to 3.2.1
+    - setuptools to 50.3.2
+    - urllib3 to 1.25.11
+    - virtualenv to 20.1.0
+    - zipp to 3.4.0
+    
+
+#### Security
+
+* Updated cryptography to fix CVE-2020-25659. Note that since TFC exclusively uses 
+  X448 (the public key exchange algorithm is hard coded), this timing attack does 
+  not concern TFC. Users do not need take any action. 
+
+
+#### Platform support
+
+* Added support for Pop!_OS 20.04 LTS / 20.10
+
+
+#### Code quality
+
+* Small fixes here and there
+
+
+#### Documentation
+
+* Improved Relay.py schematic
+
+
+---
+
+
 # TFC 1.20.10 Update Log
 
 #### Dependencies
