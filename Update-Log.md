@@ -76,7 +76,7 @@
 
 #### Code quality
 
-* The required number of words in master password is now calculated before choosing the words.
+* The number of required words in automatically generated master password is now calculated before choosing the words.
 
 
 ---
