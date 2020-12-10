@@ -22,18 +22,17 @@
 
 * The Relay Program now caches outgoing messages on disk (under `$HOME/tfc`) 
   from which they are loaded by Flask when correct URL token is provided.
-  This means that if the Relay Program of the contact goes offline, any 
-  message sent by the user will be lost in the void, if the user also 
-  turns off their Relay Program. This is no longer the case. All buffered 
-  messages/files are delivered the next time both users are online.
+  Previously if the Relay Program of the contact went offline, any 
+  message sent by the user would be lost in the void, if the user also 
+  turned off their Relay Program. This is no longer the case. All buffered 
+  messages/files are delivered to the recipient the next time both users 
+  are online.
 
-  If the Relay Program is running on Tails, data is now stored under 
-  `$HOME/Persistent/tfc` instead of `$HOME/tfc`. This means that if 
-  the user has enabled [persistence](https://tails.boum.org/doc/first_steps/persistence/index.en.html) 
-  on their Tails session, all TFC data will be stored there. If persistence
-  is not enabled, The Persistence directory along with TFC installation is
-  lost in the void once the Networked Computer is rebooted.
-  session, 
+  This even applies to Tails **if** the user has enabled [persistence](https://tails.boum.org/doc/first_steps/persistence/index.en.html):
+  When running on top of Tails, the Relay Program now stores all user data under 
+  `$HOME/Persistent/tfc` instead of `$HOME/tfc`. If however persistence
+  is not enabled, the `$HOME/Persistence/` directory (along with the TFC 
+  installation) is lost in the void once the Networked Computer is rebooted.
 
   The buffered data is protected by a new key called the `buffer_key` which is 
   a domain separated value of the TFC Onion Service private key. The 
