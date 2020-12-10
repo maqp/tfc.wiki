@@ -57,7 +57,7 @@
   adversaries trying to e.g. discover to which Onion Addresses the user talks to. 
   High-strength adversaries are assumed to be able to compromise the 
   RAM allocated for the Receiver Program so they have access to all plaintext data
-  (encrypted/decrypted with the `buffer_eky`) anyway. The protection provided by the 
+  (encrypted/decrypted with the `buffer_key`) anyway. The protection provided by the 
   `buffer_key` is purely additive: the actual message protection is provided the TFC 
   message keys that are never available to the Networked Computer.
 
