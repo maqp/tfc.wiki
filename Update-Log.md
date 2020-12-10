@@ -55,8 +55,8 @@
   Transmitter/Receiver Program's password, and as the Networked Computer is by far the 
   easiest to infect with a keylogger, we therefore argue a password would actually reduce 
   overall endpoint security. The `buffer_key` provides some protection against low-strength 
-  adversaries trying to e.g. discover to which Onion Addresses the user talks to. 
-  High-strength adversaries are assumed to be able to compromise the 
+  adversaries (who have seized the endpoint) trying to e.g. discover to which Onion Addresses 
+  the user talks to. High-strength adversaries are assumed to be able to compromise the 
   RAM allocated for the Receiver Program so they have access to all plaintext data
   (encrypted/decrypted with the `buffer_key`) anyway. The protection provided by the 
   `buffer_key` is purely additive: the actual message protection is provided the TFC 
