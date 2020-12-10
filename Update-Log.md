@@ -17,6 +17,31 @@
     - urllib3 to 1.26.2
     - virtualenv to 20.2.2
 
+#### Features
+
+* The Relay Program now caches outgoing messages on disk (under $HOME/tfc) 
+  from which they are loaded by Flask when correct URL token is provided. 
+
+  The associated data is protected by new key called `buffer_key` which is 
+  a domain separated value of the TFC Onion Service private key. The 
+  `buffer_key` is used for two things
+
+     * It is used as the symmetric key for additional layer of encryption added
+       prior to storing data on disk. The key is static to allow cross-session 
+       decryption of data. The cipher used for encrypting the persistent data is 
+       as always, XChaCha20-Poly1305.
+
+     * To store the information about to which contact a buffered ciphertext is intended,
+       the Relay Program creates a subdirectory for said contact. The name of the
+       subdirectory is a keyed BLAKE2b digest of the onion address. They key in question
+       is the `buffer_key`.
+
+  The protection provided by the `buffer_key` is not very high, but then again, it's not
+  possible to protect any key delivered via the serial interface, and adding a password for
+  the Relay Program might cause the user to reuse their Transmitter/Receiver Program's
+  password, and the Networked Computer is by far the easiest to infect with a keylogger.
+
+
 #### Stability
 
 * Fixed issue where aborting master password change on Source Computer
