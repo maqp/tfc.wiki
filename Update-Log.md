@@ -6,6 +6,7 @@
 * Updated
     - attrs to 20.2.0
     - certifi to 2020.12.5
+    - cryptography to 3.3.1
     - cffi to 1.14.4
     - chardet to 4.0.0
     - importlib-metadata to 3.1.1
