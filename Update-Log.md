@@ -21,7 +21,7 @@
 #### Features
 
 * The Relay Program now caches outgoing messages on disk (under `$HOME/tfc`) 
-  from which they are loaded by Flask when correct URL token is provided.
+  from where they are loaded by Flask when correct URL token is provided.
   Previously if the Relay Program of the contact went offline, any 
   message sent by the user would be lost in the void, if the user also 
   turned off their Relay Program. This is no longer the case. All buffered 
