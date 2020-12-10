@@ -45,7 +45,7 @@
 
      * To store the information about to which contact a buffered ciphertext is intended,
        the Relay Program creates a sub-directory for said contact. The name of the
-       sub-directory is a keyed BLAKE2b digest of the onion address. They key in question
+       sub-directory is a keyed BLAKE2b digest of the Onion Address. They key in question
        is the `buffer_key`.
 
   The protection provided by the `buffer_key` is mediocre at best: it's not possible to 
