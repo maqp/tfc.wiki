@@ -49,11 +49,12 @@
        is the `buffer_key`.
 
   The protection provided by the `buffer_key` is mediocre at best: it's not possible to 
-  protect any key delivered via the serial interface, and adding a password for the Relay 
-  Program might cause the user to reuse their Transmitter/Receiver Program's password, and 
-  the Networked Computer is by far the easiest to infect with a keylogger. We therefore 
-  argue adding a password for the Relay Program would actually reduce overall endpoint 
-  security. The `buffer_key` provides some protection against low-strength 
+  protect any key delivered via the serial interface as malicious program might reserve
+  the interface for itself first. The only alternative to delivered key would be to add 
+  a password for the Relay Program. This might cause the user to reuse their 
+  Transmitter/Receiver Program's password, and as the Networked Computer is by far the 
+  easiest to infect with a keylogger, we therefore argue a password would actually reduce 
+  overall endpoint security. The `buffer_key` provides some protection against low-strength 
   adversaries trying to e.g. discover to which Onion Addresses the user talks to. 
   High-strength adversaries are assumed to be able to compromise the 
   RAM allocated for the Receiver Program so they have access to all plaintext data
