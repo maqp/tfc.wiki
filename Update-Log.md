@@ -1,3 +1,41 @@
+# TFC 1.20.12 Update Log
+
+
+#### Dependencies
+
+* Updated
+    - attrs to 20.2.0
+    - certifi to 2020.12.5
+    - cffi to 1.14.4
+    - chardet to 4.0.0
+    - importlib-metadata to 3.1.1
+    - more-itertools to 8.5.0
+    - packaging to 20.4
+    - pyserial to 3.5
+    - requests to 2.25.0
+    - setuptools to 51.0.0
+    - urllib3 to 1.26.2
+    - virtualenv to 20.2.2
+
+#### Stability
+
+* Fixed issue where aborting master password change on Source Computer
+  would halt output of messages until the Transmitter Program was restarted.
+  
+* Fixed issue where changing logging/file reception/notification setting
+  for all contacts would display a malformed confirmation message on 
+  Receiver Program. Note that the setting changes still take place, thus
+  this bug is mostly cosmetic.
+
+
+#### Code quality
+
+* The required number of words in master password is now calculated before choosing the words.
+
+
+---
+
+
 # TFC 1.20.11 Update Log
 
 #### Dependencies
