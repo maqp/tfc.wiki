@@ -19,7 +19,7 @@
 
 #### Features
 
-* The Relay Program now caches outgoing messages on disk (under $HOME/tfc) 
+* The Relay Program now caches outgoing messages on disk (under `$HOME/tfc`) 
   from which they are loaded by Flask when correct URL token is provided. 
 
   The associated data is protected by new key called `buffer_key` which is 
