@@ -40,8 +40,8 @@
 
      * It is used as the symmetric key for additional layer of encryption added
        prior to storing data on disk. The key is static to allow cross-session 
-       decryption of data. The cipher used for encrypting the persistent data is 
-       as always, XChaCha20-Poly1305.
+       decryption of buffered data. The cipher used for encrypting the persistent 
+       data is as always, XChaCha20-Poly1305.
 
      * To store the information about to which contact a buffered ciphertext is intended,
        the Relay Program creates a sub-directory for said contact. The name of the
