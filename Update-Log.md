@@ -27,8 +27,9 @@
   turns off their Relay Program. This is no longer the case. All buffered 
   messages/files are delivered the next time both users are online.
 
-  The Relay Program now uses `$HOME/Persistent/tfc` instead of `$HOME/tfc`.
-  This means that if the user has enabled [persistence](https://tails.boum.org/doc/first_steps/persistence/index.en.html) 
+  If the Relay Program is running on Tails, data is now stored under 
+  `$HOME/Persistent/tfc` instead of `$HOME/tfc`. This means that if 
+  the user has enabled [persistence](https://tails.boum.org/doc/first_steps/persistence/index.en.html) 
   on their Tails session, all TFC data will be stored there. If persistence
   is not enabled, The Persistence directory along with TFC installation is
   lost in the void once the Networked Computer is rebooted.
