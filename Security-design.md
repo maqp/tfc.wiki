@@ -73,12 +73,12 @@ The problem of this two computers per endpoint -approach is however that message
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/6_combined_unidirectional_usb.png)
 [Unified Networked Computers for endpoint](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/6_combined_unidirectional_usb.png)
 
-To make the split TCB suitable for real-time instant messaging, removable media must be replaced with a unidirectional data transmission link that relies on asynchronous data transmission over protocols such as the UDP or UART. However, how is the unidirectionality guaranteed? Running only a listener program on the receiver computer is not high assurance: malware that propagates to that system can trivially add sender functionality to establish a return channel. The answer is to remove the return channel on the hardware level. However, features such as [auto MDI-X](https://en.wikipedia.org/wiki/Medium-dependent_interface) make it impossible to enforce unidirectional UDP transmission over Ethernet. A simpler transmission protocol is required, and for that, UART with TTL or RS232 voltages fits perfectly.
+To make the split TCB suitable for real-time instant messaging, removable media must be replaced with a unidirectional data transmission link that relies on asynchronous data transmission over protocols such as the UDP or UART. However, how is the unidirectionality guaranteed? Running only a listener program on the receiver computer is not high assurance: malware that propagates to that system can trivially add sender functionality to establish a return channel. The answer is to remove the return channel on the hardware level. However, features such as [auto MDI-X](https://en.wikipedia.org/wiki/Medium-dependent_interface) make it impossible to enforce unidirectional UDP transmission over Ethernet. A simpler transmission protocol is required, and for that, UART with TTL or RS232 level voltages fits perfectly.
 
 
 ##### Trust but verify
 
-Unlike bit-banged serial communication over GPIO, UART chips most likely have more than just rule-based limitations on Tx and Rx pin assignment. However, more assurance should be sought. Unidirectionality of communication can be guaranteed with a simple hardware device called **data diode** that is placed in-between the sending and receiving UART interfaces. Data diode is a device that takes advantage of the fundamental laws of physics to limit the direction of data flow. The data diode used in TFC is a slight modification to [the design by the pseudonym Sancho P](https://imgur.com/a/5Cv19). (Earlier data diode designs are based on [the paper by Douglas W. Jones and Tom C. Bowersox on RS232 data diodes](https://homepage.divms.uiowa.edu/~jones/voting/diode/evt06paper.pdf).)
+Unlike bit-banged serial communication over GPIO, UART chips most likely have more than just rule-based limitations on Tx and Rx pin assignment. However, more assurance should be sought. Unidirectionality of communication can be guaranteed with a simple hardware device called **data diode** that is placed in-between the sending and receiving UART interfaces. Data diode is a device that takes advantage of the fundamental laws of physics to define the direction of data flow. The data diode used in TFC is a slight modification to [the design by the pseudonym Sancho P](https://imgur.com/a/5Cv19). (Earlier data diode designs are based on [the paper by Douglas W. Jones and Tom C. Bowersox on RS232 data diodes](https://homepage.divms.uiowa.edu/~jones/voting/diode/evt06paper.pdf).)
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/7_data_diode_circuit.jpg)
 [Data diode circuit diagram](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/7_data_diode_circuit.jpg)
@@ -1103,7 +1103,7 @@ Unaddressed covert channels could be used to exfiltrate data from the split TCB:
      
     * Malware could exfiltrate data from the Destination Computer with emissions
         * Electromagnetic channels (eavesdropped by the antenna of a nearby smartphone/implant)
-            * Memory bus ([GSMem](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-guri.pdf))
+            * Memory bus ([GSMem](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-guri.pdf), [Air-Fi](https://arxiv.org/pdf/2012.06884.pdf))
             * Video card pixel clock ([AirHopper](https://ieeexplore.ieee.org/document/6999418))
             * USB cable as an antenna ([USBee](https://arxiv.org/pdf/1608.08397.pdf))
             * GPIO/UART/PWM ([Funtenna](http://www.funtenna.org/CuiBH2015.pdf))
