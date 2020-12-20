@@ -95,7 +95,7 @@ The hardware configuration that combines the data diodes with split TCB has impr
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb2.png)
 [Split TCB](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb2.png)
 
-The data diodes in the illustration above are denoted with the standard diode symbol: Data can flow through them in the forward direction (indicated by the triangle-shaped arrowhead), but not in the reverse direction. The puzzled invader represents malware/attacker unable to achieve it's goal, that is, propagate further and/or access sensitive content.
+The data diodes in the illustration above are denoted with the standard diode symbol: Data can flow through them in the forward direction (indicated by the triangle-shaped arrowhead), but not in the reverse direction. The puzzled invader represents malware/attacker unable to achieve its goal, that is, propagate further and/or access sensitive content.
 
 
 ## Security overview and roles of TFC computers
