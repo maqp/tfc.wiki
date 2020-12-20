@@ -774,7 +774,7 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
 
 8. Alice and Bob type each other's TFC account, nick and preferred key exchange method into their Transmitter Program.
 
-9. The Transmitter Program stores the contact's TFC-account and forwards it to the user's Relay Program on Networked Computer. (Transmitter Program will deliver the Onion addresses of existing contacts to the Relay Program along with the Onion Service ed25519 private key every time it starts).
+9. The Transmitter Program stores the contact's TFC-account and forwards it to the user's Relay Program on Networked Computer. (Transmitter Program will deliver the Onion Addresses of existing contacts to the Relay Program along with the Onion Service ed25519 private key every time it starts).
 
 10. The TFC account is the v3 Onion Service URL without `http://` and `.onion`. (Note that despite the protocol claiming to be HTTP, all connections to `.onion` servers are encrypted using TLS (HTTPS)-equivalent encryption.) For example
 
