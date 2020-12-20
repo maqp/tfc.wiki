@@ -790,7 +790,7 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
     * `http://alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid.onion` for Alice
     * `http://bobpkjrwo7i3xtryurt4ab4nmo376as7axju5lzimmecrehhzlga56qd.onion` for Bob 
 
-    Since the Onion address authenticates the Tor Onion Service, **K<sub>P</sub>** obtained from the server can be assumed to be authentic.
+    Since the Onion Address authenticates the Tor Onion Service, **K<sub>P</sub>** obtained from the server can be assumed to be authentic.
 
 11. Once the public key of the contact's Relay Program is obtained, the user's Relay Program combines its private key with the contact's public key to derive the X448 shared key **SSK**: 
 
