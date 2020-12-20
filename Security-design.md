@@ -339,7 +339,7 @@ on [[**BSI p.19**]](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publicat
 
                 X448 private keys          Other TFC keys
                         ↑                         ↑
-                 OS random engine          BLAKE2b (by TFC)
+                (OS random engine)         BLAKE2b (by TFC)
                         ↑                         ↑
                         └────────┐       ┌────────┘
                                 GETRANDOM()
