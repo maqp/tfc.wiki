@@ -827,7 +827,11 @@ One aspect not mentioned above is only one party needs to obtain the authentic T
 
     http://bobpkjrwo7i3xtryurt4ab4nmo376as7axju5lzimmecrehhzlga56qd.onion/contact_request/alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid
 
-until Bob's Onion Service acknowledges it has received the contact request. The Relay Program of the user will then load the public key used in URL token derivation, and wait if the requested contact accepts the contact request by connecting to the user's Onion Service, deriving the SSK, and offering the TFC data (Transmitter Program's X448 public key or first PSK-message) via the `<address>.onion/<SSK>/messages` path. Until then, there is no way for the initializer to know if the other party has accepted the contact request.
+until Bob's Onion Service acknowledges it has received the contact request. The Relay Program of Alice will then load Bob's URL-token related public key, derive the URL-token, and it'll then keep polling the `<address>.onion/<SSK>/messages` and `<address>.onion/<SSK>/files` paths for TFC data. 
+
+The Onion Service of Bob will keep returning empty responses, until Bob accepts the contact request by by Adding Alice's TFC-account. This causes his Relay Program to connect to Alice's Onion Service, request the URL-token related public key, deriving the URL-token, and offering the TFC data (Transmitter Program's X448 public key or first PSK-message) via the `<address>.onion/<SSK>/messages` path. 
+
+Thus, until Bob accepts the contact request, there is no way for the initializer to know if the other party has accepted the contact request.
  
 ##### Abuse potential
 
