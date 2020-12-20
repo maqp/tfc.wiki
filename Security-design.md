@@ -948,7 +948,7 @@ The PSK exchange protocol is as follows.
     
     * Delivery on a separate security device (e.g., a [Yubikey](https://www.yubico.com/)).
     
-    * **Passwords should not be included on PSK delivery media itself. This prevents a single point of  failure for PSK deliver. Furthermore the PSK already contains the 256-bit salt that is essentially the same thing.**
+    * **Passwords should not be included on PSK delivery media itself. This prevents a single point of failure for PSK delivery. Furthermore the PSK already contains the 256-bit salt that is essentially the same thing.**
 
 9. The user places the removable media of the contact to their **Destination Computer** and issues the command `/psk` to their Transmitter Program. The program forwards the command to the Receiver Program that then opens the PSK selection prompt. The user selects the PSK file from the removable media.
 
