@@ -758,7 +758,7 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
 
 1. The Relay Program generates an ephemeral X448 private key **K<sub>S</sub>** for the session and derives a public key **K<sub>P</sub>** from that.
 
-2. The Transmitter Program generates a long-term ed25519 private key **K<sub>OS</sub>** for the Onion Service, and a confirmation code **cc**, and sends them to the Relay Program.
+2. The Transmitter Program generates a long-term ed25519 private key **K<sub>OS</sub>** for the Onion Service, and an ephemeral confirmation code **cc**, and sends them to the Relay Program.
  
 3. The Relay Program uses **K<sub>OS</sub>** to set up a v3 Tor Onion Service (aka Tor Hidden Service).
 
