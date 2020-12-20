@@ -764,7 +764,7 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
 
 4. The Relay Program displays the confirmation code **cc** to the user.
 
-5. The user types the **cc** to their Transmitter Program so the program knows the Onion Service private key was successfully delivered and that local key delivery can begin.
+5. The user types the **cc** to their Transmitter Program so the program knows the Onion Service private key was successfully delivered (and that if necessary, the local key delivery can begin).
 
     **NOTE: The local key setup takes place at this point during the first run.**
 
