@@ -893,7 +893,7 @@ If a MITM attack is detected during the fingerprint comparison, users should sel
 
 * They should try again later (which results in different Tor circuit) 
 * If the users know each other in real life and are able to, they should meet and exchange PSKs.
-* Only if the users have no other contacts, they could also try deleting the `$HOME/tfc/user_data` directory and starting fresh with completely new Onion Service addresses. This will destroy all user data, keys, and logs, and should be avoided.
+* Only if the users have no other contacts, they could also try deleting the `$HOME/tfc/user_data` directory and starting fresh with completely new Onion Service addresses. This will destroy all user data, keys, and logs, and should be done only as a last resort.
 
 TFC uses well-thought-out design for fingerprints: Instead of just using hashes of public keys, fingerprints are domain separated, derived keys: they cannot be correlated with public keys without knowing the X448 shared key. To understand the security benefit, assume a scenario where the fingerprints users compare are regular hashes of public keys. In a situation where the Networked Computer running Tails has been compromised to the point the adversary can monitor public keys the Source Computer outputs via the serial link, the adversary can associate the public key with a particular endpoint but isn't able to tell to whom the endpoint belongs. 
     
