@@ -580,7 +580,7 @@ entropy is correct.
 
 #### BLAKE2 compression
 
-The output of `getrandom()` is further compressed with BLAKE2b. The preimage resistance of the hash function protects the internal state of the entropy pool just in case some user decides to modify the source to accept pre-4.8 Linux kernel that has no backtracking resistance. Another reason for the hashing is its [recommended by djb](https://media.ccc.de/v/32c3-7210-pqchacks#video&t=1116).
+The output of `getrandom()` is further compressed with BLAKE2b. The preimage resistance of the hash function protects the internal state of the entropy pool just in case some user decides to modify the source to accept pre-4.8 Linux kernel that has no backtracking resistance. Another reason for the hashing is, it's [recommended by djb](https://media.ccc.de/v/32c3-7210-pqchacks#video&t=1116).
 
 Since BLAKE2b only produces [1..64 byte digests](https://blake2.net/), its use limits the size of the generated keys to 64 bytes. This is not a problem for TFC because again, the largest key it generates is the 56-byte X448 private key.
 </details>
