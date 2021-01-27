@@ -1,3 +1,24 @@
+### What are the system requirements
+
+* **CPU:** 2GHz, 64-bit instructions, 4 threads.
+
+* **Memory:** Minimum 1GB free RAM.
+
+  According to [IETF's Argon2 Spec](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-03#section-4) for protecting data at rest:
+
+  >   o  Key derivation for hard-drive encryption, that takes 3 seconds on
+      a 2 GHz CPU using 2 cores - Argon2id with 4 lanes and 6 GiB of
+      RAM.
+
+  So we recommend 6GiB of RAM. Note however, that Argon2 only stretches passwords (i.e. adds computational overhead to make guessing passwords slower). If the login password is already strong (say 128 bits), Argon2 doesn't benefit from that much RAM in a meaningful way.
+
+* **OS**: A 64-bit OS is required. The OS is the biggest bottleneck, so refer the system requirements of the OS for more information.
+
+* **Networking**: Non-metered internet connection (highly recommended)
+
+* For data-diode isolated systems, please refer to the the Wiki's [preparation of hardware](https://github.com/maqp/tfc/wiki/Installation#0-preparation-of-hardware) to check that the necessary modifications can be performed on the hardware, before purchasing it.
+
+
 ### Why Python?
 
 TFC attempts to be as easy to audit as possible, and readability is one of Python's core values. Python also ensures re-distribution of the program is always done as source code (yes, someone might distribute bytecode, but the decompilation is trivial). CPython is also [audited and found well written and secure](https://www.prnewswire.com/news-releases/coverity-finds-python-sets-new-level-of-quality-for-open-source-software-221629931.html). It's also the case "[the Python Software Foundation and the Python developer community take security vulnerabilities very seriously](https://www.python.org/news/security/)".
