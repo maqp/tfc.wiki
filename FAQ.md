@@ -12,9 +12,11 @@
 
   So we recommend 6GiB of RAM. Note however, that Argon2 only stretches passwords (i.e. adds computational overhead to make guessing passwords slower). If the login password is already strong (say 128 bits), Argon2 doesn't benefit from that much RAM in a meaningful way.
 
-* **OS**: A 64-bit OS is required. The OS is the biggest bottleneck, so refer the system requirements of the OS for more information.
+* **Networking:** Non-metered internet connection (highly recommended)
 
-* **Networking**: Non-metered internet connection (highly recommended)
+* **OS:** A 64-bit OS is required. The OS is the biggest bottleneck, so refer the system requirements of the OS for more information.
+
+* **Software:** Python 3.7 or 3.8 is required.
 
 * For data-diode isolated systems, please refer to the the Wiki's [preparation of hardware](https://github.com/maqp/tfc/wiki/Installation#0-preparation-of-hardware) to check that the necessary modifications can be performed on the hardware, before purchasing it.
 
