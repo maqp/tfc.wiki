@@ -1,4 +1,4 @@
-### What are the system requirements
+### What are the system requirements?
 
 * **CPU:** 2GHz, 64-bit instructions, 4 threads.
 
