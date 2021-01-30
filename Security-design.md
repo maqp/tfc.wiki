@@ -855,9 +855,9 @@ The X448 key exchange is described in the following image:
 
 2. The public key **K<sub>P</sub>** is sent to the contact as **TFC DATA** via the Tor Onion Service (explained above).
 
-3. The Relay Program of the user displays the contact's public key **K<sub>P'</sub>** once the Relay Programs have connected to each other.
+3. The Relay Program of the user displays the contact's public key **K<sub>P'</sub>** once the Relay Programs have connected to each other. Bitcoin's Wallet Import Format (Base58 with checksum) is again used here. However, whereas the local key decryption key uses the Mainnet header, X448 public keys use the Testnet headers. This way the user is unable to accidentally enter the wrong type of key to the wrong field. 
 
-4. The user manually types the contact's public key **K<sub>P'</sub>** to their Transmitter Program. Bitcoin's Wallet Import Format is again used here. However, whereas the local key decryption key uses the Mainnet header, X448 public keys use the Testnet headers. This way the user is unable to accidentally enter the wrong type of key to the wrong field.
+4. The user manually types the contact's public key **K<sub>P'</sub>** to their Transmitter Program. 
 
 5. The Transmitter Program derives the X448 shared secret from the private key **K<sub>S</sub>** of user and the public key **K<sub>P'</sub>** of contact. Because the raw bits of the X448 shared secret might not be uniformly distributed in the keyspace (i.e. bits might have bias towards 0 or 1), Transmitter Program passes the raw shared secret through a computational extractor (BLAKE2b CSPRF in this case) to ensure uniformly random shared key. The Transmitter Program uses this shared key as a source key, and feeds it together with a public key (counter) and the type of the key (context variable), into a KDF (BLAKE2b) to derive unidirectional message and header subkeys and fingerprints:
 
