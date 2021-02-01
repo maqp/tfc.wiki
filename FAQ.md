@@ -58,7 +58,7 @@ You pay nothing with your data as none whatsoever is collected. Instead you pay
   * the electricity bill for keeping the endpoint powered on when you want to be reachable
   * the bill for your broadband connection
   * with your time to learn how to use the system securely by reading the documentation
-  * hopefully with a [donatation to the Tor project](https://donate.torproject.org/). This benefits everyone, including all TFC users as well as other great projects like Tor Browser, OnionShare, Cwtch, Briar, and SecureDrop.
+  * hopefully with a [donatation to the Tor project](https://donate.torproject.org/). This benefits everyone, including all TFC users as well as other great projects like [Tor Browser](https://www.torproject.org/download/), [OnionShare](https://onionshare.org/), [Cwtch.im](https://cwtch.im/), [Briar](https://briarproject.org/), and [SecureDrop](https://securedrop.org/).
 
 In return, you get the most secure messaging system out there.
 
