@@ -15,7 +15,7 @@ The design of the data diode and this document are based on the [USB-TTL-USB Dat
 | 2   | DIP8 socket                                   |
 | 2   | [HCPL-7723 optocoupler](https://eu.mouser.com/ProductDetail/Broadcom-Avago/HCPL-7723-000E?qs=s%252BgfxR24RQ7gIQcj6Xe%2F1Q==)|
 | 4   | 0.01-0.1μF 0603 SMD capacitor                 |
-| 3   | [FT232R USB-to-TTL adapter](https://www.elektor.com/ft232r-usb-serial-bridge-bob-110553-91)                   |
+| 3   | [TTL-232R-5V USB-to-TTL adapter](https://www.mouser.se/ProductDetail/FTDI/TTL-234X-5V/?qs=Mv7BduZupUgF3XwP6s6imA%3D%3D)                   |
 | 3   | USB 2.0 A - Mini-B cable                      |
 | 1   | 3D-printed case                               |
 | 11  | M3x6 metal screw                              |
