@@ -19,6 +19,7 @@ The design of the data diode and this document are based on the [USB-TTL-USB Dat
 | 3   | USB 2.0 A - Mini-B cable                      |
 | 1   | 3D-printed case                               |
 | 11  | M3x6 metal screw                              |
+| 9   | [male-to-male jump wiring](https://www.amazon.de/YXPCARS-Drahtbr%C3%BCcken-Steckbr%C3%BCcken-Steckbrett-Raspberry/dp/B08GS81WYG/)
 
 ### Optional LED board assembly
 
@@ -32,7 +33,6 @@ The design of the data diode and this document are based on the [USB-TTL-USB Dat
 | 1   | 7x1 male header (Straight, 2.54mm)            |
 | 1   | 7x1 male header (Right angle, 2.54mm)         |
 | 1   | 7x1-pin ribbon cable (~10cm long)             |
-| 9   | [male-to-male jump wiring](https://www.amazon.de/YXPCARS-Drahtbr%C3%BCcken-Steckbr%C3%BCcken-Steckbrett-Raspberry/dp/B08GS81WYG/)
 
 # IMPORTANT: 
 
