@@ -32,6 +32,15 @@ The design of the data diode and this document are based on the [USB-TTL-USB Dat
 | 1   | 7x1 male header (Straight, 2.54mm)            |
 | 1   | 7x1 male header (Right angle, 2.54mm)         |
 | 1   | 7x1-pin ribbon cable (~10cm long)             |
+| 9   | [male-to-male jump wiring](https://www.amazon.de/YXPCARS-Drahtbr%C3%BCcken-Steckbr%C3%BCcken-Steckbrett-Raspberry/dp/B08GS81WYG/)
+
+# IMPORTANT: 
+
+As the original TTL-adapter is no longer available, the instructions below are informative only. Please refer to the [schematics](https://www.mouser.se/datasheet/2/163/DS_TTL234X%20SERIES%20RANGE%20OF%20CABLES-1100827.pdf) of the TTL-adapter to see how to connect the male-to-male jump wiring between the data diode and the TTL adapter.
+
+The connections for the LED board are not available on the linked USB-to-TTL adapter.
+
+---
 
 \* The actual resistor value will depend on the forward voltage and the current requirement of the chosen LEDs. Use [this](http://led.linear1.org/1led.wiz) handy calculator if necessary.
 
