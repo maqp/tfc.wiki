@@ -1,3 +1,45 @@
+# TFC 1.21.03 Update Log
+
+
+#### Dependencies
+
+* Updated
+    - cffi to 1.14.5
+    - cryptography to 3.4.6
+    - importlib-metadata to 3.7.2
+    - Jinja2 to 2.11.3
+    - requests to 2.25.1
+    - setuptools to 54.1.1
+    - urllib3 to 1.26.3
+    - virtualenv to 20.4.2
+    - zipp to 3.4.1
+
+
+* Redesigned release pipeline to allow pinned dependency versions, and replaced
+  coarse requirements hash pinning with automated hash pinning of all wheels 
+  etc. that match supported Python3 minor versions. 
+
+
+# Security
+
+Fixed 
+
+* [CVE-2020-36242](https://nvd.nist.gov/vuln/detail/CVE-2020-36242) which is a buffer overflow error when encrypting large files with pyca/cryptography's fernet module. This vulnerability does not concern TFC as `pyca/cryptography` is not used to encrypt data symmetrically in TFC. TFC uses different library (`pyca/pynacl`) for that.
+
+* [CVE-2020-28493](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-28493) is a DoS vulnerability that affects the [urlize](http://code.nabla.net/doc/jinja2/api/jinja2/utils/jinja2.utils.urlize.html) function of Jinja2 v2.11.2, which TFC does not use; Relay Program's Flask server does not render clickable links to the user.
+
+* [CVE-2020-25659](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-25659) is a Bleichenbacher timing attack against RSA in pyca/cryptography PKCS#1.5 RSA implementations. TFC only uses RSA for digital signature of the installer. The signing is done via `gpg`, which does not use `pyca/cryptography`. Also, in digital signatures the decryption key is the **public** signature verification key anyway, so timing attacks against the decryption operation (=obtaining authentic copy of the installer's hash) on user-side, doesn't give the attacker any kind of advantage.
+
+
+#### Platform support
+
+* Added support for Python 3.9 and the upcoming *buntu 21.04 releases: TFC installs on current daily build, if final 
+  release breaks something, the install will be fixed on April's maintenance update.
+
+
+---
+
+
 # TFC 1.20.12 Update Log
 
 
