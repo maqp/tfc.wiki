@@ -11,9 +11,16 @@ The design of the data diode and this document are based on [USB-TTL-USB Data Di
 | 3   | 5x1 male header (2.54mm)                    |
 | 2   | [HCPL-7723 optocoupler](https://eu.mouser.com/ProductDetail/Broadcom-Avago/HCPL-7723-000E?qs=s%252BgfxR24RQ7gIQcj6Xe%2F1Q==)|
 | 4   | 0.01-0.1μF capacitor                        |
-| 3   | [FT232R USB-to-TTL adapter](https://www.elektor.com/ft232r-usb-serial-bridge-bob-110553-91)                   |
+| 9   | [male-to-male jump wiring](https://www.amazon.de/YXPCARS-Drahtbr%C3%BCcken-Steckbr%C3%BCcken-Steckbrett-Raspberry/dp/B08GS81WYG/)
+| 3   | [TTL-232R-5V USB-to-TTL adapter](https://www.mouser.se/ProductDetail/FTDI/TTL-234X-5V/?qs=Mv7BduZupUgF3XwP6s6imA%3D%3D)                   |
 | 3   | USB 2.0 A - Mini-B cable                    |
 |     | jump wiring                                 |
+
+# IMPORTANT: 
+
+As the original TTL-adapter is no longer available, the instructions below are informative only. Please refer to the [schematics](https://www.mouser.se/datasheet/2/163/DS_TTL234X%20SERIES%20RANGE%20OF%20CABLES-1100827.pdf) of the TTL-adapter to see how to connect the male-to-male jump wiring between the data diode and the TTL adapter.
+
+---
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_breadboard/0.jpg)
 [Required parts](https://www.cs.helsinki.fi/u/oottela/wiki/ttl_dd_breadboard/0.jpg)

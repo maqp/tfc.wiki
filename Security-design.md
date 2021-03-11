@@ -73,12 +73,12 @@ The problem of this two computers per endpoint -approach is however that message
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/6_combined_unidirectional_usb.png)
 [Unified Networked Computers for endpoint](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/6_combined_unidirectional_usb.png)
 
-To make the split TCB suitable for real-time instant messaging, removable media must be replaced with a unidirectional data transmission link that relies on asynchronous data transmission over protocols such as the UDP or UART. However, how is the unidirectionality guaranteed? Running only a listener program on the receiver computer is not high assurance: malware that propagates to that system can trivially add sender functionality to establish a return channel. The answer is to remove the return channel on the hardware level. However, features such as [auto MDI-X](https://en.wikipedia.org/wiki/Medium-dependent_interface) make it impossible to enforce unidirectional UDP transmission over Ethernet. A simpler transmission protocol is required, and for that, UART with TTL or RS232 voltages fits perfectly.
+To make the split TCB suitable for real-time instant messaging, removable media must be replaced with a unidirectional data transmission link that relies on asynchronous data transmission over protocols such as the UDP or UART. However, how is the unidirectionality guaranteed? Running only a listener program on the receiver computer is not high assurance: malware that propagates to that system can trivially add sender functionality to establish a return channel. The answer is to remove the return channel on the hardware level. However, features such as [auto MDI-X](https://en.wikipedia.org/wiki/Medium-dependent_interface) make it impossible to enforce unidirectional UDP transmission over Ethernet. A simpler transmission protocol is required, and for that, UART with TTL or RS232 level voltages fits perfectly.
 
 
 ##### Trust but verify
 
-Unlike bit-banged serial communication over GPIO, UART chips most likely have more than just rule-based limitations on Tx and Rx pin assignment. However, more assurance should be sought. Unidirectionality of communication can be guaranteed with a simple hardware device called **data diode** that is placed in-between the sending and receiving UART interfaces. Data diode is a device that takes advantage of the fundamental laws of physics to limit the direction of data flow. The data diode used in TFC is a slight modification to [the design by the pseudonym Sancho P](https://imgur.com/a/5Cv19). (Earlier data diode designs are based on [the paper by Douglas W. Jones and Tom C. Bowersox on RS232 data diodes](https://homepage.divms.uiowa.edu/~jones/voting/diode/evt06paper.pdf).)
+Unlike bit-banged serial communication over GPIO, UART chips most likely have more than just rule-based limitations on Tx and Rx pin assignment. However, more assurance should be sought. Unidirectionality of communication can be guaranteed with a simple hardware device called **data diode** that is placed in-between the sending and receiving UART interfaces. Data diode is a device that takes advantage of the fundamental laws of physics to define the direction of data flow. The data diode used in TFC is a slight modification to [the design by the pseudonym Sancho P](https://imgur.com/a/5Cv19). (Earlier data diode designs are based on [the paper by Douglas W. Jones and Tom C. Bowersox on RS232 data diodes](https://homepage.divms.uiowa.edu/~jones/voting/diode/evt06paper.pdf).)
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/7_data_diode_circuit.jpg)
 [Data diode circuit diagram](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/7_data_diode_circuit.jpg)
@@ -95,7 +95,7 @@ The hardware configuration that combines the data diodes with split TCB has impr
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb2.png)
 [Split TCB](https://www.cs.helsinki.fi/u/oottela/wiki/security_design/8_split_tcb2.png)
 
-The data diodes in the illustration above are denoted with the standard diode symbol: Data can flow through them in the forward direction (indicated by the triangle-shaped arrowhead), but not in the reverse direction. The puzzled invader represents malware/attacker unable to achieve it's goal, that is, propagate further and/or access sensitive content.
+The data diodes in the illustration above are denoted with the standard diode symbol: Data can flow through them in the forward direction (indicated by the triangle-shaped arrowhead), but not in the reverse direction. The puzzled invader represents malware/attacker unable to achieve its goal, that is, propagate further and/or access sensitive content.
 
 
 ## Security overview and roles of TFC computers
@@ -312,7 +312,7 @@ The purpose of Argon2 is to stretch a password into a 256-bit key. Argon2 featur
  
 The function also takes a salt (256-bit random value in this case) that prevents rainbow-table attacks, and forces each attack to take place against an individual (physically compromised) TFC-endpoint, or PSK transmission media.
  
-The Argon2 version used is the Argon2id, that is the current recommendation of the [draft RFC](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-06#section-9.4). Argon2id uses data-independent memory access for the first half of the first iteration, and data-dependent memory access for the rest. This provides a lot of protection against TMTO attacks which is great because most of the expected attacks are against physically compromised data storage devices where the encrypted data is at rest. Argon2id also adds some security against side-channel attacks that malicious code injected to the Destination Computer might perform. Considering these two attacks, Argon2id is the most secure
+The Argon2 version used is the Argon2id, that is the current recommendation of the [draft RFC](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-12#section-7.4). Argon2id uses data-independent memory access for the first half of the first iteration, and data-dependent memory access for the rest. This provides a lot of protection against TMTO attacks which is great because most of the expected attacks are against physically compromised data storage devices where the encrypted data is at rest. Argon2id also adds some security against side-channel attacks that malicious code injected to the Destination Computer might perform. Considering these two attacks, Argon2id is the most secure
 choice.
 
 The implementation of Argon2 used in TFC is the [argon2_cffi](https://github.com/hynek/argon2_cffi) that provides C-bindings for the algorithm's [reference C implementation](https://github.com/P-H-C/phc-winner-argon2).
@@ -339,7 +339,7 @@ on [[**BSI p.19**]](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publicat
 
                 X448 private keys          Other TFC keys
                         ↑                         ↑
-                 OS random engine          BLAKE2b (by TFC)
+                (OS random engine)         BLAKE2b (by TFC)
                         ↑                         ↑
                         └────────┐       ┌────────┘
                                 GETRANDOM()
@@ -580,7 +580,7 @@ entropy is correct.
 
 #### BLAKE2 compression
 
-The output of `getrandom()` is further compressed with BLAKE2b. The preimage resistance of the hash function protects the internal state of the entropy pool just in case some user decides to modify the source to accept pre-4.8 Linux kernel that has no backtracking resistance. Another reason for the hashing is its [recommended by djb](https://media.ccc.de/v/32c3-7210-pqchacks#video&t=1116).
+The output of `getrandom()` is further compressed with BLAKE2b. The preimage resistance of the hash function protects the internal state of the entropy pool just in case some user decides to modify the source to accept pre-4.8 Linux kernel that has no backtracking resistance. Another reason for the hashing is, it's [recommended by djb](https://media.ccc.de/v/32c3-7210-pqchacks#video&t=1116).
 
 Since BLAKE2b only produces [1..64 byte digests](https://blake2.net/), its use limits the size of the generated keys to 64 bytes. This is not a problem for TFC because again, the largest key it generates is the 56-byte X448 private key.
 </details>
@@ -593,15 +593,15 @@ In hash ratchet, the message key (denoted with **K<sub>M</sub>**) is passed thro
 
 In the situation where one or more packets have dropped, the encryption key determined by the hash ratchet state of the Transmitter Program will have advanced further, than what the decryption key of the Receiver Program's hash ratchet state would expect. To determine the unknown offset, the Receiver Program needs to know how many times the Transmitter Program had at that point passed the initial message key through the KDF. This information is delivered using a value called the hash ratchet counter (harac for short). 
 
-The harac is a 64-bit zero-padded bit string. The counter space might sound small, but even at a fictitious rate of 5 billion packets per second, it would last for more than 100 years.
+The harac is a 64-bit zero-padded bit string. The counter space might sound small (when compared to key space), but even at a fictitious rate of 5 billion packets per second, it would last for more than 100 years.
 
-The harac is delivered next to the forward secret assembly packet. It is encrypted with a static key called the header key (denoted with **K<sub>H</sub>**). The header key is generated independently, or it is domain-separated from the X448 shared key using the KDF. Static nature of the header key is not a problem as the nonce space is massive (192 bits). The primary function of harac encryption is to provide authenticity with the Poly1305 MAC, as maliciously altered harac value would DoS the Receiver Program as it would try to catch up with a purported ratchet state that claims to be, e.g., hundred million derivations ahead of the Receiver Program's ratchet state. The secondary function is to provide confidentiality to the number of sent packets the value reveals.
+The harac is delivered next to the forward secret assembly packet. It is encrypted with a static key called the header key (denoted with **K<sub>H</sub>**). The header key is generated independently (when PSK is used), or it is domain-separated from the X448 shared key using the KDF. The static nature of the header key is not a problem as the nonce space is massive (192 bits). The primary function of harac encryption is to provide authenticity with the Poly1305 MAC, as maliciously altered harac value would DoS the Receiver Program as it would try to catch up with a purported ratchet state that claims to be, e.g., hundred million derivations ahead of the Receiver Program's ratchet state. The secondary function is to provide confidentiality to the number of sent packets the harac value reveals.
 
-The harac also has a secondary purpose: it serves as a deterministic, never repeating counter that is mixed together with the previous key when hashing. This ensures that the keys will never fall into a short cycle. 
+The harac also has a secondary purpose: it serves as a deterministic, never repeating counter that is mixed together with the previous message key when deriving the next one. This ensures that the message keys will never fall into a short cycle. 
 
 When the Receiver Program receives a packet, it will first decrypt the harac using the header key. If the decrypted harac indicates packets have dropped, Receiver Program will display a notification about the missed packets. It will then catch up with the purported ratchet state. If decryption of the assembly packet with the derived message key is successful, Receiver Program will store the next unused message key and harac value to the key database.
 
-One thing to consider is, frenemies (malicious contacts) are always able to perform the DoS attack (described above) against user's Receiver Program. Receiver Program will prompt the user to verify whether or not they would like to catch up with the ratchet state, but preventing the attack is a hard problem because the contact could send multiple packets that are just below the set warning threshold (100,000 missed packets). Such attacks can, however, be detected by multiple notifications of Receiver Program, and it should be dealt by removing the contact from TFC.
+One thing to consider is, frenemies (malicious contacts) are always able to perform the DoS attack (described above) against user's Receiver Program. Receiver Program will prompt the user to verify whether or not they would like to catch up with the ratchet state, but preventing the attack is a hard problem because the contact could send multiple packets that are just below the set warning threshold (100,000 missed packets). Such attacks can, however, be detected by multiple notifications of Receiver Program, e.g. `Warning, 99999 messages from contact Chuck were missed`, and it should be dealt by removing the contact from TFC.
 
 TFC does not use Signal-style double-ratchet (hash-ratchet + Diffie-Hellman ratchet) because it would require the user to manually type a new public key from Receiver Program to Transmitter Program after every received message; Such a protocol would be unusable. TFC does, however, allow users to switch to new keys by re-adding the contact and re-exchanging keys. This procedure does not mix in entropy from the previous ratchet, as due to the risk of dropped packets, user and contact might end up in inconsistent state by deriving different keys. This would create a lot of hassle, from which TFC could not recover without creating completely new keys.
 
@@ -622,7 +622,7 @@ The future secrecy property in Signal also avoids the issue of using weak keys f
 Since ciphertexts are signed with symmetric Poly1305 MACs (as opposed to digital signatures in, e.g., PGP and iMessage), messages in TFC do not include cryptographic proofs about message's authorship. The conversing parties -- Alice and Bob -- are both in possession of the symmetric keys they use to sign and verify messages they send each other. The shared key means Alice can be sure Bob was the sender of the message (because she knows it was not her), but also, that Alice cannot show the message to a third party and prove Bob wrote it because Alice could also have created the message and the MAC.
 
 
-##### On MAC publishing
+##### On OTR MAC-key publishing
 
 [OTR-protocol](https://otr.cypherpunks.ca/Protocol-v3-4.1.1.html) has an interesting feature: it publishes expired MAC keys after the session ends. The publishing allows any third party to forge conversations afterwards. TFC is unable to do this because hash ratchets are deterministic; Even if the Poly1305 MAC keys were domain separated from the hash ratchet's message keys, Receiver Program of Alice could not notify Transmitter Program of Bob which messages it has received. Because in TFC the session lasts until the users perform the next key exchange, the only way to publish MAC keys would be at some point in a trailing message.
 
@@ -706,11 +706,11 @@ Unfortunately, the message log database cannot be effectively padded, so it leak
 
 ## Secure communication between Source and Destination Computer
 
-Messaging applications have practically always consisted of two parts: the input box and the conversation window. In TFC, the Transmitter Program is essentially the input box (with visible input history and key/contact management interfaces), and the Receiver Program is the conversation window. To decrypt messages from Bob, the Receiver Program of Alice must have a copy of the symmetric encryption key used by the Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Bob must also be displayed by his Receiver Program. This means Bob's Receiver Program must also have a copy of the symmetric key. As the Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from his Source Computer is needed. Additionally, Transmitter and Receiver Programs need to have a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, the Receiver Program should be managed via the Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from the Source Computer to the Destination Computer?
+Messaging applications have practically always consisted of two parts: the input box and the conversation window. In TFC, the Transmitter Program is essentially the input box (with visible input history and key/contact management interfaces), and the Receiver Program is the conversation window. To decrypt messages from Bob, the Receiver Program of Alice must have a copy of the symmetric message key used by the Transmitter Program of Bob. To make conversation easy to follow on one screen, messages sent by Bob must also be displayed by his Receiver Program. This means Bob's Receiver Program must also have a copy of the message key. Again, as the Receiver Program is not trusted to generate keys for communication purposes, a way to deliver them from his Source Computer is needed. Furthermore, the Transmitter and Receiver Program of each user need to share a synchronized state (e.g., settings and active conversation window). To maintain that, instead of entering commands into two computers every time, the Receiver Program should be managed via the Transmitter Program to the furthest extent with commands. But how should the commands and symmetric message keys be delivered from the Source Computer to the Destination Computer?
 
 Removable media is slow, introduces a running cost and risks data remanence that endangers forward secrecy. Separate direct data diode enforced channel from Source to Destination Computer is problematic as serial name (e.g. `/dev/ttyUSB0`) mapping is not persistent. Even with UIDs and dedicated interfaces, users could still misconfigure data diode wiring: Source Computer might, therefore, output sensitive data intended for Destination Computer to Networked Computer. In such case infected Networked Computer and Destination Computer might fool the user into thinking data was correctly sent: Source Computer cannot tell to what device it is outputting data. Destination Computer, on the other hand, might accept volatile commands from the Networked Computer (that appear to come from the Source Computer over the trusted channel), and for example remove log files or worse, PSKs that might have been exchanged over meetings that required expensive travel.
 
-Commands and message keys need to be encrypted before delivery, and in such case, users might as well route them via the Networked Computer: This simplifies the hardware layout significantly and reduces cost. The symmetric encryption key for this purpose is called the `local key`, and it needs to be delivered from Source Computer to Destination Computer somehow. The key should definitely not be derived from a password, because [users choose on average 40-bit passwords](https://www.microsoft.com/en-us/research/publication/a-large-scale-study-of-web-password-habits/) and brute forcing such key space would be trivial. As stated above, public key cryptography is a bad idea as Destination Computer might have been compromised with a magic packet received via the Networked Computer. Were the computer use a key pair determined by Mallory, she could undetectably derive the shared key by combining the known Receiver Program's private key with the Transmitter Program's public key (as it transits through the Networked Computer). Delivering the key via removable media or trusted serial interface has the same problems as in the cases described above regarding message key or command delivery.
+Commands and message keys need to be encrypted before delivery, and in such case, users might as well route them via the Networked Computer: This simplifies the hardware layout significantly and reduces cost. The symmetric encryption key for this purpose is called the `local key`, and it needs to be delivered from Source Computer to Destination Computer somehow. The key should definitely not be derived from a password, because [users choose on average 40-bit passwords](https://www.microsoft.com/en-us/research/publication/a-large-scale-study-of-web-password-habits/) and brute forcing such key space would be trivial. As stated above, public key cryptography is a bad idea as the Destination Computer might have been compromised with a magic packet received via the Networked Computer. Were the Receiver Program generate a key pair determined by Mallory, she could undetectably derive the shared key by combining the known Receiver Program's private key with the Transmitter Program's public key (as it transits through the Networked Computer). Delivering the key via removable media or trusted serial interface has the same problems as in the cases described above regarding message key or command delivery.
 
 The following image describes how the local key is delivered from the Source Computer to the Destination Computer.
 
@@ -758,13 +758,13 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
 
 1. The Relay Program generates an ephemeral X448 private key **K<sub>S</sub>** for the session and derives a public key **K<sub>P</sub>** from that.
 
-2. The Transmitter Program generates a long-term ed25519 private key **K<sub>OS</sub>** for the Onion Service, and a confirmation code **cc**, and sends them to the Relay Program.
+2. The Transmitter Program generates a long-term ed25519 private key **K<sub>OS</sub>** for the Onion Service, and an ephemeral confirmation code **cc**, and sends them to the Relay Program.
  
 3. The Relay Program uses **K<sub>OS</sub>** to set up a v3 Tor Onion Service (aka Tor Hidden Service).
 
 4. The Relay Program displays the confirmation code **cc** to the user.
 
-5. The user types the **cc** to their Transmitter Program so the program knows the Onion Service private key was successfully delivered and that local key delivery can begin.
+5. The user types the **cc** to their Transmitter Program so the program knows the Onion Service private key was successfully delivered (and that if necessary, the local key delivery can begin).
 
     **NOTE: The local key setup takes place at this point during the first run.**
 
@@ -774,7 +774,7 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
 
 8. Alice and Bob type each other's TFC account, nick and preferred key exchange method into their Transmitter Program.
 
-9. The Transmitter Program stores the contact's TFC-account and forwards it to the user's Relay Program on Networked Computer. (Transmitter Program will deliver the Onion addresses of existing contacts to the Relay Program along with the Onion Service ed25519 private key every time it starts).
+9. The Transmitter Program stores the contact's TFC-account and forwards it to the user's Relay Program on Networked Computer. (Transmitter Program will deliver the Onion Addresses of existing contacts to the Relay Program along with the Onion Service ed25519 private key every time it starts).
 
 10. The TFC account is the v3 Onion Service URL without `http://` and `.onion`. (Note that despite the protocol claiming to be HTTP, all connections to `.onion` servers are encrypted using TLS (HTTPS)-equivalent encryption.) For example
 
@@ -790,7 +790,7 @@ Before user's TFC setup can exchange encrypted messages, files or public keys (*
     * `http://alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid.onion` for Alice
     * `http://bobpkjrwo7i3xtryurt4ab4nmo376as7axju5lzimmecrehhzlga56qd.onion` for Bob 
 
-    Since the Onion address authenticates the Tor Onion Service, **K<sub>P</sub>** obtained from the server can be assumed to be authentic.
+    Since the Onion Address authenticates the Tor Onion Service, **K<sub>P</sub>** obtained from the server can be assumed to be authentic.
 
 11. Once the public key of the contact's Relay Program is obtained, the user's Relay Program combines its private key with the contact's public key to derive the X448 shared key **SSK**: 
 
@@ -816,26 +816,30 @@ Security is provided by the following properties:
 
 * The address of the Onion Service that belongs to Bob is pinned to Alice's Transmitter and Relay Programs: Malicious contact Chuck is, therefore, unable to change the URL Alice's Relay Program connects to, so they are unable to change the URL token public key **K<sub>P</sub>**.
 * The private key **K<sub>OS</sub>** never leaves the Networked Computer, and deriving the private key from the Onion address is as hard as [ECDLP](https://en.wikipedia.org/wiki/Discrete_logarithm#Cryptography) for Curve25519. Chuck is, therefore, unable to create an Onion Service with an identical Onion-address.
-* Upon connection, the purported path is validated in constant time to prevent side-channel attacks from leaking the **SSK**. Chuck is, therefore, unable to obtain the path to request packets it is not authorized to receive. Deriving the SSK from the public key is as hard as ECDLP for Curve448.
+* Upon connection, the purported path is [validated in constant time](https://github.com/maqp/tfc/blob/2d33fcf3e99031bda47154cff91256484e255257/src/relay/server.py#L48) to prevent side-channel attacks from leaking the **SSK**. Chuck is, therefore, unable to obtain the path to request packets it is not authorized to receive. Deriving the **SSK** from the public key is as hard as ECDLP for Curve448.
 
 The key exchange used to derive URL token is not authenticated via any means other than by the v3 Onion address in the TFC account. The reason for this is Mallory who has compromised the Networked Computer has access to private keys related to the Onion Service in any case. However, while in such situation the outer layer of encryption and possibly the anonymity Tor provides is lost, the situation is similar to that when the outer layer of Signal's encryption (TLS) is broken: There still exists an inner layer of end-to-end encryption that protects the content. The key exchanges related to the inner layer are explained right after the next chapter.
 
 
 #### Contact requests
 
-One aspect not mentioned above is only one party needs to obtain the authentic TFC account of another user. When the Relay Program attempts to connect to an Onion Service, if no key exchange has yet been performed, the Onion Service will be reported by the Transmitter Program to be a pending contact. For each pending contact, the Relay Program will first keep sending a contact request by connecting to 
+One aspect not mentioned above is, only one party needs to obtain the authentic TFC account of another user. When Transmitter Program sends  details about contact(s) to Relay Program, the contacts -- with whom the user has not exchanged keys yet -- are marked as pending pending contacts. E.g., when Alice adds Bob as a new contact, her Relay Program will learn that Bob is a pending contact. This in turn causes the Relay Program of Alice to repeatedly send a contact request to Bob by connecting to 
 
     http://bobpkjrwo7i3xtryurt4ab4nmo376as7axju5lzimmecrehhzlga56qd.onion/contact_request/alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid
 
-until the Onion Service acknowledges it has received the contact request. The Relay Program of the user will then load the public key used in URL token derivation, and wait if the requested contact accepts the contact request by connecting to the user's Onion Service, deriving the SSK, and offering the TFC data (Transmitter Program's X448 public key or first PSK-message) via the `<address>.onion/<SSK>/messages` path. Until then, there is no way for the initializer to know if the other party has accepted the contact request.
+until Bob's Onion Service acknowledges it has received the contact request. The Relay Program of Alice will then load Bob's URL-token related public key from his Onion Service, and derive the URL-token. Finally, Alice's Relay Program starts polling the `<address>.onion/<SSK>/messages` and `<address>.onion/<SSK>/files` paths for incomiong TFC data. 
+
+The Onion Service of Bob will keep returning empty responses, until Bob accepts the contact request by adding Alice's TFC-account. This causes Bob's Relay Program to connect to Alice's Onion Service, and request the URL-token related public key. Bob's Relay Program will then derive the URL-token, and offer TFC data (Transmitter Program's X448 public key, or the first PSK-message) via the `<address>.onion/<SSK>/messages` path.
+
+Thus, until Bob accepts Alice's contact request, there is no way for Alice to know if Bob has seen and/or accepted the contact request.
  
 ##### Abuse potential
 
-While TFC by default only shows each contact request once per session, there is no computational overhead* to generate valid Onion Addresses. The abuse potential of the anonymous contact request is an unfortunate side effect: Since contact requests can't require authentication, attackers can anonymously spam random contact requests to a known Onion URL. It is therefore recommended the user keeps their TFC account secret. This also prevents unauthorized users from knowing when the user's TFC is running. 
+While TFC by default only shows each contact request once per session, there is no computational overhead* to generate valid Onion Addresses. The abuse potential of the anonymous contact request is an unfortunate side effect: Since contact requests can't require authentication, attackers can spam random contact requests anonymously to a known Onion URL. It is therefore recommended the user keeps their TFC account secret. Keeping the TFC account secret is also the only mitigation available to hide when the user's TFC endpoint is running. This is because the `prop224 basic_auth` functionality hasn't been implemented yet for v3 Onion Services.
 
-The attack is not expected to be a major issue as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam would turn out to be a problem, contact requests can optionally be turned off with the command `/set accept_contact_requests False`. Disabling the contact requests is not visible to the attacker in any way: the server will still report it has acknowledged the contact request. Disabling the contact requests also does not block adding contacts completely, as the built-in mechanism isn't the only way to exchange Onion Addresses.
+Such a spam attack is not expected to be a major issue, as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam would turn out to be a problem, contact requests can optionally be turned off with the command `/set accept_contact_requests False`. Disabling the contact requests is not visible to the attacker in any way: the server will still report it has acknowledged the contact request. Disabling the contact requests does not block adding contacts completely, as the built-in mechanism to isn't the only way to exchange Onion Addresses.
 
-*One possibility to deal with this issue would be to only display vanity Onion Addresses that have their first `n` characters fixed to some value. For example, by accepting only requests from unique Onion Service accounts that start with e.g. `tfc`, it would force the attacker to generate on average 32,768 keys for every spam request. Setting such limits can however hurt the users on slower hardware, and in some situations such as e.g. having hard copies of TFC accounts would reveal the purpose of the Onion addresses to a third party who finds the list. 
+*One possibility to mitigate this issue, would be to only display vanity Onion Addresses that have their first `n` characters fixed to some value. For example, by accepting only requests from unique Onion Service accounts that start with e.g. `tfc`, it would force the attacker to generate on average 32,768 keys for every spam request. Setting such limits can however hurt the users on slower hardware, and in some situations such as having hard copies of TFC accounts, would reveal the purpose of the Onion Addresses to a third party, who finds the list. 
 
 
 ### X448
@@ -851,9 +855,9 @@ The X448 key exchange is described in the following image:
 
 2. The public key **K<sub>P</sub>** is sent to the contact as **TFC DATA** via the Tor Onion Service (explained above).
 
-3. The Relay Program of the user displays the contact's public key **K<sub>P'</sub>** once the Relay Programs have connected to each other.
+3. The Relay Program of the user displays the contact's public key **K<sub>P'</sub>** once the Relay Programs have connected to each other. Bitcoin's Wallet Import Format (Base58 with checksum) is again used here. However, whereas the local key decryption key uses the Mainnet header, X448 public keys use the Testnet headers. This way the user is unable to accidentally enter the wrong type of key to the wrong field. 
 
-4. The user manually types the contact's public key **K<sub>P'</sub>** to their Transmitter Program. Bitcoin's Wallet Import Format is again used here. However, whereas the local key decryption key uses the Mainnet header, X448 public keys use the Testnet headers. This way the user is unable to accidentally enter the wrong type of key to the wrong field.
+4. The user manually types the contact's public key **K<sub>P'</sub>** to their Transmitter Program. 
 
 5. The Transmitter Program derives the X448 shared secret from the private key **K<sub>S</sub>** of user and the public key **K<sub>P'</sub>** of contact. Because the raw bits of the X448 shared secret might not be uniformly distributed in the keyspace (i.e. bits might have bias towards 0 or 1), Transmitter Program passes the raw shared secret through a computational extractor (BLAKE2b CSPRF in this case) to ensure uniformly random shared key. The Transmitter Program uses this shared key as a source key, and feeds it together with a public key (counter) and the type of the key (context variable), into a KDF (BLAKE2b) to derive unidirectional message and header subkeys and fingerprints:
 
@@ -889,7 +893,7 @@ If a MITM attack is detected during the fingerprint comparison, users should sel
 
 * They should try again later (which results in different Tor circuit) 
 * If the users know each other in real life and are able to, they should meet and exchange PSKs.
-* Only if the users have no other contacts, they could also try deleting the `$HOME/tfc/user_data` directory and starting fresh with completely new Onion Service addresses. This will destroy all user data, keys, and logs, and should be avoided.
+* Only if the users have no other contacts, they could also try deleting the `$HOME/tfc/user_data` directory and starting fresh with completely new Onion Service addresses. This will destroy all user data, keys, and logs, and should be done only as a last resort.
 
 TFC uses well-thought-out design for fingerprints: Instead of just using hashes of public keys, fingerprints are domain separated, derived keys: they cannot be correlated with public keys without knowing the X448 shared key. To understand the security benefit, assume a scenario where the fingerprints users compare are regular hashes of public keys. In a situation where the Networked Computer running Tails has been compromised to the point the adversary can monitor public keys the Source Computer outputs via the serial link, the adversary can associate the public key with a particular endpoint but isn't able to tell to whom the endpoint belongs. 
     
@@ -944,13 +948,13 @@ The PSK exchange protocol is as follows.
     
     * Delivery on a separate security device (e.g., a [Yubikey](https://www.yubico.com/)).
     
-    * **Passwords should not be included on PSK delivery media itself. This prevents a single point of  failure for PSK deliver. Furthermore the PSK already contains the 256-bit salt that is essentially the same thing.**
+    * **Passwords should not be included on PSK delivery media itself. This prevents a single point of failure for PSK delivery. Furthermore the PSK already contains the 256-bit salt that is essentially the same thing.**
 
 9. The user places the removable media of the contact to their **Destination Computer** and issues the command `/psk` to their Transmitter Program. The program forwards the command to the Receiver Program that then opens the PSK selection prompt. The user selects the PSK file from the removable media.
 
     #### WARNING! If the user connects the contact's PSK transmission media into their Source Computer instead of their Destination Computer, all security of the user's TFC endpoint must be assumed to have been lost permanently. This is because the Source Computer might now have been infected, and it might export private keys to the Networked Computer when the user is not looking.
     
-    #### WARNING! If the PSK is exchanged with an untrustworthy contact whose device contains malware and a covert wireless exfiltration channel, all security is again, lost. PSKs must never be exchanged with people the user does not know well. A wise precaution is to copy the PSK file from the thumb drive to the Destination Computer's disk and to remove the thumb drive before even starting TFC.
+    #### WARNING! If the PSK is exchanged with an untrustworthy contact whose device contains malware and a covert wireless exfiltration channel, all security is again, lost. PSKs must never be exchanged with people the user does not know well. A wise precaution is to copy the PSK file from the thumb drive to the Destination Computer's disk and to remove the thumb drive before even starting TFC's Receiver Program. Another way to add security is to use dedicated buffer computer (e.g. a netbook) running Tails to copy the PSK file to a thumb drive the user has bought themselves. While this doesn't prevent software implants, it does reduce the risk of covert transmitters in PSK delivery hardware exfiltrating TFC databases.
 
 10. The user enters the password **Pwd'** as told by their contact into their Receiver Program, using the keyboard of the Destination Computer.
 
@@ -1103,18 +1107,18 @@ Unaddressed covert channels could be used to exfiltrate data from the split TCB:
      
     * Malware could exfiltrate data from the Destination Computer with emissions
         * Electromagnetic channels (eavesdropped by the antenna of a nearby smartphone/implant)
-            * Memory bus ([GSMem](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-guri.pdf))
+            * Memory bus ([GSMem](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-guri.pdf), [Air-Fi](https://arxiv.org/pdf/2012.06884.pdf))
             * Video card pixel clock ([AirHopper](https://ieeexplore.ieee.org/document/6999418))
             * USB cable as an antenna ([USBee](https://arxiv.org/pdf/1608.08397.pdf))
             * GPIO/UART/PWM ([Funtenna](http://www.funtenna.org/CuiBH2015.pdf))
             * Magnetic fields ([MAGNETO](https://arxiv.org/pdf/1802.02317.pdf))
         * Thermal channel (eavesdropped by a nearby temperature sensor / thermal camera)
-            * Artificial workload ([BitWhisper](https://arxiv.org/pdf/1503.07919.pdf))
+            * Artificial workload ([BitWhisper](https://arxiv.org/pdf/1503.07919.pdf), [HOTSPOT](https://info.computer.org/csdl/proceedings-article/eisic/2019/09108874/1kpIMnuQkdG))
             * HVAC systems connected to TCB-side network ([HVACKer](https://arxiv.org/pdf/1703.10454.pdf))
         * Power lines (eavesdropped by tapping into the main electrical service panel of the building)
             * Controlled power consumption ([PowerHammer](https://arxiv.org/pdf/1804.04014.pdf))
         * Acoustic channel (eavesdropped by a nearby microphone or laser microphone that has line-of-sight)
-            * Fan pitch changes ([Fansmitter](https://arxiv.org/pdf/1606.05915.pdf))
+            * Fan pitch changes ([Fansmitter](https://arxiv.org/pdf/1606.05915.pdf), [AiR-ViBeR](https://arxiv.org/pdf/2004.06195.pdf))
             * Mechanical drive (ROM, HDD etc) sounds ([DiskFiltration](https://arxiv.org/pdf/1608.03431.pdf))
             * Inaudibly high sounds from speakers to mics ([O`Malley, Choo](https://aisel.aisnet.org/cgi/viewcontent.cgi?referer=&httpsredir=1&article=1168&context=amcis2014), [Hanspach, Goetz](http://www.jocm.us/uploadfile/2013/1125/20131125103803901.pdf))
             * Inaudibly high sound from speakers to speakers ([MOSQUITO](https://arxiv.org/pdf/1803.03422.pdf))

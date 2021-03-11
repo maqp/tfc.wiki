@@ -269,13 +269,20 @@ Make sure to double-check that you copied the correct command into each terminal
 
 ### 7. Create dom0 policy files
 
-The installation of TFC on the three VMs takes a few minutes. In the meantime, you should open the dom0 terminal and type these two commands into dom0's terminal. These commands set the policies that allow the VMs to talk to one another over qrexec.
+The installation of TFC on the three VMs takes a few minutes. In the meantime, you should open the dom0 terminal 
+
+
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/44_dom0_launch_terminal.png)
+[Launching dom0 terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/44_dom0_launch_terminal.png)
+
+and type these two commands into dom0's terminal. These commands set the policies that allow the VMs to talk to one another over qrexec.
 
     echo "TFC-Source TFC-Networker allow" > /etc/qubes-rpc/policy/tfc.SourceNetworker
     echo "TFC-Networker TFC-Destination allow" > /etc/qubes-rpc/policy/tfc.NetworkerDestination
 
-![](https://i.imgur.com/4dVMgAY.png)<br>
-[Adding the dom0-side qrexec policy](https://i.imgur.com/4dVMgAY.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/45_dom0_commands.png)<br>
+[Launching dom0 terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/45_dom0_commands.png)
+
 
 ### 8. Disable network from Source and Destination VM
 
@@ -288,8 +295,8 @@ Repeat following steps for both `TFC-Source` and `TFC-Destination` VMs:
 4. Select `(none)` in the drop-down menu
 5. Click `OK` in the bottom right corner.
 
-![](https://i.imgur.com/IDZ2Xb9.png)
-[VM settings with disabled networking](https://i.imgur.com/IDZ2Xb9.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/46_disable_networking.png)
+[Disable Source/Destination VM networking](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/46_disable_networking.png)
 
 Remember to repeat this for the `TFC-Destination` VM!
 

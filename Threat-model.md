@@ -15,8 +15,8 @@ TFC runs in three distinct configurations that offer varying levels of endpoint 
 * Qubes-isolated configuration (high security)
 * Local testing configuration (low security)
 
-![](https://i.imgur.com/MeduSz4.png)
-[TFC configurations (even larger image)](https://i.imgur.com/4tGyUBU.jpg)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/threat_model/tfc-configurations_small2.png)
+[TFC configurations (even larger image)](https://www.cs.helsinki.fi/u/oottela/wiki/threat_model/tfc-configurations2.png)
 
 While the configurations are inter-compatible in use, the user and their peers **must all** collectively select the configuration they consider secure enough for their needs.
 
@@ -96,25 +96,25 @@ As long as the user has a way (face-to-face meeting with the developer or web of
 
 * In addition to these channels, multiple covert ones -- that could leak or be used to exfiltrate keys from Source or Destination Computer -- have been found:
      
-    * Malware could exfiltrate data from Destination Computer with emissions
-        * Electromagnetic channels (eavesdropped by the antenna of nearby smartphone/implant)
-            * Memory bus ([GSMem](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-guri.pdf))
+    * Malware could exfiltrate data from the Destination Computer with emissions
+        * Electromagnetic channels (eavesdropped by the antenna of a nearby smartphone/implant)
+            * Memory bus ([GSMem](https://www.usenix.org/system/files/conference/usenixsecurity15/sec15-paper-guri.pdf), [Air-Fi](https://arxiv.org/pdf/2012.06884.pdf))
             * Video card pixel clock ([AirHopper](https://ieeexplore.ieee.org/document/6999418))
             * USB cable as an antenna ([USBee](https://arxiv.org/pdf/1608.08397.pdf))
             * GPIO/UART/PWM ([Funtenna](http://www.funtenna.org/CuiBH2015.pdf))
             * Magnetic fields ([MAGNETO](https://arxiv.org/pdf/1802.02317.pdf))
-        * Thermal channel (eavesdropped by nearby temperature sensor / thermal camera)
-            * Artificial workload ([BitWhisper](https://arxiv.org/pdf/1503.07919.pdf))
+        * Thermal channel (eavesdropped by a nearby temperature sensor / thermal camera)
+            * Artificial workload ([BitWhisper](https://arxiv.org/pdf/1503.07919.pdf), [HOTSPOT](https://info.computer.org/csdl/proceedings-article/eisic/2019/09108874/1kpIMnuQkdG))
             * HVAC systems connected to TCB-side network ([HVACKer](https://arxiv.org/pdf/1703.10454.pdf))
         * Power lines (eavesdropped by tapping into the main electrical service panel of the building)
             * Controlled power consumption ([PowerHammer](https://arxiv.org/pdf/1804.04014.pdf))
         * Acoustic channel (eavesdropped by a nearby microphone or laser microphone that has line-of-sight)
-            * Fan noise pitch changes ([Fansmitter](https://arxiv.org/pdf/1606.05915.pdf))
+            * Fan pitch changes ([Fansmitter](https://arxiv.org/pdf/1606.05915.pdf), [AiR-ViBeR](https://arxiv.org/pdf/2004.06195.pdf))
             * Mechanical drive (ROM, HDD etc) sounds ([DiskFiltration](https://arxiv.org/pdf/1608.03431.pdf))
             * Inaudibly high sounds from speakers to mics ([O`Malley, Choo](https://aisel.aisnet.org/cgi/viewcontent.cgi?referer=&httpsredir=1&article=1168&context=amcis2014), [Hanspach, Goetz](http://www.jocm.us/uploadfile/2013/1125/20131125103803901.pdf))
             * Inaudibly high sound from speakers to speakers ([MOSQUITO](https://arxiv.org/pdf/1803.03422.pdf))
             * Motherboard capacitor squeal ([Genkin, Shamir, Tromer](https://www.cs.tau.ac.il/~tromer/papers/acoustic-20131218.pdf))
-        * Optical channel (eavesdropped by camera in space / outside the window)
+        * Optical channel (eavesdropped by a camera in the space / outside the window)
             * ROM drive tray position ([CDitter](https://www.anfractuosity.com/projects/cditter/))
             * Invisibly fast blinking of screen ([VisiSploit](https://arxiv.org/pdf/1607.03946.pdf))
             * The light of scanner ([Nassi, Shamir, Elovici](https://arxiv.org/pdf/1703.07751.pdf))
@@ -130,6 +130,7 @@ As long as the user has a way (face-to-face meeting with the developer or web of
         * Electromagnetic leaks
             * Display / keyboard cables ([van Eck phreaking / TEMPEST](https://www.cl.cam.ac.uk/~mgk25/ih98-tempest.pdf))
             * CPU Cores ([ODINI](https://arxiv.org/pdf/1802.02700.pdf))
+
 </details>
 
 <details>
