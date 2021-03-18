@@ -101,7 +101,7 @@ Fixed
   the user talks to. High-strength adversaries are assumed to be able to compromise the 
   RAM allocated for the Relay Program so they have access to all plaintext data
   (encrypted/decrypted with the `buffer_key`) anyway. The protection provided by the 
-  `buffer_key` is purely additive: the actual message protection is provided the TFC 
+  `buffer_key` is purely additive: the actual message protection is provided by the TFC 
   message keys that are never available to the Networked Computer.
 
 
