@@ -827,7 +827,7 @@ One aspect not mentioned above is, only one party needs to obtain the authentic 
 
     http://bobpkjrwo7i3xtryurt4ab4nmo376as7axju5lzimmecrehhzlga56qd.onion/contact_request/alicew6wvfxqjqknntxrt6rw3ngwt6hqeqrcgldu47miq2xfzfqhqsid
 
-until Bob's Onion Service acknowledges it has received the contact request. The Relay Program of Alice will then load Bob's URL-token related public key from his Onion Service, and derive the URL-token. Finally, Alice's Relay Program starts polling the `<address>.onion/<SSK>/messages` and `<address>.onion/<SSK>/files` paths for incomiong TFC data. 
+until Bob's Onion Service acknowledges it has received the contact request. The Relay Program of Alice will then load Bob's URL-token related public key from his Onion Service, and derive the URL-token. Finally, Alice's Relay Program starts polling the `<address>.onion/<SSK>/messages` and `<address>.onion/<SSK>/files` paths for incoming TFC data. 
 
 The Onion Service of Bob will keep returning empty responses, until Bob accepts the contact request by adding Alice's TFC-account. This causes Bob's Relay Program to connect to Alice's Onion Service, and request the URL-token related public key. Bob's Relay Program will then derive the URL-token, and offer TFC data (Transmitter Program's X448 public key, or the first PSK-message) via the `<address>.onion/<SSK>/messages` path.
 
