@@ -34,7 +34,7 @@ Fixed
 #### Platform support
 
 * Added support for Python 3.9 and the upcoming *buntu 21.04 releases: TFC installs on current Ubuntu 21.04 daily build, but if the final 
-  release breaks something, TFC's isntaller will be fixed on the April's maintenance update.
+  release breaks something, TFC's installer will be fixed on the April's maintenance update.
 
 
 ---
