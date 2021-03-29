@@ -1,3 +1,28 @@
+# TFC 1.21.04 Update Log
+
+
+#### Dependencies
+
+* Updated
+    - cryptography to 3.4.7
+    - importlib-metadata to 3.9.0
+    - setuptools to 54.2.0
+    - urllib3 to 1.26.4
+    - virtualenv to 20.4.3
+§
+
+#### Security
+
+Fixed
+
+* [CVE-2021-28363](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-28363) which is a vulnerability in the way 
+  the library validates TLS certifiates. This does not concern TFC users as Tor manages the TLS-like encryption when 
+  requests client connects to Onion Services.
+
+
+---
+
+
 # TFC 1.21.03 Update Log
 
 
