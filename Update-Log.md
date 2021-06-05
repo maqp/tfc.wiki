@@ -1,3 +1,46 @@
+# TFC 1.21.06 Update Log
+
+#### Dependencies
+
+* Updated
+    - The Entire Flask ecosystem
+        - Flask to 2.0.1
+        - click to 8.0.1
+        - itsdangerous to 2.0.1
+        - Jinja2 to 3.0.1
+        - MarkupSafe to 2.0.1
+        - Werkzeug to 2.0.1
+    - attrs to 21.2.0
+    - certifi to 2021.5.30
+    - execnet to 1.8.1
+    - importlib-metadata to 4.5.0
+    - more-itertools to 8.8.0
+    - pip to 21.1.1
+    - pydocstyle to 6.1.1
+    - pytest to 6.2.4
+    - pytest-cov to 2.12.1
+    - setuptools to 57.0.0
+    - six to 1.16.0 
+    - typed-ast to 1.4.3 
+    - typing-extensions to 3.10.0.0
+    - urllib3 to 1.26.5
+    - virtualenv to 20.4.6
+    - zipp to 3.4.1
+
+
+#### Security
+
+Fixed
+
+* [PIP #9827 - Don't split git references on unicode separators](https://github.com/pypa/pip/pull/9827) which is a CVE numberless vulnerability that allowed hijack of commit based pinned dependencies. This does not concern TFC users as no commit based pinned dependencies are used, only releases.
+
+* Unencrypted (but authenticated) anonymous installation of apt dependencies is
+  now also encrypted with `apt-transport-https`.
+
+
+---
+
+
 # TFC 1.21.04 Update Log
 
 
@@ -9,14 +52,13 @@
     - setuptools to 54.2.0
     - urllib3 to 1.26.4
     - virtualenv to 20.4.3
-§
 
 #### Security
 
 Fixed
 
 * [CVE-2021-28363](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-28363) which is a vulnerability in the way 
-  the library validates TLS certifiates. This does not concern TFC users as Tor manages the TLS-like encryption when 
+  the library validates TLS certificates. This does not concern TFC users as Tor manages the TLS-like encryption when 
   requests client connects to Onion Services.
 
 
