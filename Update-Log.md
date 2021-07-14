@@ -1,3 +1,29 @@
+# TFC 1.21.07 Update Log
+
+#### Dependencies
+
+* Updated
+    - cffi to 1.14.6
+    - execnet to 1.9.0  
+    - importlib-metadata to 4.6.1
+    - mypy to 0.910 (with following new sub-dependencies)
+      - types-requests 2.25.0
+    - packaging to 21.0
+    - pip to 21.1.3  
+    - pytest-xdist to 2.3.0
+    - requests to 2.26.0 (this finally resolves the pinned idna version)
+      - chardet-normalizer 2.0.1 that replaces chardet sub-dependency
+    - setuptools to 57.1.0  
+    - urllib3 to 1.26.6
+    - virtualenv to 20.5.0 (with following new sub-dependencies)
+        - backports.entry-points-selectable 1.1.0
+        - platformdirs 2.0.2
+    - zipp to 3.5.0
+
+
+---
+
+
 # TFC 1.21.06 Update Log
 
 #### Dependencies
