@@ -32,7 +32,7 @@
     - pip to 21.1.3  
     - pytest-xdist to 2.3.0
     - requests to 2.26.0 (this finally resolves the pinned idna version)
-      - chardet-normalizer 2.0.1 that replaces chardet sub-dependency
+      - charset-normalizer 2.0.1 that replaces chardet sub-dependency
     - setuptools to 57.1.0  
     - urllib3 to 1.26.6
     - virtualenv to 20.5.0 (with following new sub-dependencies)
