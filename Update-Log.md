@@ -1,3 +1,23 @@
+# TFC 1.21.08 Update log
+
+#### Dependencies
+
+* Updated
+    - charset-normalizer to 2.0.3 
+    - pip to 21.2.1
+    - setuptools to 57.4.0
+    - virtualenv to 20.6.0
+        - platformdirs to 2.1.0  
+
+
+#### Stability
+
+* Improved release pipeline to better detect hash mismatches.
+
+
+---
+
+
 # TFC 1.21.07 Update Log
 
 #### Dependencies
