@@ -1,3 +1,13 @@
+# TFC 1.21.09 Update log
+
+#### Stability
+
+* Fixed broken Tails installer.
+
+
+---
+
+
 # TFC 1.21.08 Update log
 
 #### Dependencies
