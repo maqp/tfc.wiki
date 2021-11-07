@@ -94,7 +94,7 @@ The installer is fully automatic. For TCB (Source and Destination Computer) conf
 
 ----
 
-For TCB and Relay configurations, the installer will prompt you to insert the USB-to-serial/TTL adapter. If you intend to use a data diode that uses separate USB adapters for serial conversion, you should select `yes`. If instead you use a data  diode that relies on the built-in serial interface (more common with older hardware), you should select `No`. If the interface is not plugged at this point, serial permissions can not be set for the session, and you must restart your computer before TFC can use the serial port. Note that in the case of Tails configuration, the user `amnesia` is already in the dialout group, thus no restart is required.
+For TCB and Relay configurations, the installer will prompt you to insert the USB-to-serial/TTL adapter. If you intend to use a data diode that uses separate USB adapters for serial conversion, you should insert it at this point before pressing <kbd>Enter</kbd>. If instead you use a data diode that relies on the built-in serial interface (more common with older hardware), you only need to press <kbd>Enter</kbd> to proceed. If the interface is not plugged at this point, serial permissions can not be set for the session, and you must restart your computer before TFC can use the serial port. Note that in the case of Tails configuration, the user `amnesia` is already in the dialout group, thus no restart is required.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)<br>
 [Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)
