@@ -1,3 +1,45 @@
+# TFC 1.21.11 Update log
+
+#### Dependencies
+
+* Updated
+    - argon2-cffi to 21.1.0
+      - cffi to 1.15.0
+      - pycparser to 2.21
+    - cryptography to 35.0.0
+    - Flask to 2.0.2 
+      - click to 8.0.3
+      - importlib-metadata to 4.8.1
+      - zipp to 3.6.0
+      - typing-extensions to 3.10.0.2
+      - Jinja2 to 3.0.2
+      - Werkzeug to 2.0.2
+    - Requests subdependencies
+      - certifi to 2021.10.8
+      - charset-normalizer to 2.0.7
+      - idna to 3.3
+      - urllib3 to 1.26.7
+      - setuptools to 58.5.3 
+    - virtualenv to 20.10.0
+      - distlib to 0.3.3
+      - filelock to 3.3.2
+      - importlib-metadata to 4.8.1
+      - zipp to 3.6.0
+      - platformdirs to 2.4.0
+      - typing-extensions to 3.10.0.2
+
+#### Platform support
+
+* Added support for Zorin OS 16.
+
+
+#### CI
+
+* Updated Travis config to use Focal, added py3.8 and py3.9.
+
+
+---
+
 # TFC 1.21.09 Update log
 
 #### Stability
