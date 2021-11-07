@@ -75,15 +75,15 @@ You should select the `hardware-isolated configuration` when the communication m
 
 ### 3. Execute following one-liner in the terminal:
 
-* Source/Destination Computer (Debian 10.9 / PureOS 9.0 / *buntu 20.04 / Mint 20 / LMDE 4)
+* Source/Destination Computer (Debian / PureOS / *buntu / Mint / LMDE)
 
       c='tcb'; f='6f752f451f2690b54048406b0714a271f827530c995fd4c5875fe26ad9db172f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-* Networked Computer (Debian 10.9 / PureOS 9.0 / *buntu 20.04 / Mint 20 / LMDE 4)
+* Networked Computer (Debian / PureOS / *buntu / Mint / LMDE)
 
       c='relay'; f='6f752f451f2690b54048406b0714a271f827530c995fd4c5875fe26ad9db172f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
-* Networked Computer (Tails 4.19)
+* Networked Computer (Tails)
 
       c='tails'; f='6f752f451f2690b54048406b0714a271f827530c995fd4c5875fe26ad9db172f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; cd $HOME && sudo apt update && sudo apt install apt-transport-https -y && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
@@ -94,7 +94,7 @@ The installer is fully automatic. For TCB (Source and Destination Computer) conf
 
 ----
 
-For TCB and Relay configurations, the installer will prompt you to insert the USB-to-serial/TTL adapter if you intend to use such for the computer. If the interface is not plugged at this point, serial permissions can not be set for the session, and you must restart your computer before TFC can use the serial port. Note that in the case of Tails configuration, the user `amnesia` is already in the dialout group, thus no restart is required.
+For TCB and Relay configurations, the installer will prompt you to insert the USB-to-serial/TTL adapter. If you intend to use a data diode that uses separate USB adapters for serial conversion, you should insert it at this point before pressing <kbd>Enter</kbd>. If instead you use a data diode that relies on the built-in serial interface (more common with older hardware), you only need to press <kbd>Enter</kbd> to proceed. If the interface is not plugged at this point, serial permissions can not be set for the session, and you must restart your computer before TFC can use the serial port. Note that in the case of Tails configuration, the user `amnesia` is already in the dialout group, thus no restart is required.
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)<br>
 [Indication of disabled network interface](https://www.cs.helsinki.fi/u/oottela/wiki/installation/1.png)
@@ -349,7 +349,7 @@ feature to copy values -- that you'd normally need to type by hand -- across VMs
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/58_local_key_pasted.png)
 [Pasted local key decryption key](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/58_local_key_pasted.png)
 
-To stay safe, pay attention to the message on the amount of data copied to the the clipboard. It should say
+To stay safe, pay attention to the message on the amount of data copied to the clipboard. It should say
 
 * 51 bytes for local key decryption key, or
 * 56 bytes for TFC accounts, or
@@ -374,7 +374,7 @@ If however, the threat model does not include a scenario where someone is going 
 
 ### 3. Execute the following one-liner in the terminal:
 
-* `Local testing configuration` (Debian 10.9 / PureOS 9.0 / *buntu 20.04 / Mint 20 / LMDE 4)
+* `Local testing configuration` (Debian / PureOS / *buntu / Mint / LMDE)
 
       c='local'; f='6f752f451f2690b54048406b0714a271f827530c995fd4c5875fe26ad9db172f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
 
