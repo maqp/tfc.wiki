@@ -349,7 +349,7 @@ feature to copy values -- that you'd normally need to type by hand -- across VMs
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/58_local_key_pasted.png)
 [Pasted local key decryption key](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/58_local_key_pasted.png)
 
-To stay safe, pay attention to the message on the amount of data copied to the the clipboard. It should say
+To stay safe, pay attention to the message on the amount of data copied to the clipboard. It should say
 
 * 51 bytes for local key decryption key, or
 * 56 bytes for TFC accounts, or
