@@ -460,7 +460,7 @@ After a hardware event has occurred, the entropy of the event value is estimated
 
 The `input_pool` only keeps track if at one point it has had 128 bits of entropy in it. When that limit is exceeded, the variable `initialized` is set to one. **[BSI p.22]** This level of entropy is reached at early boot phase (by the time the user space boots). [[**LRNG p.6**]](http://www.chronox.de/lrng/doc/lrng.pdf)
 
-Once the `input_pool` is initialized, the ChaCha20 DRNG is reseeded from the input_pool [**[random.c L791]**](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L791) using 128..256 bits of entropy **[BSI pp.27-28]** from the `input_pool` and at that point the DRNG is considered fully seeded [**[random.c L1032]**](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L1032).
+Once the `input_pool` is initialized, the ChaCha20 DRNG is reseeded from the `input_pool` [**[random.c L791]**](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L791) using 128..256 bits of entropy **[BSI pp.27-28]** from the `input_pool` and at that point the DRNG is considered fully seeded [**[random.c L1032]**](https://github.com/torvalds/linux/blob/master/drivers/char/random.c#L1032).
 
 ##### State transition and output of the input_pool
 
