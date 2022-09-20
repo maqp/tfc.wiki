@@ -8,7 +8,7 @@ Use of PSKs provides post-quantum security and is recommended in cases where the
 
 #### 1. Exchange TFC accounts
 
-The TFC accounts should be exchanged using some [authenticated channel](https://en.wikipedia.org/wiki/Secure_channel). An authenticated (and preferrably confidential) channel such as an end-to-end encrypted [Signal](https://signal.org)-call should also be used to agree on the date and location for exchanging the PSK file.
+The TFC accounts should be exchanged using some [authenticated channel](https://en.wikipedia.org/wiki/Secure_channel). An authenticated (and preferably confidential) channel such as an end-to-end encrypted [Signal](https://signal.org)-call should also be used to agree on the date and location for exchanging the PSK file.
 
 The TFC account can also be exchanged in a separate, initial, in-person meeting which allows hiding the TFC account from potential eavesdroppers of the authenticated channel.
 
@@ -86,7 +86,7 @@ To import the PSK, the user must first select the contact, and then enter the co
 
  
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/5.png)
-[Receiver Progam's prompt for PSK file](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/5.png)
+[Receiver Program's prompt for PSK file](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/psk/5.png)
 
  ---
  

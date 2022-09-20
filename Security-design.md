@@ -14,7 +14,7 @@ All proper end-to-end encrypted (E2EE) messaging systems store private key(s) ex
 
 Depending on the protocol design of the messaging system, the exfiltrated private key can be leveraged in a number of passive and active attacks that allow decryption of messages in transit.
 
-A messaging program cannot protect the user by itself. Even if it was somehow perfectly written, it is only a small part of the entire software stack: by compromising, for example, a more trusted part of the operating system, all security the messaging tool can provide is lost. The only way to ensure sensitive data cannot be stolen from the endpoint is to patch all vulnerabilities in all of the programs that the networked TCB consists of. Since this is a practical impossibility, it is usually mitigated with personal security products (PSPs). However, nation-state actors have been found to test their malware is not detected by such utilities. 
+A messaging program cannot protect the user by itself. Even if it was somehow perfectly written, it is only a small part of the entire software stack: by compromising, for example, a more trusted part of the operating system, all security the messaging tool can provide is lost. The only way to ensure sensitive data cannot be stolen from the endpoint is to patch all vulnerabilities in all the programs that the networked TCB consists of. Since this is a practical impossibility, it is usually mitigated with personal security products (PSPs). However, nation-state actors have been found to test their malware is not detected by such utilities. 
 
 >The [requirement list](https://wikileaks.org/ciav7p1/cms/page_12353654.html) of the [CIA's] Automated Implant Branch (AIB) for Grasshopper puts special attention on [PSP avoidance](https://wikileaks.org/ciav7p1/cms/page_14587218.html), so that any Personal Security Products like 'MS Security Essentials', 'Rising', 'Symantec Endpoint' or 'Kaspersky IS' on target machines do not detect Grasshopper elements. [Source](https://wikileaks.org/vault7/#Grasshopper)
 
@@ -229,7 +229,7 @@ The reasons for using XChaCha20-Poly1305 in TFC include
 
 * Conservative 256-bit [key size](https://cr.yp.to/snuffle/keysizes.pdf) that matches the 222.8-bit security of X448, and BLAKE2b (with truncated, 256-bit hashes).
 
-* The Salsa20 algorithm has 14 years of [cryptanalysis](https://en.wikipedia.org/wiki/Salsa20#Cryptanalysis_of_Salsa20) behind it and ChaCha20 has resisted cryptanalysis as well [[1](https://eprint.iacr.org/2007/472.pdf), [2](https://eprint.iacr.org/2015/698.pdf)]. Currently the [best public attack](https://eprint.iacr.org/2016/377.pdf) breaks ChaCha7 in 2<sup>233</sup> operations.
+* The Salsa20 algorithm has 14 years of [cryptanalysis](https://en.wikipedia.org/wiki/Salsa20#Cryptanalysis_of_Salsa20) behind it and ChaCha20 has resisted cryptanalysis as well [[1](https://eprint.iacr.org/2007/472.pdf), [2](https://eprint.iacr.org/2015/698.pdf)]. Currently, the [best public attack](https://eprint.iacr.org/2016/377.pdf) breaks ChaCha7 in 2<sup>233</sup> operations.
 
 * Security against differential and linear cryptanalysis [[1](https://www.cryptrec.go.jp/exreport/cryptrec-ex-2601-2016.pdf), [2](https://eprint.iacr.org/2013/328.pdf)].
 
@@ -304,7 +304,7 @@ The reasons for using Argon2 in TFC include
 
 * scrypt is very complex as it "combines two independent cryptographic primitives (the SHA256 hash function, and the Salsa20/8 core operation), and four generic operations (HMAC, PBKDF2, Block-Mix, and ROMix)." [[p. 10]](https://password-hashing.net/submissions/specs/Catena-v5.pdf) Furthermore, scrypt is "vulnerable to trivial time-memory trade-off (TMTO) attacks that allows compact implementations with the same energy cost." [[p. 2]](https://github.com/P-H-C/phc-winner-argon2/blob/master/argon2-specs.pdf)
 
-* Of all of the PHC finalists, only Catena and Argon2i offer complete cache-timing resistance by using data-independent memory access. Catena does not support parallelism [[p. 49]](https://password-hashing.net/submissions/specs/Catena-v5.pdf), thus if it later turns out TFC needs stronger protection from cache-timing attacks, the selection of Argon2 (that always supports parallelism) is ideal, as switching from Argon2id to Argon2i is trivial.
+* Of all the PHC finalists, only Catena and Argon2i offer complete cache-timing resistance by using data-independent memory access. Catena does not support parallelism [[p. 49]](https://password-hashing.net/submissions/specs/Catena-v5.pdf), thus if it later turns out TFC needs stronger protection from cache-timing attacks, the selection of Argon2 (that always supports parallelism) is ideal, as switching from Argon2id to Argon2i is trivial.
 
 * More secure algorithms such as the [Balloon hash function](https://crypto.stanford.edu/balloon/) do not have robust implementations.
 
@@ -477,7 +477,7 @@ If more than 80-bits of entropy is requested, the hash-fold-yield-mix-back opera
 The `input_pool` is reseeded constantly as random events occur. The events are mixed with the LFSR, one byte at a time. When the `input_pool` is full, more entropy keeps getting mixed in which is helpful in case the entropy estimator is optimistic: At some point the entropy will have reached the maximum of 4096 bits. When the `input_pool` entropy estimator considers the pool to have 4096 bits of entropy, it will output 1024 bits to `blocking_pool` for the use of `/dev/random`, and it will then reduce the `input_pool`'s entropy estimator by 1024 bits. **[BSI pp.59-60]**
 
 
-#### The The ChaCha20 DRNG
+#### The ChaCha20 DRNG
 
 ##### Overview
 
@@ -567,7 +567,7 @@ seeded.
 
 Quoting [PEP 524](https://www.python.org/dev/peps/pep-0524/):
 
-> The os.getrandom() is a thin wrapper on the getrandom() syscall/C function and so inherit of its behaviour. For example, on Linux, it can return less bytes than requested if the syscall is interrupted by a signal."
+> "The os.getrandom() is a thin wrapper on the getrandom() syscall/C function and so inherit of its behaviour. For example, on Linux, it can return fewer bytes than requested if the syscall is interrupted by a signal."
 
 However, quoting [LWN](https://lwn.net/Articles/606141/) on `getrandom()`:
 
@@ -595,13 +595,13 @@ In the situation where one or more packets have dropped, the encryption key dete
 
 The harac is a 64-bit zero-padded bit string. The counter space might sound small (when compared to key space), but even at a fictitious rate of 5 billion packets per second, it would last for more than 100 years.
 
-The harac is delivered next to the forward secret assembly packet. It is encrypted with a static key called the header key (denoted with **K<sub>H</sub>**). The header key is generated independently (when PSK is used), or it is domain-separated from the X448 shared key using the KDF. The static nature of the header key is not a problem as the nonce space is massive (192 bits). The primary function of harac encryption is to provide authenticity with the Poly1305 MAC, as maliciously altered harac value would DoS the Receiver Program as it would try to catch up with a purported ratchet state that claims to be, e.g., hundred million derivations ahead of the Receiver Program's ratchet state. The secondary function is to provide confidentiality to the number of sent packets the harac value reveals.
+The harac is delivered next to the forward secret assembly packet. It is encrypted with a static key called the header key (denoted with **K<sub>H</sub>**). The header key is generated independently (when PSK is used), or it is domain-separated from the X448 shared key using the KDF. The static nature of the header key is not a problem as the nonce space is massive (192 bits). The primary function of harac encryption is to provide authenticity with the Poly1305 MAC, as maliciously altered harac value would DoS the Receiver Program as it would try to catch up with a purported ratchet state that claims to be, e.g., a hundred million derivations ahead of the Receiver Program's ratchet state. The secondary function is to provide confidentiality to the number of sent packets the harac value reveals.
 
 The harac also has a secondary purpose: it serves as a deterministic, never repeating counter that is mixed together with the previous message key when deriving the next one. This ensures that the message keys will never fall into a short cycle. 
 
 When the Receiver Program receives a packet, it will first decrypt the harac using the header key. If the decrypted harac indicates packets have dropped, Receiver Program will display a notification about the missed packets. It will then catch up with the purported ratchet state. If decryption of the assembly packet with the derived message key is successful, Receiver Program will store the next unused message key and harac value to the key database.
 
-One thing to consider is, frenemies (malicious contacts) are always able to perform the DoS attack (described above) against user's Receiver Program. Receiver Program will prompt the user to verify whether or not they would like to catch up with the ratchet state, but preventing the attack is a hard problem because the contact could send multiple packets that are just below the set warning threshold (100,000 missed packets). Such attacks can, however, be detected by multiple notifications of Receiver Program, e.g. `Warning, 99999 messages from contact Chuck were missed`, and it should be dealt by removing the contact from TFC.
+One thing to consider is, frenemies (malicious contacts) are always able to perform the DoS attack (described above) against user's Receiver Program. Receiver Program will prompt the user to verify whether they would like to catch up with the ratchet state, but preventing the attack is a hard problem because the contact could send multiple packets that are just below the set warning threshold (100,000 missed packets). Such attacks can, however, be detected by multiple notifications of Receiver Program, e.g. `Warning, 99999 messages from contact Chuck were missed`, and it should be dealt by removing the contact from TFC.
 
 TFC does not use Signal-style double-ratchet (hash-ratchet + Diffie-Hellman ratchet) because it would require the user to manually type a new public key from Receiver Program to Transmitter Program after every received message; Such a protocol would be unusable. TFC does, however, allow users to switch to new keys by re-adding the contact and re-exchanging keys. This procedure does not mix in entropy from the previous ratchet, as due to the risk of dropped packets, user and contact might end up in inconsistent state by deriving different keys. This would create a lot of hassle, from which TFC could not recover without creating completely new keys.
 
@@ -642,7 +642,7 @@ TFC's command `/whisper` allows the user to send a message to the recipient and 
 
 During the initial launch, Transmitter and Receiver Programs first generate a 256-bit salt, and then prompt the user to enter and confirm a master password, that is fed together with the salt into the password based key derivation function Argon2id to derive the 256-bit master key, that will be used to encrypt data at rest.
 
-As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by tweaking the `time_cost` and `memory_cost` according to [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html), until key derivation takes between three and four seconds. The three second minimum is the recommendation for *key derivation for hard-drive encryption* defined in the [Argon2 RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4).
+As the key derivation time is limited by user's tolerance to wait, TFC optimizes security by scaling threads to match the CPU, and by tweaking the `time_cost` and `memory_cost` according to [best practices](https://argon2-cffi.readthedocs.io/en/stable/parameters.html), until key derivation takes between three and four seconds. The three-second minimum is the recommendation for *key derivation for hard-drive encryption* defined in the [Argon2 RFC draft](https://tools.ietf.org/html/draft-irtf-cfrg-argon2-04#section-4).
 
 The implementation first uses as much memory as possible. It then increases `time_cost` until the key derivation takes between three and four seconds. Once `time_cost` that exceeds three second limit has been determined, if key derivation then takes over four seconds (value we consider too long for decent user experience), `memory_cost` is tweaked by doing a binary search for a value that leads to key derivation time between three and four seconds. 
 
@@ -837,7 +837,7 @@ Thus, until Bob accepts Alice's contact request, there is no way for Alice to kn
 
 While TFC by default only shows each contact request once per session, there is no computational overhead* to generate valid Onion Addresses. The abuse potential of the anonymous contact request is an unfortunate side effect: Since contact requests can't require authentication, attackers can spam random contact requests anonymously to a known Onion URL. It is therefore recommended the user keeps their TFC account secret. Keeping the TFC account secret is also the only mitigation available to hide when the user's TFC endpoint is running. This is because the `prop224 basic_auth` functionality hasn't been implemented yet for v3 Onion Services.
 
-Such a spam attack is not expected to be a major issue, as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam would turn out to be a problem, contact requests can optionally be turned off with the command `/set accept_contact_requests False`. Disabling the contact requests is not visible to the attacker in any way: the server will still report it has acknowledged the contact request. Disabling the contact requests does not block adding contacts completely, as the built-in mechanism to isn't the only way to exchange Onion Addresses.
+Such a spam attack is not expected to be a major issue, as it is based on the fact it's noisy, and it would alert the user someone has ill intentions towards them. If the spam turned out to be a problem, contact requests can optionally be turned off with the command `/set accept_contact_requests False`. Disabling the contact requests is not visible to the attacker in any way: the server will still report it has acknowledged the contact request. Disabling the contact requests does not block adding contacts completely, as the built-in mechanism to isn't the only way to exchange Onion Addresses.
 
 *One possibility to mitigate this issue, would be to only display vanity Onion Addresses that have their first `n` characters fixed to some value. For example, by accepting only requests from unique Onion Service accounts that start with e.g. `tfc`, it would force the attacker to generate on average `32^3 = 32,768` keys for every spam request. Setting such limits can however hurt the users on slower hardware, and in some situations such as having hard copies of TFC accounts, would reveal the purpose of the Onion Addresses to a third party, who finds the list. 
 
@@ -885,7 +885,7 @@ Any messages received from the participant who completed the key exchange first,
 
 ##### Fingerprint verification design
 
-Fingerprints are human readable values intended to verify the key exchange was not under a Man-in-The-Middle attack (MITM). MITM attacks can not be solved by cryptography itself, thus it is paramount that the users check their fingerprints match.
+Fingerprints are human-readable values intended to verify the key exchange was not under a Man-in-The-Middle attack (MITM). MITM attacks can not be solved by cryptography itself, thus it is paramount that the users check their fingerprints match.
 
 The fingerprints verified in step 6 above are presented in the decimal format to make pronunciation fast and easy in any language. We believe the proper balance between convenience and security is to always display the fingerprints and ask the user to verify them, but not force them to do so. Transmitter Program stores the public key fingerprint pair into the contact database. Fingerprint verification can be skipped by pressing <kbd>Ctrl</kbd> + <kbd>C</kbd> in the "Did the fingerprints match" `y/n` prompt. This sets the fingerprint verification status as `(Unverified)`. The fingerprints can be verified at later point with the command `/verify`. 
 
@@ -948,7 +948,7 @@ The PSK exchange protocol is as follows.
     
     * Delivery on a separate security device (e.g., a [Yubikey](https://www.yubico.com/)).
     
-    * **Passwords should not be included on PSK delivery media itself. This prevents a single point of failure for PSK delivery. Furthermore the PSK already contains the 256-bit salt that is essentially the same thing.**
+    * **Passwords should not be included on PSK delivery media itself. This prevents a single point of failure for PSK delivery. Furthermore, the PSK already contains the 256-bit salt that is essentially the same thing.**
 
 9. The user places the removable media of the contact to their **Destination Computer** and issues the command `/psk` to their Transmitter Program. The program forwards the command to the Receiver Program that then opens the PSK selection prompt. The user selects the PSK file from the removable media.
 
@@ -973,7 +973,7 @@ The user must always assume the contact's removable media/Yubikey etc. contained
 
 ## End-to-end encrypted group conversations
 
-In TFC, a group conversation is nothing but an agreement between multiple users to make their Transmitter Program multi-cast messages and files to each member of the group and to create a new window to their Receiver Program, into which the members are allowed to redirect their private messages. Redirection is requested by prepending the message with a group message header and the group's 4-byte ID. The prepending happens automatically when the group is active. Window creation, management, and selection also happen automatically with encrypted commands, whenever the user edits the members of the group or selects the group.
+In TFC, a group conversation is nothing but an agreement between multiple users to make their Transmitter Program multicast messages and files to each member of the group and to create a new window to their Receiver Program, into which the members are allowed to redirect their private messages. Redirection is requested by prepending the message with a group message header and the group's 4-byte ID. The prepending happens automatically when the group is active. Window creation, management, and selection also happen automatically with encrypted commands, whenever the user edits the members of the group or selects the group.
 
 When the user selects a group, all message and file packets sent to the members of that group are encrypted with the message key that would be used to encrypt private messages to that member. Regardless of to how many packets a message had to be split, it will be delivered to one group member at a time. The design means some members will receive the message sooner than others. However, having the ability to send the message successfully to as many users as possible takes priority over keeping the conversation synchronized. For example, would the serial interface disconnect from the optocoupler for a moment, multiple group members would lose the ability to decrypt the long message, as one or more assembly packets would be dropped for each of them.
 
@@ -1002,7 +1002,7 @@ Since Relay Program reveals nothing about the identity of the user or their cont
 <details>
   <summary><b>Geolocation of the user</b></summary> 
 
-Networked Computer is a normal computer, that comes with an ever-increasing number of sensors from Wireless interfaces to GPS antennas, microphones, web cameras and so on, that can deanonymize the user or reveal their location to Mallory. Stripping all sensors is highly recommended. An additional layer of anonymity can be obtained by connecting to a random public WiFi access point using a long-range parabolic or Yagi antenna.
+Networked Computer is a normal computer, that comes with an ever-increasing number of sensors from Wireless interfaces to GPS antennas, microphones, web cameras and so on, that can deanonymize the user or reveal their location to Mallory. Stripping all sensors is highly recommended. An additional layer of anonymity can be obtained by connecting to a random public Wi-Fi access point using a long-range parabolic or Yagi antenna.
 </details>
 
 <details>
@@ -1018,7 +1018,7 @@ When traffic masking is disabled, sent files appear to Eve as large bursts of To
 
 When traffic masking is enabled, the Source Computer will output messages and files inside assembly packets, amidst noise packets. As all these packets look identical to Mallory, the type of transferred data is hidden from both Eve, and Mallory.
 
-Traffic masking makes an exception to packet output order: when a long message or file is sent to the group, each contact will receive multi-packet transmission roughly at the same time. The reason for this is because to hide the length of the message, each member of the group must receive one packet at a time. One way to see this is, it would be pointless to send a noise message to all other members while one contact receives the long transmission.
+Traffic masking makes an exception to packet output order: when a long message or file is sent to the group, each contact will receive multi-packet transmission roughly at the same time. The reason for this is to hide the length of the message, each member of the group must receive one packet at a time. One way to see this is, it would be pointless to send a noise message to all other members while one contact receives the long transmission.
 </details>
 
 <details>
@@ -1059,7 +1059,7 @@ The sender process is an infinite loop that loads a boolean value for message, f
 
 Once a file or message packet is loaded from a queue, it will be sent to the selected recipient or members of the selected group. The recipient is selected (and locked) when traffic masking mode is enabled, or when the Transmitter Program is started (assuming traffic masking setting is enabled). The delivery of the packet is again done under the ConstantTime context manager that obfuscates slight variations in timing (XChaCha20-Poly1305 is a constant time cipher, but Python code around it might not be). To add even more security, the constant time context managers delay value is altered with a random amount specified by the kernel CSPRNG. Between each sent packet, the sender process checks under separate constant time context manager if a command is available, and based on that information either outputs the awaiting command, or a noise command.
 
-All output packets are forwarded via multiprocessing queue to the logging process that will determine whether the packet will be added to the log file. Using separate processes prevents issues with i/o blocking that might affect the sender process, and reveal when TFC is being used. If logging for contact is enabled during traffic masking, only sent messages are logged. If the setting `logfile_masking` is also enabled, user's Transmitter and Receiver Programs will log all other sent and received packets (excluding commands) as placeholder data. This includes both whispered messages, and file/noise packets. The purpose of logging whispered messages as placeholder data is to hide the fact whisper messages have been sent: it's impossible for the physical attacker to determine from the ciphertext that it message wasn't in fact a noise packet.
+All output packets are forwarded via multiprocessing queue to the logging process that will determine whether the packet will be added to the log file. Using separate processes prevents issues with i/o blocking that might affect the sender process, and reveal when TFC is being used. If logging for contact is enabled during traffic masking, only sent messages are logged. If the setting `logfile_masking` is also enabled, user's Transmitter and Receiver Programs will log all the other sent and received packets (excluding commands) as placeholder data. This includes both whispered messages, and file/noise packets. The purpose of logging whispered messages as placeholder data is to hide the fact whisper messages have been sent: it's impossible for the physical attacker to determine from the ciphertext that it message wasn't in fact a noise packet.
 
 The Receiver Program handles noise packets from all contacts without any alterations to settings. To maintain the per-packet forward secrecy, the Transmitter Program will have to re-derive keys between each message, which is troublesome. If the Networked Computer or the Destination Computer of any recipient goes offline for extended periods, catching up with the hash ratchet state after coming back online might take quite some time. The only existing solution for this is to ensure client uptime. The problem can be mitigated by ensuring Destination Computer has a fast CPU. A future consideration for better efficiency in hash ratchet performance is switching to BLAKE3, which is even faster than BLAKE2 currently used.
 
@@ -1073,7 +1073,7 @@ TFC sends files differently depending on whether the traffic masking is enabled 
 
 When traffic masking is not enabled, the Transmitter Program compresses and encrypts the file, and outputs the ciphertext to the Networked Computer together with a list of all the TFC accounts that should receive a copy of the file. Transmitter Program will then send each recipient a `file key delivery message` that contains the 32-byte BLAKE2b digest of the nonce, file ciphertext, and the related tag. The message also contains the file decryption key. This format allows multicasting the file with Relay Program. The decryption key for each contact is identical, but existential forgeries are not possible, as any alteration to the plaintext will produce a different ciphertext, the hash of which will not be found on the recipient's `hash : file_decryption_key` dictionary. As the Receiver Program will discard the file key from the dictionary immediately after file decryption, replay attacks with file packets are not possible. 
 
-There is another reason to use same the symmetric key for each recipient: Mallory who has compromised the Networked Computer can with high probability link the encrypted files together. The reason she can do that is no efficient padding scheme can hide the exact file size. Thus, all ciphertexts of the same file the Source Computer outputs will be of the same size. Multi-casting different looking, roughly equal length ciphertexts sequentially would not fool Mallory -- it would only slow down file transmission and increase the duration the file transmission reserves the serial interface.
+There is another reason to use same the symmetric key for each recipient: Mallory who has compromised the Networked Computer can with high probability link the encrypted files together. The reason she can do that is no efficient padding scheme can hide the exact file size. Thus, all ciphertexts of the same file the Source Computer outputs will be of the same size. Multicasting different looking, roughly equal length ciphertexts sequentially would not fool Mallory -- it would only slow down file transmission and increase the duration the file transmission reserves the serial interface.
 
 
 ##### File transmission with traffic masking
@@ -1085,7 +1085,7 @@ When traffic masking is enabled, the Transmitter Program compresses the file, co
 
 ### Source Computer pre-compromise
 
-Compromise of the Source Computer completely undermines the security of TFC. To protect the user, the installer `install.sh` is authenticated with a 4096-bit RSA signature, the verification key of which is imported only if the SHA256 digest of the public key file matches the digest embedded to the installer one-liner. The installer configuration for Relay, and local testing look identical to the installer configuration of the TCB configuration, until the point where the TCB configuration automatically cuts all network connections. This happens as soon as all dependencies have been downloaded to minimize the window of opportunity to compromise the system. The idea here is to hide the purpose of the device that would otherwise be revealed by the traffic shape, until it's too late to compromise the TCB. Hopefully this forces the attacker to attempt compromise of all three computers in order to compromise the Source Computer, and hopefully, such louder attack would also be easier to detect by a vary user.
+Compromise of the Source Computer completely undermines the security of TFC. To protect the user, the installer `install.sh` is authenticated with a 4096-bit RSA signature, the verification key of which is imported only if the SHA256 digest of the public key file matches the digest embedded to the installer one-liner. The installer configuration for Relay, and local testing look identical to the installer configuration of the TCB configuration, until the point where the TCB configuration automatically cuts all network connections. This happens as soon as all dependencies have been downloaded to minimize the window of opportunity to compromise the system. The idea here is to hide the purpose of the device that would otherwise be revealed by the traffic shape, until it's too late to compromise the TCB. Hopefully this forces the attacker to attempt compromise of all three computers in order to compromise the Source Computer, and hopefully, such louder attack would also be easier to detect by a careful user.
 
 If the user is targeted by a nation-state actor during the setup and Source Computer is undetectably compromised, **no security can be achieved**. The attack applies to all secure communication tools that are obtained from the network. The compromise can, however, be detected to a limited extent: If a packet analyzer such as Wireshark is used to monitor traffic during installation, the amount of data in the .pcap file to audit will be finite. Additionally, as the Source Computer is unable to determine what’s on the receiving side of the data diode, the receiving end can be plugged into a spectrum analyzer. These devices can see hidden signals because no information is missed: the displayed output is the result of FFT calculations. Since optocouplers are not analog, analyzing the output of optocoupler's Rx-side should trivially reveal covert channels, as any signal that turns the Tx-side LED on enough to activate Rx-side photodiode, will raise the Rx-side V_OUT to Vcc (5V).
 
@@ -1101,7 +1101,7 @@ Unaddressed covert channels could be used to exfiltrate data from the split TCB:
 
 * The user might reuse removable media used to deliver PSKs. In such case the Destination Computer could infect the Source Computer that could then exfiltrate sensitive data. The PSK transmission media from an untrustworthy contact might also contain a covert transmitter.
 
-* The user might forget to remove wireless interfaces such as Wifi, LTE, Bluetooth, and NFC from Source or Destination Computer. The interface could then be used to infiltrate malware and exfiltrate keys with the malware. 
+* The user might forget to remove wireless interfaces such as Wi-Fi, LTE, Bluetooth, and NFC from Source or Destination Computer. The interface could then be used to infiltrate malware and exfiltrate keys with the malware. 
 
 * In addition to these channels, multiple covert ones -- that could leak or be used to exfiltrate keys from Source or Destination Computer -- have been found:
      
@@ -1230,7 +1230,7 @@ TFC's code has 100% coverage with 0 skips. The tests are however still a work in
 #### Code quality metrics
 
 Code quality is checked with [pylama](https://github.com/klen/pylama) that combines among other things
-* [pycodestyle](https://github.com/PyCQA/pycodestyle) PEP8 style guide checker. Style is [a personal preference](https://www.youtube.com/watch?v=wf-BqAjZb8M#t=2m50s) and TFC aims for readability over rules.
+* [pycodestyle](https://github.com/PyCQA/pycodestyle) PEP8 style guide checker. Style is [a personal preference](https://www.youtube.com/watch?v=wf-BqAjZb8M#t=2m50s) and TFC aims for readability instead of following rules.
 * [PyFlakes](https://github.com/PyCQA/pyflakes) error checker
 * [Mccabe](https://nedbatchelder.com/blog/200803/python_code_complexity_microtool.html) [cyclomatic complexty](https://en.wikipedia.org/wiki/Cyclomatic_complexity) checker
 * [Pylint](https://pylint.org/) style and error checker
@@ -1268,6 +1268,6 @@ All `subprocess.Popen()` function calls with variable data use `pipes.quote()` t
 All SQL-queries use the database API's parameter substitution to prevent SQL-injections. Furthermore, every SQL-query comes from a trusted source, and processing of received packets from contacts never contain SQL-queries.
 
 
-#### Principle of least privilege
+#### Principle of the least privilege
 
 Files accessed with `open(<filename>, <permissions>)` have minimum write/overwrite permissions.

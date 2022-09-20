@@ -16,4 +16,4 @@ Once the Receiver Program has decrypted the local key, it will reset the termina
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/local_key/1.png)
 [Entering the confirmation code](https://www.cs.helsinki.fi/u/oottela/wiki/how_to_use/local_key/1.png)
 
-After typing the confirmation code, Transmitter Program will also reset the terminal, which completes the local key setup. If this was the initial setup, Transmitter Program will proceed to let the user add the first contact. Otherwise it returns to the active conversation.
+After typing the confirmation code, Transmitter Program will also reset the terminal, which completes the local key setup. If this was the initial setup, Transmitter Program will proceed to let the user add the first contact. Otherwise, it returns to the active conversation.

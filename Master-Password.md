@@ -8,7 +8,7 @@ During first launch, Transmitter and Receiver Program prompt the user to enter a
 
 **Note: It is recommended to close all other applications before setting up the password: By allowing TFC to use as much memory as possible at this point makes an attacker's job later that much harder.** 
  
- After the new password is entered twice successfully, the programs find the appropriate settings so that login time with the computer takes between three and four seconds: The faster the hardware, the harder it is for a physical attacker to try different passwords. Finding these settings takes about ten seconds, but sometimes the automatic search for correct amount of memory can get side-tracked due to unpredictable system loads, so be patient and go grap a cup of coffee.
+ After the new password is entered twice successfully, the programs find the appropriate settings so that login time with the computer takes between three and four seconds: The faster the hardware, the harder it is for a physical attacker to try different passwords. Finding these settings takes about ten seconds, but sometimes the automatic search for correct amount of memory can get side-tracked due to unpredictable system loads, so be patient and go grab a cup of coffee.
 
 ![](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/password/0.png)
 [New password prompt](https://cs.helsinki.fi/u/oottela/wiki/how_to_use/password/0.png)

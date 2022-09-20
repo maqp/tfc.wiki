@@ -4,7 +4,7 @@ When obtaining software online, there is usually a long and complicated PGP veri
 
 TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above for you. It does everything except one thing: You must compare the signature verification key's SHA-256 fingerprint `6f752f451f2690b54048406b0714a271f827530c995fd4c5875fe26ad9db172f` used in the one-liner with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is the root of trust for the entire project.
 
-If you don't not have a way to verify the fingerprint, you should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning you will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `June 5, 2022`. Your connection will also be protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
+If you do not have a way to verify the fingerprint, you should at least write it down for [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning you will detect an attack if the key fingerprint changes prematurely. The current signature verification key expires on `June 5, 2022`. Your connection will also be protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
 
 For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
 
@@ -35,11 +35,11 @@ If you're installing TFC on Debian, make sure the user has sudo privileges.
     # usermod -aG sudo <username>
     # reboot
 
-After reboot, the you should be able to sudo. You can test this by running e.g.
+After reboot, you should be able to sudo. You can test this by running e.g.
 
     $ sudo echo test
 
-If the the message `test` is echoed after you enter password, you now have sudo privileges.
+If the message `test` is echoed after you enter password, you now have sudo privileges.
 </details>
 
 <details>
@@ -47,7 +47,7 @@ If the the message `test` is echoed after you enter password, you now have sudo 
 
 **For Qubes**, you should [update](https://www.qubes-os.org/doc/updating-qubes-os/) both [Dom0](https://www.qubes-os.org/doc/software-update-dom0/) and all [Template VMs](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC.
 
-**For all other operation systems**, it's highly recommended you update the OS before installing TFC with
+**For all other operating systems**, it's highly recommended you update the OS before installing TFC with
 
     $ sudo apt update && sudo apt upgrade -y
 
@@ -137,7 +137,7 @@ That being said, architecture-wise, the `Qubes-isolated configuration` is still 
 `local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as
 host or as a Qubes guest VM. An attacker can compromise a networked OS via many paths, and if keys and plaintexts 
 reside in that system, they are trivial to exfiltrate. In contrast, TFC's `Qubes-isolated configuration` has extremely
-small attack surface, as compromise of Destination VM requires compromising the qrexec framework, or TFC's RPC service:
+tiny attack surface, as compromise of Destination VM requires compromising the qrexec framework, or TFC's RPC service:
 
 * Xen / qrexec is much easier to secure than an entire OS, and only [60 Xen vulnerabilities](https://www.qubes-os.org/security/xsa/) over the past ~9 years have affected Qubes. 
 * The TFC's RPC service merely caches the incoming ciphertexts into files. Furthermore, the stored data is always
@@ -165,7 +165,7 @@ This can be done by opening the `Qube Manager` by navigating to `Applications me
 
 ### 4. Create TFC VMs
 
-You can create the VMs by clicking on the `Applications` button (Qubes OS logo on the top-left corner of the screen), and by clicking the `Create Qubes VM` from the appearing drop-down menu. 
+You can create the VMs by clicking on the `Applications` button (Qubes OS logo in the top-left corner of the screen), and by clicking the `Create Qubes VM` from the appearing drop-down menu. 
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/23_create_qubes_vm_location.png)
 [Creating new Qubes VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/23_create_qubes_vm_location.png)

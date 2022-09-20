@@ -6,7 +6,7 @@ Nation-state actors have massive budgets, and no single system can be made secur
 
 The primary goal of TFC is to provide secure communications under the emerging threat of automated remote exploitation. The scalability of these attacks is enabled by the fact [zero-day exploit deployment cost is negligible compared to the sunk cost of its development](https://media.ccc.de/v/33c3-8136-stopping_law_enforcement_hacking#t=1440). 
 
-As the security layers of TFC are not perfect and vary depending on the configuration used, the benefits and limitations of the layers need to be explained. This article attempts to explain the full threat model TFC is designed against so that you (the user) can make an informed decision on whether a configuration and the processes around it are secure enough for your needs.
+As the security layers of TFC are not perfect and vary depending on the configuration used, the benefits and limitations of the layers need to be explained. This article attempts to explain the full threat model TFC is designed against so that you (the user) can make an informed decision on whether a configuration and the surrounding processes are secure enough for your needs.
 
 # TFC configurations
 
@@ -20,7 +20,7 @@ TFC runs in three distinct configurations that offer varying levels of endpoint 
 
 While the configurations are inter-compatible in use, the user and their peers **must all** collectively select the configuration they consider secure enough for their needs.
 
-**Note:** Majority of the screenshots of TFC are taken from the `local testing configuration`, as it's the easiest way to take screenshots that capture the state of all three programs of one endpoint at the same time. This does **not** mean users should run TFC in the `local testing configuration`!
+**Note:** The majority of the screenshots of TFC are taken from the `local testing configuration`, as it's the easiest way to take screenshots that capture the state of all three programs of one endpoint at the same time. This does **not** mean users should run TFC in the `local testing configuration`!
 
 ## Hardware-isolated configuration
 
@@ -79,11 +79,11 @@ As long as the user has a way (face-to-face meeting with the developer or web of
 <details>
   <summary><b>Remote compromise of Destination Computer</b></summary>
 
-  The Receiver Program authenticates all received packets using Poly1305 MACs. Despite best efforts, it is impossible to guarantee Destination Computer cannot be infected by a sophisticated attacker. This is because the [security problem](http://people.cs.bris.ac.uk/~ian/history/teaching/algorithms/chapter5.html) (`Given a security scheme for an operating system, test whether it can be broken, just by using normal commands`) is an intractrable problem similar to the [halting problem](https://en.wikipedia.org/wiki/Halting_problem). In the situation where the Destination Computer is compromised, the attacker will have the capability to
+  The Receiver Program authenticates all received packets using Poly1305 MACs. Despite the best efforts, it is impossible to guarantee Destination Computer cannot be infected by a sophisticated attacker. This is because the [security problem](http://people.cs.bris.ac.uk/~ian/history/teaching/algorithms/chapter5.html) (`Given a security scheme for an operating system, test whether it can be broken, just by using normal commands`) is an intractrable problem similar to the [halting problem](https://en.wikipedia.org/wiki/Halting_problem). In the situation where the Destination Computer is compromised, the attacker will have the capability to
 
   1. Destroy data with, e.g., an injected shell command.
 
-  2. Display arbitrary messages: This attack is also part of the security problem, but luckily it is very difficult, as the remote attacker has no way to learn the actual content of the on-going conversation. Therefore, the displayed message is very likely to be out of context. If the forged messages are logged, the attack can be detected by cross-comparing Transmitter Program's log of Alice with Receiver Program's log of Bob and vice versa. Assurance against malware substituting content only in the displayed messages can be increased with an extended audit period during which displays of both devices are either recorded or observed simultaneously.
+  2. Display arbitrary messages: This attack is also part of the security problem, but luckily it is very difficult, as the remote attacker has no way to learn the actual content of the ongoing conversation. Therefore, the displayed message is very likely to be out of context. If the forged messages are logged, the attack can be detected by cross-comparing Transmitter Program's log of Alice with Receiver Program's log of Bob and vice versa. Assurance against malware substituting content only in the displayed messages can be increased with an extended audit period during which displays of both devices are either recorded or observed simultaneously.
 </details>
 
 <details>
@@ -92,7 +92,7 @@ As long as the user has a way (face-to-face meeting with the developer or web of
 
   * The user might reuse removable media used to deliver PSKs. In such case Destination Computer could infect Source Computer that could then exfiltrate sensitive data. The PSK transmission media from an untrustworthy contact might also contain a covert transmitter, that accompanied malware might use to exfiltrate key material.
 
-* The user might forget to remove wireless interfaces such as Wifi, LTE, Bluetooth, and NFC from Source or Destination Computer. The interface could then be used to infiltrate malware or exfiltrate keys. 
+* The user might forget to remove wireless interfaces such as Wi-Fi, LTE, Bluetooth, and NFC from Source or Destination Computer. The interface could then be used to infiltrate malware or exfiltrate keys. 
 
 * In addition to these channels, multiple covert ones -- that could leak or be used to exfiltrate keys from Source or Destination Computer -- have been found:
      
@@ -142,7 +142,7 @@ As long as the user has a way (face-to-face meeting with the developer or web of
 <details>
   <summary><b>Close proximity surveillance and house intrusion</b></summary>
 
-  TFC is designed to protect against **remote** data exfiltration. It does not prevent someone in the close proximity of the user from eavesdropping on any malicious/unintended emissions. It is a truism TFC also does not prevent anyone from installing [key loggers](https://en.wikipedia.org/wiki/Hardware_keylogger) or spy cameras in the space TFC is operated in, nor from physically the observing screen and the keyboard of the user.
+  TFC is designed to protect against **remote** data exfiltration. It does not prevent someone in the close proximity of the user from eavesdropping on any malicious/unintended emissions. It is a truism TFC also does not prevent anyone from installing [keyloggers](https://en.wikipedia.org/wiki/Hardware_keylogger) or spy cameras in the space TFC is operated in, nor from physically the observing screen and the keyboard of the user.
 
 TFC encrypts persistent user data to prevent impersonation and simple forms of physical data exfiltration, but weak password or keyloggers remotely installed on Destination Computer can still compromise persistent data if the system is later physically compromised. Use of 
 [full-disk-encryption (FDE)](https://en.wikipedia.org/wiki/Disk_encryption#Full_disk_encryption) 
@@ -150,7 +150,7 @@ is highly recommended, but protection against bootkits and
 [evil maid attacks](https://en.wikipedia.org/wiki/Rootkit#bootkit) 
 are out of scope for TFC.
 
-TFC provides forward secrecy meaning retrospective decryption of unlogged messages is impossible. However, TFC does not provide future secrecy. Thus if the user is deanonymized, geolocated, and their symmetric keys are physically stolen from the endpoint, all future conversations can be decrypted. To recover from such an attack (assuming it will not repeat), the user has to replace the Source Computer (now assumed to be infected) and generate new keys. The risk of close-proximity implants might render future setups insecure, thus recovery while the user is under targeted attack, might be impossible.
+TFC provides forward secrecy meaning retrospective decryption of unlogged messages is impossible. However, TFC does not provide future secrecy. Thus, if the user is deanonymized, geolocated, and their symmetric keys are physically stolen from the endpoint, all future conversations can be decrypted. To recover from such an attack (assuming it will not repeat), the user has to replace the Source Computer (now assumed to be infected) and generate new keys. The risk of close-proximity implants might render future setups insecure, thus recovery while the user is under targeted attack, might be impossible.
 </details>
 
 <details>
@@ -192,7 +192,7 @@ That being said, architecture-wise, the `Qubes-isolated configuration` is still 
 `local testing configuration`, or any other E2EE messaging app on a single networked OS, whether that OS is running as
 host or as a Qubes guest VM. An attacker can compromise a networked OS via many paths, and if keys and plaintexts 
 reside in that system, they are trivial to exfiltrate. In contrast, TFC's `Qubes-isolated configuration` has extremely
-small attack surface, as compromise of Destination VM requires compromising the qrexec framework, or TFC's RPC service:
+tiny attack surface, as compromise of Destination VM requires compromising the qrexec framework, or TFC's RPC service:
 
 * Xen / qrexec is much easier to secure than an entire OS, and only [60 Xen vulnerabilities](https://www.qubes-os.org/security/xsa/) over the past ~9 years have affected Qubes. 
 * The TFC's RPC service merely caches the incoming ciphertexts into files. Furthermore, the stored data is always

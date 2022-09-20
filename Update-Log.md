@@ -251,8 +251,8 @@ Fixed
        data is as always, XChaCha20-Poly1305.
 
      * To store the information about to which contact a buffered ciphertext is intended,
-       the Relay Program creates a sub-directory for said contact. The name of the
-       sub-directory is a keyed BLAKE2b digest of the Onion Address. They key in question
+       the Relay Program creates a subdirectory for said contact. The name of the
+       subdirectory is a keyed BLAKE2b digest of the Onion Address. They key in question
        is the `buffer_key`.
 
   The protection provided by the `buffer_key` is mediocre at best: it's not possible to 
@@ -264,7 +264,7 @@ Fixed
   overall endpoint security. The `buffer_key` provides some protection against low-strength 
   adversaries (who have seized the endpoint) trying to e.g. discover to which Onion Addresses 
   the user talks to. High-strength adversaries are assumed to be able to compromise the 
-  RAM allocated for the Relay Program so they have access to all plaintext data
+  RAM allocated for the Relay Program, so they have access to all plaintext data
   (encrypted/decrypted with the `buffer_key`) anyway. The protection provided by the 
   `buffer_key` is purely additive: the actual message protection is provided by the TFC 
   message keys that are never available to the Networked Computer.
@@ -305,7 +305,7 @@ Fixed
 
 * Updated cryptography to fix [CVE-2020-25659](https://github.com/advisories/GHSA-hggm-jpg3-v476). Note that since TFC exclusively uses 
   X448 (the public key exchange algorithm is hard coded), this timing attack does 
-  not concern TFC. Users do not need take any action. 
+  not concern TFC. Users do not need to take any action. 
 
 
 #### Platform support
@@ -541,7 +541,7 @@ Fixed
       
       To ensure the user doesn't accidentally shoot themselves in the foot during use,
       only correct length purported public keys will be exported from Source Computer. 
-      Thus it's very unlikely the user will accidentally do the wost possible thing and 
+      Thus, it's very unlikely the user will accidentally do the wost possible thing and 
       export the local key encryption key (KEK) used in local key exchange. 
       
       As an additional layer of protection to prevent that from happening, the BLAKE2b hash of 
@@ -584,7 +584,7 @@ Fixed
      **Note**: Diff display messages only help with inputting TFC accounts and public keys, thus 
      local key decryption key (same as KEK) import has no such feature. Luckily, the format of KEKs is 
      the most convenient with its three character segments and the key guide. Out of the three cases, 
-     this is -- by a significant margin -- where the least amount of typos happen. 
+     this is -- by a significant margin -- where the least amount of typos happens. 
 
 
 #### Code quality
@@ -896,7 +896,7 @@ dependencies for TCB configuration.
   security requires reinstalling TFC on a new computer.
 
 * Changed Argon2 memory_cost for PSKs from 62.5 mebibytes to 512 mebibytes. This will break backwards compatibility
-  with previous versions but it's better to set more reasonable value sooner than later. 
+  with previous versions, but it's better to set more reasonable value sooner than later. 
   
 * Fixed broken `/wipe` command during traffic masking. Unfortunately, due to TFC's endpoint security, providing 
   automatic updates to TCB side software is impossible. Fixing this bug requires reinstalling TFC on a new computer.
@@ -968,7 +968,7 @@ dependencies for TCB configuration.
 
 * Added uninstaller for the program. The uninstallation can be started by running `bash /opt/tfc/uninstall.sh`
 
-* The installer no longer downloads every file from GitHub repository individually. Instead it now clones the 
+* The installer no longer downloads every file from GitHub repository individually. Instead, it now clones the 
   repository, removes unnecessary files and authenticates the remaining ones. This is much faster.
 
 * The installer configurations for local testing, TCB and Relay configurations now appear identical until they reach the 
@@ -1236,7 +1236,7 @@ dependencies for TCB configuration.
     2. notify the user in case the received local key packet was an old one
     3. automatically drop repeated local key packets: these packets no longer have to be manually canceled
     4. automatically attempt decryption of queued local key packets in case user enters local key decryption key for
-       packet that the Receiver Program has received, but that is has not yet loaded for processing.
+       packet that the Receiver Program has received, but that it has not yet loaded for processing.
 
 * During key exchange, the fingerprint verification can now be skipped with `Ctrl+C`. This shows the user a warning and
   sets the fingerprint verification state to "Unverified" (displayed in the contact list). This is an easy way for the
@@ -1287,7 +1287,7 @@ dependencies for TCB configuration.
     - When traffic masking is disabled:
 
         - `/file` command encrypts the file and exports the ciphertext (CT), together with information about recipients,
-          to the Relay Program's server that multi-casts the CT to those recipients. The Relay Program of each recipient
+          to the Relay Program's server that multicasts the CT to those recipients. The Relay Program of each recipient
           will forward the CT to their Destination Computer where the Receiver Program caches the CT if file reception
           is enabled for the sender of the file. The file packet is immediately followed by an automated, standard TFC
           message that delivers the decryption key for the CT. The key delivery message also contains the BLAKE2b digest
@@ -1330,7 +1330,7 @@ dependencies for TCB configuration.
         - 85% smaller key databases
         - 92% smaller group databases (compared to the old setting of 20 members per group)
 
-* Re-designed group management messages to require no multi-casting over the serial interface.
+* Re-designed group management messages to require no multicasting over the serial interface.
 
 * Faster data transmission over the network: Ascii85 encoding instead of Base64.
 
@@ -1348,7 +1348,7 @@ dependencies for TCB configuration.
 
 * Improved readability by refactoring code.
 
-* Improved tests and added mock.patch decorators.
+* Improved tests and added `mock.patch` decorators.
 
 * Improved test coverage to 100% with practically no ignores. (Note that Travis requires skipping some tests, thus coverage will be capped to 99%.)
 
@@ -1388,7 +1388,7 @@ To summarize
 * 100% of user data at rest is encrypted and padded to the extent the only metadata that leaks, is the maximum number of contacts/groups and the maximum number of logged messages.
 * Installer has a built-in authentication mechanism.
 
-That being said, after four years, it is a great pleasure to announce the system is ready enough to have its major version number bumped to one. There's still room for improvement. In future TFC will hopefully ditch Pidgin as its underlying ciphertext delivery mechanism and switch to native Tor Onion Service routing. Routing via Tor Onion Services [can already be done with Pidgin](https://www.calyxinstitute.org/education/how-to-using-jabber.calyxinstitute.org-server-via-its-tor-hidden-service-with-pidgin-and-off-the-record) but it is not the default. Cipher choices also leave some room for improvement: X448 with ChaCha20-Poly1305 is something to aim towards if/once they become available. 
+That being said, after four years, it is a great pleasure to announce the system is ready enough to have its major version number bumped to one. There's still room for improvement. In future TFC will hopefully ditch Pidgin as its underlying ciphertext delivery mechanism and switch to native Tor Onion Service routing. Routing via Tor Onion Services [can already be done with Pidgin](https://www.calyxinstitute.org/education/how-to-using-jabber.calyxinstitute.org-server-via-its-tor-hidden-service-with-pidgin-and-off-the-record), but it is not the default. Cipher choices also leave some room for improvement: X448 with ChaCha20-Poly1305 is something to aim towards if/once they become available. 
 
 
 #### Security
@@ -1520,7 +1520,7 @@ The effect of this is all public keys are slightly longer than before, but alway
 * Rewrote many modules
 * Removed serial interface detection for Raspbian until the OS can be fully featured
 * Removed unused command class stub and terminal resize function
-* Removed duplicate code from tx.commands and nh.misc
+* Removed duplicate code from `tx.commands` and `nh.misc`
 * Removed debug message printed when the packet is canceled during traffic masking
 * Refactored tests, switched to proper setUp and tearDown logic for most tests
 * Refactored terminator config file
@@ -1582,14 +1582,14 @@ The effect of this is all public keys are slightly longer than before, but alway
        * m: 128MB as the amount of RAM on recipient's system is unknown
        * x: 16 so that derivation is slow even on faster systems. SBCs like Raspberry Pi will suffer but the inconvenience is a one-time thing (assuming user makes no typos when entering the password).
 
-* Hash ratchet now uses a hash chain construction built from SHA3-256, Blake2s and SHA256. The construction provides pre-image resistance and unpredictability as long as one of the hash function implementations is not compromised. All libraries are built into Python 3.6.
+* Hash ratchet now uses a hash chain construction built from SHA3-256, BLAKE2s and SHA256. The construction provides pre-image resistance and unpredictability as long as one of the hash function implementations is not compromised. All libraries are built into Python 3.6.
 
 * Fingerprints of public keys are now domain separated with the X25519 shared secret. This prevents deanonymization of clients by cross-correlating public key delivered over the network (e.g. when no OTR is used or when it's defeated by compromising NH) with fingerprint compared over an off-band channel that may not be anonymous and/or encrypted.
 
 
 #### Hardware design
 
-* Major switch in NH and data diode design takes advantage of the full-duplex capability of serial interface meaning NH will only need one interface, but data diode designs will need to change accordingly. This lowers the price of endpoint setup by ~$15..25. It also streamlines NH-side code a great deal as auto-configuration of interface directions is no longer needed.
+* Major switch in NH and data diode design takes advantage of the full-duplex capability of serial interface meaning NH will only need one interface, but data diode designs will need to change accordingly. This lowers the price of endpoint setup by ~$15..25. It also streamlines NH-side code a great deal as autoconfiguration of interface directions is no longer needed.
 
 * New data diode design by Sancho_P uses USB-to-TTL adapters and Avago HCPL-7723 optocouplers that raise speed from 19 200 bauds to 1-2 million bauds, requires fewer components, very small amount of soldering and no batteries or external power supplies. Kudos!
 
@@ -1602,7 +1602,7 @@ The effect of this is all public keys are slightly longer than before, but alway
 
 * Fixed bad screen reset design where if window change packet was dropped during transmission, the cue for the active window on TxM would indicate that new window will get reset but in fact, it would be the old one still active on RxM. Reset command now includes the UID of the window which is to be reset.
 
-* NH and RxM now run a separate receiver process that does not handle the Reed-Solomon decoding. Serial interface's timeout was removed and inter-byte timeout now operates on external clock based on Python3's   `time.monotonic()` that ignores clock jumps. This allows much more reliable reception of data with very tight inter-packet delays (that for the first time scale for very small baud rate settings such as 50..1200 that highest assurance data diodes based on LED-phototransistors / optoforks require).
+* NH and RxM now run a separate receiver process that does not handle the Reed-Solomon decoding. Serial interface's timeout was removed and inter-byte timeout now operates on external clock based on Python3's   `time.monotonic()` that ignores clock jumps. This allows much more reliable reception of data with very tight inter-packet delays (that for the first timescale for very small baud rate settings such as 50..1200 that highest assurance data diodes based on LED-phototransistors / optoforks require).
 
 
 #### Usability
@@ -1617,13 +1617,13 @@ The effect of this is all public keys are slightly longer than before, but alway
 
 * Contacts are now added from an interactive wizard that is launched with the command `/add`
 
-* User can view on-going Pidgin-side file transmissions from file window with the command `/fw`
+* User can view ongoing Pidgin-side file transmissions from file window with the command `/fw`
 
 * RxM notifications now display to which group window contact sent the message.
 
 * Completely new way to send encrypted files with TFC. Use the file export command on TxM: `/fe`
 
-    This encrypts file name and data with XSalsa20-Poly1305, outputs the ciphertext to NH that stores it under a name that consists of 32 random hex chars. The exported file can be sent to contact over the channel of user's choosing (email, cloud etc). The decryption key will be displayed on the screen and it must be sent over TFC manually to contacts receiving the file.
+    This encrypts file name and data with XSalsa20-Poly1305, outputs the ciphertext to NH that stores it under a name that consists of 32 random hex chars. The exported file can be sent to contact over the channel of user's choosing (email, cloud etc). The decryption key will be displayed on the screen, and it must be sent over TFC manually to contacts receiving the file.
 
   The recipient that receives the file with their NH, can issue file import command from TxM to NH: `/fi`
 
@@ -1791,7 +1791,7 @@ The hash ratchet counter is no longer an unauthenticated plaintext counter, but 
 
 Rx.py finally features separate windows or tabs for each conversation, including one for issued commands. If a message is received into an inactive window, either the message or a notification about the message is temporarily displayed. The duration of the notifications can be controlled with the setting `new_msg_notify_dur`. Information about commands is also temporarily displayed on the screen before moved into the command window. This helps keep conversations free from clutter.
 
-Some warnings and notifications are not stored in the temporary message log and they disappear when the user changes window by selecting same or another conversation with `/msg` command, or by opening the command window with `/cmd` or `//`.
+Some warnings and notifications are not stored in the temporary message log, and they disappear when the user changes window by selecting same or another conversation with `/msg` command, or by opening the command window with `/cmd` or `//`.
 
 The user can check if they have messages on unread tabs by typing either command `/unread` or ` ` (single space).
 
@@ -1966,7 +1966,7 @@ An exception to packet loss is during start when NH.py doesn't yet know which in
 
 #### Adjustable forward Error Correction with Reed-Solomon erasure codes
 
-Depending on the quality of serial interfaces and data diodes, transmission errors might occur every now and then. TFC now uses Reed-Solomon error correction to detect and fix errors and missing data. A simple setting `e_correction_ratio` is provided to users. This number describes the maximum number of byte errors in transmission that can be recovered from.
+Depending on the quality of serial interfaces and data diodes, transmission errors might occur occasionally. TFC now uses Reed-Solomon error correction to detect and fix errors and missing data. A simple setting `e_correction_ratio` is provided to users. This number describes the maximum number of byte errors in transmission that can be recovered from.
 
 
 #### Faster default baud rate
@@ -2106,7 +2106,7 @@ The messages displayed are now word-wrapped and long messages have extra room be
 
 ### Better public key display
 
-When the user initiates new ECDHE key exchange, Rx.py displays latest public key received from contact during the session. The user no longer needs to scroll RxM terminal up to find the public key.
+When the user initiates new ECDHE key exchange, Rx.py displays the latest public key received from contact during the session. The user no longer needs to scroll RxM terminal up to find the public key.
 
 
 ### Local key backlog clearing
@@ -2137,12 +2137,12 @@ hwrng.py allows three key sizes to be loaded from GPIO-HWRNG: 256, 512 and 768 b
 
 setup.py now detects if OS is Raspbian or Ubuntu derivative and allows the user to choose between four configurations. Unsupported OSs exit setup.
 
-| Selection # | Raspbian |     Ubuntu    |
+| Selection # | Raspbian |    Ubuntu     |
 |:-----------:|:--------:|:-------------:|
-|      1      |    TxM   |      TxM      |
-|      2      |    RxM   |      RxM      |
-|      3      |    NH    |       NH      |
-|      4      |   HWRNG  | Local testing |
+|      1      |   TxM    |      TxM      |
+|      2      |   RxM    |      RxM      |
+|      3      |    NH    |      NH       |
+|      4      |  HWRNG   | Local testing |
 
 setup.py will also detect Tails installation configuration and initialize the NH configuration setup automatically. Note that Tails installation configuration is not run as sudo.
 
@@ -2192,7 +2192,7 @@ TxM configuration for *buntu asks the user if they will connect to RPi HWRNG ove
 
 ### Smaller changes
 
-Setup.py now enables execution permissions on .py files so they can be run with
+Setup.py now enables execution permissions on .py files, so they can be run with
     
     ./<program name>.py
 
@@ -2342,7 +2342,7 @@ If Alice is adding `bob@jabber.org`as contact, a copy of her symmetric key is ge
 
     rx.alice@jabber.org.e - Give this file to bob@jabber.org
 
-Alice must then take a never before used thumb drive, copy the PSK to that and give it to Bob in a face-to-face meeting. Bob must also have generated a PSK for Alice in advance. Once Alice has received the thumb drive from Bob, she plugs it into her RxM (NOT TxM), and copies the
+Alice must then take a never-before-used thumb drive, copy the PSK to that and give it to Bob in a face-to-face meeting. Bob must also have generated a PSK for Alice in advance. Once Alice has received the thumb drive from Bob, she plugs it into her RxM (NOT TxM), and copies the
 
     rx.bob@jabber.org.e - Give this file to alice@jabber.org
 
@@ -2396,7 +2396,7 @@ Moved location of group files, keyfiles, received files and logfiles to respecti
 
 ##### Added some metadata about TFC to packet headers
 
-In future, this prevents inter-operation with older versions of TFC. It allows fingerprinting of users (**only** if NH is remotely exploited or OTR is being MITM attacked / not used) but forces users to keep up with security updates. New protocol uses more simple and mature separation of payload components.
+In the future, this prevents interoperation with older versions of TFC. It allows fingerprinting of users (**only** if NH is remotely exploited or OTR is being MITM attacked / not used) but forces users to keep up with security updates. New protocol uses more simple and mature separation of payload components.
 
 
 ##### Re-designed trickle connection
@@ -2434,7 +2434,7 @@ to `True`.
    `/store {on,off}` enables/disables file reception for all contacts
    `/store on alice@jabber.org` enables file reception for just Alice
 
-By default boolean setting `a_close_f_recv` is True. This means file reception for Alice is closed automatically after the file has been received. When the variable is false, file storage will remain open until the user enters
+By default, boolean setting `a_close_f_recv` is True. This means file reception for Alice is closed automatically after the file has been received. When the variable is false, file storage will remain open until the user enters
     `/store off alice@jabber.org` or
     `/store off`
 
@@ -2695,7 +2695,7 @@ where `kb1..8` is a separate input by the user from the keyboard.
 
 * Added TFC CEV properties to abstract
 
-* Added Added CEV to the chapter on ciphers and self-audit.
+* Added CEV to the chapter on ciphers and self-audit.
 
 
 ##### Manual
@@ -2914,7 +2914,7 @@ where `kb1..8` is a separate input by the user from the keyboard.
 
 * `me.xmpp.e` is given instruction and moved to folder `move_to_RxM` unless Rx.py exists in same directory as genKey.py.
 
-* `rx.xmpp.e` is given instruction and it is moved to folder `contact_keys?
+* `rx.xmpp.e` is given instruction, and it is moved to folder `contact_keys`?
                 
 * Tx.py and Rx.py automatically remove instructions from file names, the user no longer has to do that.
 
@@ -2924,7 +2924,7 @@ where `kb1..8` is a separate input by the user from the keyboard.
 
     -` rx.local.e` is given instruction and moved to folder `move_to_RxM` unless Rx.py exists in the same directory as genKey.py.
 
-* Initializing software with command 'python genkey [FLAG] 'l' or `{,tx.,rx.}local{,.e}` also switches to local.
+* Initializing software with command `python genkey [FLAG] 'l'` or `{,tx.,rx.}local{,.e}` also switches to local.
 
 * Setting boolean `instructions` to `False`in genKey.py disables generation of all instructions.
 

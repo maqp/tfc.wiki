@@ -18,7 +18,7 @@
 
 * **Software:** Python 3.7 or 3.8 is required.
 
-* For data-diode isolated systems, please refer to the the Wiki's [preparation of hardware](https://github.com/maqp/tfc/wiki/Installation#0-preparation-of-hardware) to check that the necessary modifications can be performed on the hardware, before purchasing it.
+* For data-diode isolated systems, please refer to the Wiki's [preparation of hardware](https://github.com/maqp/tfc/wiki/Installation#0-preparation-of-hardware) to check that the necessary modifications can be performed on the hardware, before purchasing it.
 
 
 ### Why Python?
@@ -49,11 +49,11 @@ We pay
     * GitHub hosts the code 
     * The CI environments etc. are free for non-commercial use
 
-In return we get the feeling of contributing something actually worthwhile to the society.
+In return, we get the feeling of contributing something actually worthwhile to the society.
 
 ---
 
-You pay nothing with your data as none whatsoever is collected. Instead you pay
+You pay nothing with your data as none whatsoever is collected. Instead, you pay
   * the required hardware from vendors of your own choosing
   * the electricity bill for keeping the endpoint powered on when you want to be reachable
   * the bill for your broadband connection
@@ -68,7 +68,7 @@ In return, you get the most secure messaging system out there.
 Computers, accessories, and components ordered from manufacturers or subcontractors or the finished products shipped to customers or retailers made by a company might be subjected to 
 [interdiction by nation-state actors](https://arstechnica.com/tech-policy/2014/05/photos-of-an-nsa-upgrade-factory-show-cisco-router-getting-implant/). 
 Additionally, a company selling the products might be 
-[coerced by the government](https://en.wikipedia.org/wiki/National_security_letter) to add a backdoor under the pretext of national security. Security-wise, it is better to distribute TFC design to users who can buy inconspicuous, commercial, off-the-shelf hardware of their choosing, and build the data diodes themselves. An ideal finished product is a well-written software and a guide on how to setup the hardware, install TFC, and use it securely.
+[coerced by the government](https://en.wikipedia.org/wiki/National_security_letter) to add a backdoor under the pretext of national security. Security-wise, it is better to distribute TFC design to users who can buy inconspicuous, commercial, off-the-shelf hardware of their choosing, and build the data diodes themselves. An ideal finished product is a well-written software and a guide on how to set up the hardware, install TFC, and use it securely.
 
 
 ### The "requirements" badge in ReadMe shows as "outdated", is this a security risk?

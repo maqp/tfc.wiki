@@ -5,16 +5,16 @@ The design of the data diode and this document are based on [USB-TTL-USB Data Di
 
 ## Required parts
 
-| PCS | Item                                        |
-|-----|---------------------------------------------|
-| 1   | Breadboard                                  |
-| 3   | 5x1 male header (2.54mm)                    |
-| 2   | [HCPL-7723 optocoupler](https://eu.mouser.com/ProductDetail/Broadcom-Avago/HCPL-7723-000E?qs=s%252BgfxR24RQ7gIQcj6Xe%2F1Q==)|
-| 4   | 0.01-0.1μF capacitor                        |
-| 9   | [male-to-male jump wiring](https://www.amazon.de/YXPCARS-Drahtbr%C3%BCcken-Steckbr%C3%BCcken-Steckbrett-Raspberry/dp/B08GS81WYG/)
-| 3   | [TTL-232R-5V USB-to-TTL adapter](https://www.mouser.se/ProductDetail/FTDI/TTL-234X-5V/?qs=Mv7BduZupUgF3XwP6s6imA%3D%3D)                   |
-| 3   | USB 2.0 A - Mini-B cable                    |
-|     | jump wiring                                 |
+| PCS | Item                                                                                                                              |
+|-----|-----------------------------------------------------------------------------------------------------------------------------------|
+| 1   | Breadboard                                                                                                                        |
+| 3   | 5x1 male header (2.54mm)                                                                                                          |
+| 2   | [HCPL-7723 optocoupler](https://eu.mouser.com/ProductDetail/Broadcom-Avago/HCPL-7723-000E?qs=s%252BgfxR24RQ7gIQcj6Xe%2F1Q==)      |
+| 4   | 0.01-0.1μF capacitor                                                                                                              |
+| 9   | [male-to-male jump wiring](https://www.amazon.de/YXPCARS-Drahtbr%C3%BCcken-Steckbr%C3%BCcken-Steckbrett-Raspberry/dp/B08GS81WYG/) |
+| 3   | [TTL-232R-5V USB-to-TTL adapter](https://www.mouser.se/ProductDetail/FTDI/TTL-234X-5V/?qs=Mv7BduZupUgF3XwP6s6imA%3D%3D)           |
+| 3   | USB 2.0 A - Mini-B cable                                                                                                          |
+|     | jump wiring                                                                                                                       |
 
 # IMPORTANT: 
 

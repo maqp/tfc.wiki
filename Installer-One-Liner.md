@@ -68,7 +68,7 @@ enter the sudo password and wait until background installation processes of APT 
 
 `cd $HOME` changes working directory to the home directory of the user.
 
-`torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q` Downloads the 4096-bit RSA public key `p`, TFC installer `i` and the installer's digital signature `s` from GitHub using the `wget` program. `wget` downloads files anonymously as all of it's traffic is tunneled through the Tor utility `torsocks`. (These downloads start the race condition against Source Computer compromise). `-q` means wget doesn't output anything. Error is raised if download fails.
+`torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q` Downloads the 4096-bit RSA public key `p`, TFC installer `i` and the installer's digital signature `s` from GitHub using the `wget` program. `wget` downloads files anonymously as all of its traffic is tunneled through the Tor utility `torsocks`. (These downloads start the race condition against Source Computer compromise). `-q` means wget doesn't output anything. Error is raised if download fails.
 
 `sudo mv {$p,$i,$s} /opt/` moves the public key, installer, and the installer's digital signature file to `/opt/` directory, where the files' permissions can be controlled.
 
