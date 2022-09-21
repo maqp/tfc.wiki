@@ -6,13 +6,13 @@ The article on [installation](https://github.com/maqp/tfc/wiki/Installation) lis
 
 An example of such one-liner is the local test configuration:
 
-    c='local'; f='6f752f451f2690b54048406b0714a271f827530c995fd4c5875fe26ad9db172f'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd $HOME && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
-    
+    c='local'; f='b1f51e5115f6a898a0f0c37297ba3c505d10df9f3c2b4a3da0436edfd01b8461'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if sha256sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid SHA256 fingerprint"; fi;
+
 One-liner is meant to be quick to copy-and-paste, but in itself, it is quite unreadable. Here is the one-liner in 
 formatted form:
 
     c='local'
-    f='6f752f451f2690b54048406b0714a271f827530c995fd4c5875fe26ad9db172f'
+    f='b1f51e5115f6a898a0f0c37297ba3c505d10df9f3c2b4a3da0436edfd01b8461'
     p='pubkey.asc'
     i='install.sh'
     s=$i.asc
@@ -23,11 +23,14 @@ formatted form:
         done && 
 
     sudo apt update && 
-    sudo apt install tor -y &&
+    sudo apt install tor wget -y &&
     sudo systemctl start tor &&
     sudo torsocks apt install wget -y &&
     cd $HOME && 
-    torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && 
+    echo -e '\nLaunching Torsocks. Please wait...\n' &&
+    until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do 
+        sleep 1
+    done && 
     sudo mv {$p,$i,$s} /opt/ && 
     cd /opt/ && 
     sudo chmod 644 {$p,$i,$s} && 
@@ -60,7 +63,7 @@ enter the sudo password and wait until background installation processes of APT 
 
 `sudo apt update` updates the list of software available via APT package manager.
 
-`sudo apt install tor -y` installs Tor that allows anonymous installation of TFC.
+`sudo apt install tor wget -y` installs Tor that allows anonymous installation of TFC and ensures the file download utility wget is installed.
 
 `sudo systemctl start tor` launches the Tor service on the OS.
 
@@ -68,7 +71,9 @@ enter the sudo password and wait until background installation processes of APT 
 
 `cd $HOME` changes working directory to the home directory of the user.
 
-`torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q` Downloads the 4096-bit RSA public key `p`, TFC installer `i` and the installer's digital signature `s` from GitHub using the `wget` program. `wget` downloads files anonymously as all of its traffic is tunneled through the Tor utility `torsocks`. (These downloads start the race condition against Source Computer compromise). `-q` means wget doesn't output anything. Error is raised if download fails.
+`echo -e '\nLaunching Torsocks. Please wait...\n' &&` explains to the user that the process of launching Torsocks (for anonymous file download may take some time).
+
+`until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done` Downloads the 4096-bit RSA public key `p`, TFC installer `i` and the installer's digital signature `s` from GitHub using the `wget` program. `wget` downloads files anonymously as all of its traffic is tunneled through the Tor utility `torsocks`. (These downloads start the race condition against Source Computer compromise). `-q` means wget doesn't output anything. `-T 10` sets a 10-second timeout. The `until-do-done` logic repeats the action until it succeeds.
 
 `sudo mv {$p,$i,$s} /opt/` moves the public key, installer, and the installer's digital signature file to `/opt/` directory, where the files' permissions can be controlled.
 
