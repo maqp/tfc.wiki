@@ -1,3 +1,52 @@
+# TFC 1.22.09 Update log
+
+#### Dependencies
+
+* Updated
+    - argon2_cffi to 21.3.0
+      - With `argon2_cffi_bindings 21.2.0` as new subdependency
+    - backports.entry-points-selectable to 1.1.1
+    - certifi to 2022.9.14
+    - cffi to 1.15.1
+    - charset-normalizer to 2.1.1
+    - click to 8.1.3
+    - cryptography to 38.0.1
+    - distlib to 0.3.6
+    - filelock to 3.8.0
+    - Flask to 2.2.2
+    - idna to 3.4
+    - importlib-metadata to 4.12.0
+    - itsdangerous to 2.1.2
+    - Jinja2 to 3.1.2
+    - MarkupSafe to 2.1.1
+    - pip to 22.2.2
+    - platformdirs to 2.5.2
+    - PyNaCl to 1.5.0
+    - pyparsing to 3.0.9
+    - requests to 2.28.1
+    - setuptools to 65.3.0
+    - typing-extensions to 4.3.0
+    - urllib3 to 1.26.12
+    - virtualenv to 20.16.5
+    - Werkzeug to 2.2.2
+    - zipp to 3.8.1
+
+#### CI
+
+* Switched from Travis CI to GitHub Actions for unit tests
+* Switched from Coveralls to Codecov that supports GitHub Actions.
+
+
+### Installation
+
+* Installation is now less crash-prone, as the one-liner and installer 
+  use an until-loop to ensure Torsocks makes the first connection. For 
+  some reason this may take up to 10 minutes.
+
+
+---
+
+
 # TFC 1.21.11 Update log
 
 #### Dependencies

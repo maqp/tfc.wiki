@@ -1,7 +1,7 @@
 Welcome to the TFC wiki.
 
 TFC is not a standard encrypted messaging app that is run on one's everyday computer. For such environments, there already exists more convenient tools, e.g. 
-[Ricochet](https://ricochet.im/) and [Signal desktop client](https://signal.org/download/).
+[Cwtch.im](https://cwtch.im/), [Briar Desktop client](https://code.briarproject.org/briar/briar-desktop) and [Signal desktop client](https://signal.org/download/).
 TFC can be tested on a single computer, but without the security features that set it apart from all the other tools.
 
 TFC is the first messaging tool designed to be run in hardware configuration that provides strong endpoint security. This security cannot be obtained without the inconvenience of investing in hardware and learning how to operate the system securely. As Bruce Schneier puts it, [security is a process, not a product](https://www.schneier.com/essays/archives/2000/04/the_process_of_secur.html). To understand the caveats and how the security process around TFC works, make sure to read the wiki thoroughly before serious use.
