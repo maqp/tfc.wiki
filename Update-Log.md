@@ -1,10 +1,51 @@
+# TFC 1.22.10 Update log
+
+
+#### Dependencies
+
+* Updated
+    - types-requests to 2.28.11.2
+    - pytest to 7.2.0 with new sub-dependencies
+      - exceptiongroup 1.0.0rc9
+      - iniconfig 1.1.1
+    - more-itertools to 9.0.0
+    - pytest-cov to 4.0.0 
+    - certifi to 2022.9.24 
+    - coverage to 6.5.0
+    - importlib-metadata 5.0.0
+    - mypy to 0.982 with new sub-dependencies
+      - tomli 2.0.1
+    - pytest-xdist to 3.0.2
+    - setuptools>=65.5.0
+    - stem to 1.8.1
+    - typing-extensions to 4.4.0
+    - zipp to 3.10.0
+
+
+#### Fixes
+
+* Fixed Tails configuration's onion-grater profile that prevented Relay
+  Program from launching the Onion Service on Tails.
+
+
+#### Release-pipeline
+
+* Added test-run option for Relay Program that spins a test Tor Onion 
+  Service without the requirement of having a Source Computer output 
+  the Onion Service private key to it first. This makes it easier to 
+  spot issues as the one discussed in the fix above.
+
+
+---
+
+
 # TFC 1.22.09 Update log
 
 #### Dependencies
 
 * Updated
     - argon2_cffi to 21.3.0
-      - With `argon2_cffi_bindings 21.2.0` as new subdependency
+      - With `argon2_cffi_bindings 21.2.0` as new sub-dependency
     - backports.entry-points-selectable to 1.1.1
     - certifi to 2022.9.14
     - cffi to 1.15.1
