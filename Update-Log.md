@@ -1,3 +1,50 @@
+# TFC 1.22.11 Update log
+
+#### Dependencies
+
+* Updated 
+    - cryptography to 38.0.3
+    - exceptiongroup to 1.0.3
+    - mypy to 0.991 
+    - types-requests to 2.28.11.4 
+    - setuptools to 65.5.1
+
+
+#### Security
+
+* Fixed an issue where the `requirements-pre.txt` (that contains 
+  `pip` and `setuptools`) was authenticated only after the 
+  requirements were installed. The attack surface was wider
+  than necessary, but PyPI's TLS and internal authentication
+  mechanisms have been present all along, and the risk was low.
+
+* The new `cryptography` package patches an issue where Linux wheels were compiles 
+  with OpenSSL 3.0.7 that has two vulnerabilities:
+    - [CVE-2022-3602](https://nvd.nist.gov/vuln/detail/CVE-2022-3602) is an RCE 
+      vulnerability related to X.509 certificate verification. TFC only uses 
+      OpenSSL/cryptography for X448 key exchange, thus this vulnerability does 
+      not concern TFC.
+    - [CVE-2022-3786](https://nvd.nist.gov/vuln/detail/CVE-2022-3786) is a DoS
+      vulnerability also related to X.509 certificate validation, and it also
+      does not concern TFC.
+
+* The new setuptools package patches
+  [a ReDoS vulnerability](https://security.snyk.io/vuln/SNYK-PYTHON-SETUPTOOLS-3113904)
+  (Note: No CVE entry exists) that is another DoS vulnerability when "the user is 
+  fetching malicious HTML from a package in PyPi or a custom PackageIndex page."
+  custom PackageIndex page is not used, but it's not clear how packages that use
+  setuptools are affected. The risk rating by Snyk sets the vulnerability as low,
+  thus most likely no action is needed.
+
+
+#### Fixes
+
+* Minor cleaning of code wherever issues were spotted.
+
+
+---
+
+
 # TFC 1.22.10 Update log
 
 
