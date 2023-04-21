@@ -21,6 +21,10 @@
     - zipp to 3.15.0
 
 
+#### Security
+
+* Replaced SHA512 for pinned file checks with BLAKE2b
+
 #### Code quality
 
 * Fixed typos here and there 
