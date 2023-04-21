@@ -6,13 +6,13 @@ The article on [installation](https://github.com/maqp/tfc/wiki/Installation) lis
 
 An example of such one-liner is the local test configuration:
 
-    c='local'; f='08696cec1cfa72d6b4b603e78a1c71f9fedee42734378ef9afeea290a95c0ea30f42d020d8eca8bc933fa6f007f399d648b083bf8b5efff5e8152b7541442141'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
+    c='local'; f='9b8e351743010741f598be81493af2df89a8271b071acd147f84fea00b9c9f67e0bedc211a80f5608f5e3466a67d9bcb1e2502b389d15a41fa0a075a870eb5e1'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
 
 One-liner is meant to be quick to copy-and-paste, but in itself, it is quite unreadable. Here is the one-liner in 
 formatted form:
 
     c='local'
-    f='08696cec1cfa72d6b4b603e78a1c71f9fedee42734378ef9afeea290a95c0ea30f42d020d8eca8bc933fa6f007f399d648b083bf8b5efff5e8152b7541442141'
+    f='9b8e351743010741f598be81493af2df89a8271b071acd147f84fea00b9c9f67e0bedc211a80f5608f5e3466a67d9bcb1e2502b389d15a41fa0a075a870eb5e1'
     p='pubkey.asc'
     i='install.sh'
     s=$i.asc
@@ -48,7 +48,7 @@ And finally, here is thorough explanation of what each line does:
 
 `c='local'` sets the installation **c**onfiguration to variable `c`. This is the main difference between the one-liners.
 
-`f='08696cec1cfa72d6b4b603e78a1c71f9fedee42734378ef9afeea290a95c0ea30f42d020d8eca8bc933fa6f007f399d648b083bf8b5efff5e8152b7541442141'` sets the BLAKE2b **f**ingerprint of TFC signature verification key to variable `f`. The fingerprint is the BLAKE2b hash of the ASCII armored public key. The reason the fingerprint is non-standard, is the [stagnation of OpenPGP standardization for v5 fingerprints](https://www.ietf.org/mail-archive/web/openpgp/current/msg08959.html) that was to fix the [weak collision resistance](https://www.theregister.co.uk/2017/02/23/google_first_sha1_collision) of SHA-1 that is still used in normal PGP fingerprints, and that has recently been [broken in practice](https://eprint.iacr.org/2020/014.pdf).
+`f='9b8e351743010741f598be81493af2df89a8271b071acd147f84fea00b9c9f67e0bedc211a80f5608f5e3466a67d9bcb1e2502b389d15a41fa0a075a870eb5e1'` sets the BLAKE2b **f**ingerprint of TFC signature verification key to variable `f`. The fingerprint is the BLAKE2b hash of the ASCII armored public key. The reason the fingerprint is non-standard, is the [stagnation of OpenPGP standardization for v5 fingerprints](https://www.ietf.org/mail-archive/web/openpgp/current/msg08959.html) that was to fix the [weak collision resistance](https://www.theregister.co.uk/2017/02/23/google_first_sha1_collision) of SHA-1 that is still used in normal PGP fingerprints, and that has recently been [broken in practice](https://eprint.iacr.org/2020/014.pdf).
 
 `p='pubkey.asc'` sets the TFC **p**ublic signature verification key's file name `pubkey.asc` to variable `p`.
 
