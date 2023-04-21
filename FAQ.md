@@ -71,22 +71,17 @@ Additionally, a company selling the products might be
 [coerced by the government](https://en.wikipedia.org/wiki/National_security_letter) to add a backdoor under the pretext of national security. Security-wise, it is better to distribute TFC design to users who can buy inconspicuous, commercial, off-the-shelf hardware of their choosing, and build the data diodes themselves. An ideal finished product is a well-written software and a guide on how to set up the hardware, install TFC, and use it securely.
 
 
-### The "requirements" badge in ReadMe shows as "outdated", is this a security risk?
-
-No. It just means the pinned version of at least one dependency is not the latest release anymore. 
-
-Each dependency in non-developer installation configurations uses a pinned hash, which means that the user uses the same exact dependency as us. This protects users from targeted attacks where e.g. crypto libraries are replaced with backdoored versions during installation. (It does not protect against backdoors injected to the actual library however.)
-
-Each release of TFC involves secure signing of the installer (that pins the hashes of requirements files that in turn pin the hashes of dependencies). The secure signing of the installer involves manual labor such as typing the signature from airgapped signing device to development environment, by hand. This is too much work to just keep the badge green, especially because many dependencies update very frequently, e.g. [virtualenv](https://pypi.org/project/virtualenv/#history).
-
-That being said, if the requirements badge shows that the libraries are insecure...
-
-![](https://i.imgur.com/UvawlXE.png)
-
-...that's when you should not install TFC, but wait until the dependencies are updated. Would such an event occur, the updated requirements file would be released within hours, or at most, days.
-
 ### Can TFC endpoint be used as an endpoint secure server from which data can be automatically requested?
 
 Unfortunately, no. Making a usable `endpoint secure chat system` is comparable to putting the man on the moon. Making an `endpoint secure server system` is comparable to putting the man on the sun. Securing chats alone is a big goal and just because there are limitations doesn't mean there isn't huge value in doing what can be done -- protecting our communication. 
 
 See [this](https://github.com/maqp/tfc/issues/12) issue for detailed dissection of the problem.
+
+
+### Which baudrate should I use?
+
+There is no definite answer as construction of the data diode by hand, the quality and physical distance of capacitors from the optocoupler, and the quality of TTL adapters all affect the error rate.
+
+A well-built unit should be able to perform at around 1Mbps of sustained data transfer speed.
+
+You should try to play with different settings for baudrate and error correction. Note that adding a lot of error correction will introduce a large amount of computational overhead for every sent and received packet.

@@ -1,3 +1,38 @@
+# TFC 1.23.04 Update log
+
+#### Dependencies
+
+* Updated
+    - certifi to 2022.12.7
+    - cryptography to 40.0.2
+    - distlib to 0.3.6
+    - filelock to 3.12.0
+    - Flask to 2.2.3
+    - importlib-metadata to 6.5.0
+    - MarkupSafe to 2.1.2
+    - pip to 23.1
+    - platformdirs to 3.2.0
+    - requests to 2.28.2
+    - setuptools to 67.7.0
+    - typing-extensions to 4.5.0
+    - urllib3 to 1.26.15
+    - virtualenv to 20.22.0
+    - Werkzeug to 2.2.3
+    - zipp to 3.15.0
+
+
+#### Code quality
+
+* Fixed typos here and there 
+
+#### Documentation
+
+* Added a FAQ entry for selecting correct baudrate
+* Removed requirements badge and FAQ entry about it as the service no longer exists.
+
+
+---
+
 # TFC 1.22.11 Update log
 
 #### Dependencies
