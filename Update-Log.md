@@ -24,10 +24,13 @@
 #### Security
 
 * Replaced SHA512 for pinned file checks with BLAKE2b
+* Replaced SHA256 for project's gpg signing key fingerprint with BLAKE2b
+
 
 #### Code quality
 
 * Fixed typos here and there 
+
 
 #### Documentation
 
