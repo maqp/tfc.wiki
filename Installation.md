@@ -279,8 +279,8 @@ and type these two commands into dom0's terminal. These commands set the policie
     echo "TFC-Source TFC-Networker allow" > /etc/qubes-rpc/policy/tfc.SourceNetworker
     echo "TFC-Networker TFC-Destination allow" > /etc/qubes-rpc/policy/tfc.NetworkerDestination
 
-![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/45_dom0_commands.png)<br>
-[Launching dom0 terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/45_dom0_commands.png)
+![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/45_dom0_commands2.png)<br>
+[Launching dom0 terminal](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/45_dom0_commands2.png)
 
 
 ### 8. Disable network from Source and Destination VM
