@@ -1,3 +1,33 @@
+# TFC 1.24.04 Update log
+
+
+#### Dependencies
+
+* Dependencies were updated to latest versions.
+* Starting from *buntu 23.10, global python packages must be installed via APT, necessary changes were made.
+  This unfortunately reduces the number of dependencies that can be provided with pinned hashes.
+* Relay Program now uses `cryptography` library instead of `PyNaCl` for deriving ed25519 keys from seeds.
+
+
+#### Installation
+
+* Tails installation can now rely on almost exclusively on pre-installed packages, which means the configuration
+  now installs much faster.
+* Fixed Tails control port number that was changed due to a [MITM vulnerability](https://gitlab.tails.boum.org/tails/tails/-/issues/19599). 
+
+
+#### Security
+
+* Remove kernel minimum version check, as all kernels with improper CSPRNG seeding checks have now reached EoL. 
+
+
+#### Documentation
+
+* Removed outdated LRNG description. More details will be added once the new design receives in-depth documentation.
+
+
+---
+
 # TFC 1.23.04 Update log
 
 #### Dependencies
