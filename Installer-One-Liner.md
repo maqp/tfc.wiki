@@ -86,7 +86,7 @@ before they are verified.
 
 `if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f)` computes the BLAKE2b hash of the signature verification key 
 `p`, and compares it to the fingerprint `f` pinned to the one-liner. The error about invalid BLAKE2b fingerprint under 
-`else` is raised if the public key did not match the fingerprint.
+`else` is raised if the hash of the public key did not match the fingerprint.
 
 `gpg --import $p` imports the TFC public key from the file `p`.
 
