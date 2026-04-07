@@ -85,6 +85,8 @@ You should select the `hardware-isolated configuration` when the communication m
 crime group or nation state actor tried to remotely hack your devices to steal the keys and messages from the endpoints. 
 See full threat model [here](https://github.com/maqp/tfc/wiki/Threat-model#hardware-isolated-configuration).
 
+WARNING: It's highly recommended you visit this TCB installation guide through Tor Browser. The installers for TFC download data anonymously through Tor, but that doesn't help if you copy commands from this article without being anonymous first.
+
 ### 3. Execute following one-liner in the terminal:
 
 * Source/Destination Computer
