@@ -126,7 +126,7 @@ the datagrams that are allowed to pass to Relay program.
      over the data diode whenever a write happens. The Relay and Receiver Program both detect and ignore the duplicates.
   2. The new setting `autoreplay_loop` (default=`False`), will, when enabled, automatically loop over and over the past
      50 datagrams that have been sent. When enabled, if a packet is dropped, any new packets will again be cached by the
-     eceiving program (Relay or Receiver) until the loop mechanism delivers the missing datagram.
+     receiving program (Relay or Receiver) until the loop mechanism delivers the missing datagram.
   3. The new setting `require_resends` (default=`False`) will, when enabled, automatically cache every single datagram
      on the sending device's (Source or Networker) disk. If a packet is dropped by either data diode link, the receiving 
      application will keep pestering you until you re-send the packet with:
@@ -135,6 +135,7 @@ the datagrams that are allowed to pass to Relay program.
         * `/rr 255`           
         * `/rr 255 256 258`   (Same as above but resend from r=Relay Program to Receiver Program)
         * `/rf a`             (Re-send file with ID `a` from Relay Program to Receiver Program)
+
     In this mode, you can at any time enter command `/cc` to clear the cache of ciphertexts on all devices.
     You can run this when you feel space is getting low and/or when it's been a while since there was a dropped packet.
   
