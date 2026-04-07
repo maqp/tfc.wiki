@@ -1,3 +1,190 @@
+
+# TFC 2.26.04 Update log
+
+The major version has been bumped, as there's significant changes that break backwards compatibility. As always, since 
+it's not safe to plug existing TFC Source Computers to network without at least nuking the hard drive first, migration 
+code isn't offered. Nothing in this release fixes a serious vulnerability, so you're fine using the previous version,
+that is, until you need to add new users as contacts. This is unfortunate reality for a project like TFC, and the best I 
+can do to minimize user inconvenience, is lump as many features and improvements as possible into each major release. 
+Speaking of which...
+
+
+## Security
+
+### Cryptography
+
+* [BACKWARDS INCOMPATIBLE] PSK file now carries time cost, memory cost, and parallelism values to future-proof TFC for 
+  PSK key derivation parameter bumps. The user is asked to confirm key derivation attempt if it deviates from the 
+  defaults. This ensures user can catch ridiculous parameters early.
+
+* **[BACKWARDS INCOMPATIBLE]** Transmitter Program now delivers a BufferKey to Relay Program for cached data encryption,
+  instead of deriving the symmetric key from the Onion Service's Ed25519 private key. This is a very minor issue as the 
+  it only makes the metadata of cached ciphertexts non-post-quantum. Attacker would have to compromise the endpoint, and 
+  run Shor to obtain the Onion Service private key and then derive the BufferKey. If the Networked Computer is 
+  compromised, there are much easier ways for attacker to observe the communications metadata.
+
+### Data remanence
+
+* Fixed Relay Program not wiping buffered ciphertexts from Relay Program on `/wipe`.
+
+### DoS
+
+* Relay program no longer caches contact requests if displaying them is enabled. This is a negligible attack vector 
+  for attacker who knows user's TFC Account, to fill the RAM of User's Networked Computer, 32 bytes at a time.
+  This is of course trivially visible from countless contact requests for majority of users who have contact requests
+  enabled.
+
+### Data validation
+
+* **[BACKWARDS INCOMPATIBLE]** TFC now stores contacts as their encoded v3 onion services as opposed to Ed25519
+  public keys. This helps make the code more robust in handling keys, and ensuring Transmitter Program functions
+  correctly. However, this means databases of previous TFC versions won't work and you'll have to re-add contacts. 
+
+* Added contact-request rate limiting to server.
+
+* Improved Zip bomb protection for received files during data decompression.
+
+### Metadata: File sizing
+
+* Increased database padding settings to 300 contacts/groups/group members. This is because HW has gotten faster, and
+  SSDs are now the norm. This makes TFC-databases of overwhelming majority of TFC users have identical size. The group
+  database stands out at 5MB but it's mostly accessed when making changes which is rare.
+
+### Metadata: Relay-to-Relay traffic masking 
+
+* [BACKWARDS INCOMPATIBLE] The server now determines a random number of message packets between 1 and 50, and padds the
+  requests client fetch with random noise packets if necessary, to meet that random packet number. This raises the 
+  traffic of TFC by factor of roughly 25x, but it hides amount of communication effectively from everyone who isn't 
+  compromising the endpoint. To hide it from those adversaries, the normal traffic masking mode can still be used. 
+  Note: The Relay-to-Relay traffic masking does NOT hide sending large files.
+
+* The client now randomizes the fetch delays to obfuscate the protocol used. This is far from perfect, but it beats the 
+  fixed 0.125s fetch times from before.
+
+### Installation speed
+
+* Replaced tkinter with zenity prompts to reduce dependencies and speed up installation.
+
+* Replaced pip3/virtualenv with `uv`, which is a modern Rust-based packet management system, and with concurrent 
+  downloads and installs, is a lot faster. This speeds up installation time and reduces risk of compromise.
+
+### Improved type safety
+
+* Major steps towards replacing basic data types (`bool`, `int`, `float`, `bytes`, and `str`) in function parameters with 
+ type aliases. Almost all have been removed from the transmitter, relay and receiver modules. 
+
+* A lot of security related objects are now immutable and type-safe custom objects, that encapsulate the values inside:
+  * Subclassed asymmetric keys (e.g. `OnionServicePrivateKey`, `OnionServicePublicKeyUser`, `OnionServicePublicKeyContact`)
+  * Subclassed  symmetric keys (e.g. `HeaderKey`, `RatchetKey`, `LocalMessageKey` etc.)
+  * Subclassed Plaintext objects (`CommandAssemblyPacketPT`, `MessageAssemblyPacketContactPT`, etc.) 
+  * Subclassed Ciphertext objects (`CommandAssemblyPacketCT`, `MessageAssemblyPacketContactCT`, etc.) 
+  * Subclassed `SerializedCommand`, `Payload` and `Datagram` objects to move data around
+  * And so on.
+
+Furthermore, there's now
+  * Typed multiprocessing queues (linter validation only), and
+  * Immutable Enum-namespaces for constants and literals
+
+Together these help ensure that values do not lose their context as they are hauled around the application.
+
+The idea is that with all these types and the code-base passing `--strict` inspection, the `mypy` type linter alone 
+can now tell a lot about the correctness of where sensitive data is being passed. The complex data types allow 
+instance-checks to validate what is being encrypted, or parsed into datagrams. Even the Gateway object now whitelists 
+the datagrams that are allowed to pass to Relay program.
+
+### Isolation
+
+* Local key is now isolated from the contact key database into its separate database LocalKeyDB.
+* `KeyStore` (formerly `KeyList`) and `LocalKeyDB` now use name mangling to encapsulate all sensitive keys and related 
+  crypto variables. These key-stores provide cryptographic services that allow encrypting and decrypting data without
+  exposing the keys to the rest of the application logic. This ensures it takes deliberate effort to get a key out to 
+  send it.
+* A lot of the code now has separate paths for encrypting and decrpyting commands and messages to reduce complexity at 
+  the cost of some code duplication.
+
+## Performance
+
+* TFC now averages out 3 key derivations per Argon2 parameter search to reduce noise and avoid ending up performing 
+  pointless binary searches over memory.
+* The Argon2 memory cost binary search now has a minimum step of 5MB to speed up the search and if needed, search restart. 
+
+* **[BACKWARDS INCOMPATIBLE]** Swapped SQLite to flat database binary file of concatenated encrypted assembly packets to 
+  reduce code complexity. It also turns out removing the SQL overhead made the loading phase of accessing message history 
+  about twice as fast.
+
+* Ported the pure Python Reed-Solomon implementation to Rust, that runs about 85x faster. Yes. Eighty-five times faster.
+  The port was LLM generated, but tests show the code produces identical output to the one TFC used before. This makes 
+  sending larger files on lower end hardware much more bearable. It might also make some shabby data diode builds 
+  reliable enough, if paired with higher a error correction setting that now runs in reasonable time.
+
+
+## Data retransmission
+
+* TFC now has new non-traffic-masking mechanisms to ensure data makes it over the data diode:
+
+  1. The new setting `autoreplay_times` (default=`1`), will determine how many duplicates of the packet is sent 
+     over the data diode whenever a write happens. The Relay and Receiver Program both detect and ignore the duplicates.
+  2. The new setting `autoreplay_loop` (default=`False`), will, when enabled, automatically loop over and over the past
+     50 datagrams that have been sent. When enabled, if a packet is dropped, any new packets will again be cached by the
+     eceiving program (Relay or Receiver) until the loop mechanism delivers the missing datagram.
+  3. The new setting `require_resends` (default=`False`) will, when enabled, automatically cache every single datagram
+     on the sending device's (Source or Networker) disk. If a packet is dropped by either data diode link, the receiving 
+     application will keep pestering you until you re-send the packet with:
+        * `/rt 255`           (Resend packet 255 from t=Transmitter Program to Relay Program)
+        * `/rt 255 256 258`   (Same but request resending three packets)
+        * `/rr 255`           
+        * `/rr 255 256 258`   (Same as above but resend from r=Relay Program to Receiver Program)
+        * `/rf a`             (Re-send file with ID `a` from Relay Program to Receiver Program)
+    In this mode, you can at any time enter command `/cc` to clear the cache of ciphertexts on all devices.
+    You can run this when you feel space is getting low and/or when it's been a while since there was a dropped packet.
+  
+    WARNING: Be mindful that to maintain forward secrecy, TFC will never store older keys on disk. In practice this means
+       
+    * Messages from contacts will only be processed in the order of ratchet keys. This will mean either 
+      * You accept the risk of losing packets by not enabling these settings, or 
+      * You wait for replays or do the manual work of resending packets.
+    * Files from contacts will only be possible to decrypt during the lifetime of the Receiver Program's session, as 
+      decryption keys for multi-casted files will not be stored permanently.
+
+## Expanded platform support
+
+* TFC now also supports `pacman` and `dnf` package managers, meaning support for Arch based distros and Fedora. Note 
+  that only Arch Linux, Manjaro, and Fedora 43 were tested, so YMMV. 
+
+## UX
+
+* Normal multi-cast file packets are now split into 512kiB fragments instead of sending the entire file packet at once.
+  This ensures large file transmission does not block reception of commands or messages.
+* Message history now shows the date when the conversation started.
+* TFC now stores user data into `~/.tfc` instead of `~/tfc` to keep the home-dir clean.
+* TFC now stores received and exported files into `~/Downloads/tfc/`
+* Fixed a bug where it was possible to add to groups users with incomplete key exchange status.
+* Fixed a bug where removing contact from window's mini-command list did not send the contact remove command to Relay Program.
+* Local testing sockets now try to re-establish connection when they die instead of crashing the application.
+* Swapped `max_decompress_size` setting into `max_decompress_size_mb` that let's you specify the decompression limit in 
+  megabytes. This makes reading and adjusting the setting much more comfortable. 
+* Renamed setting `confirm_sent_files` to `confirm_tm_files` to be clear about the context where the setting applies, 
+  during traffic masking.
+
+## Code Quality
+
+* New Datagram abstraction that encapsulates trasferred data fields, and that creates a unified API to serialize and 
+  deserialize data for transport over the data diodes, and between server and client. This significantly clarifies the
+  main programs' logic.
+* Massively refactored the code into smaller files.
+* Moved majority of UI elements to separate `ui` module.
+* Added proper subclassing for a lot of objects, like databases, to reduce duplication and improve the code quality.
+* Swapped to modern type annotations
+* Installer is now more solid and works even without the one-liner.
+* Note: Unit tests will require a larger rewriting process effort, and they be added once they're ready. Until then, 
+  report any bugs you encounter to the GitHub issues.
+
+
+## Other
+
+* Removed `apt-transport-https` from installer one-liners, as it's been [used automatically since apt 1.5, released in 2017](https://blog.jak-linux.org/2017/09/24/apt-1-5-is-out/).
+
+
 # TFC 1.24.04 Update log
 
 
