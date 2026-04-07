@@ -1,21 +1,20 @@
-## NOTE: THIS ARTILE IS BEING UPDATED AT THE MOMENT.
-
 ## Installation process overview
 
 When obtaining software online, there is usually a long and complicated PGP verification process where you need to 
 import keys, verify key fingerprints, download the software and its detached signature, verify the software with the 
 signature, and then install the software if everything was okay.
 
-TFC is installed with a one-liner, a kind of mini-program, that does all the complex steps above for you. It does 
-everything except one thing: You must compare the signature verification key's BLAKE2b fingerprint 
+TFC is installed with OS and configuration specific one-liner, a kind of mini-program, that does all the complex steps 
+above for you. It does everything except one thing: You must compare the signature verification key's BLAKE2b fingerprint 
 `b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d` 
-used in the one-liner with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint 
-is the root of trust for the entire project.
+used in the one-liner with a copy obtained from a trustworthy source, before executing the one-liner. The fingerprint is 
+the root of trust for the entire project.
 
 If you do not have a way to verify the fingerprint, you should at least write it down for 
 [TOFU](https://en.wikipedia.org/wiki/User:Dotdotike/Trust_Upon_First_Use), meaning you will detect an attack if the key 
-fingerprint changes prematurely. The current signature verification key expires on `April 29, 2026`. Your connection 
-will also be protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) but not designed against nation-state actors).
+fingerprint changes prematurely. The current signature verification key expires on `April 06, 2028`. Your connection 
+will also be protected by GitHub's TLS (which is [excellent](https://www.ssllabs.com/ssltest/analyze.html?d=github.com&s=192.30.255.112&hideResults=on) 
+but not designed against nation-state actors).
 
 For a complete explanation on what the one-liner does, see [this](https://github.com/maqp/tfc/wiki/Installer-One-Liner) wiki article.
 
@@ -61,14 +60,10 @@ If the message `test` is echoed after you enter password, you now have sudo priv
 
 **For Qubes**, you should [update](https://www.qubes-os.org/doc/updating-qubes-os/) both [Dom0](https://www.qubes-os.org/doc/software-update-dom0/) and all [Template VMs](https://www.qubes-os.org/doc/software-update-domu/#updating-software-in-templatevms) before installing TFC.
 
-**For all other operating systems**, it's highly recommended you update the OS before installing TFC with
+**For all other operating systems**, it's highly recommended you update the OS before installing TFC.
+This ensures the OS has the lastest security updates, and it avoids TFC installer getting stuck waiting
+for the package manager lock to release.
 
-    $ sudo apt update && sudo apt upgrade -y
-
-This prevents the installer from failing due to background update process with the following message:
-
-    E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)
-    E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
 </details>
 
 
@@ -92,17 +87,38 @@ See full threat model [here](https://github.com/maqp/tfc/wiki/Threat-model#hardw
 
 ### 3. Execute following one-liner in the terminal:
 
-* Source/Destination Computer (Debian / PureOS / *buntu / Mint / LMDE)
+* Source/Destination Computer
 
-      c='tcb'; f='4a0a8bac2001e629889e56bc7b12f20122e83101504e24f5dcf125675c9fb4ec6cd35cdd20418bccee8d739d613a07236a455a82476f5a2729d7395ebea325dc'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
+    * Debian/Ubuntu and its derivatives
+    
+          c="tcb"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor torsocks -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
 
-* Networked Computer (Debian / PureOS / *buntu / Mint / LMDE)
+    * Arch Linux and its derivatives
 
-      c='relay'; f='4a0a8bac2001e629889e56bc7b12f20122e83101504e24f5dcf125675c9fb4ec6cd35cdd20418bccee8d739d613a07236a455a82476f5a2729d7395ebea325dc'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
+          c="tcb"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while pgrep -x pacman >/dev/null 2>&1 || pgrep -x pamac >/dev/null 2>&1; do sleep .5; echo -ne "\rPacman is busy"; done && sudo pacman -Sy --noconfirm && sudo pacman -S --noconfirm tor torsocks && sudo systemctl start tor && sudo torsocks pacman -S --noconfirm wget && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
 
-* Networked Computer (Tails)
+    * Fedora
 
-      c='tails'; f='4a0a8bac2001e629889e56bc7b12f20122e83101504e24f5dcf125675c9fb4ec6cd35cdd20418bccee8d739d613a07236a455a82476f5a2729d7395ebea325dc'; p='pubkey.asc'; i='install.sh'; s=$i.asc; cd $HOME && sudo apt update && sudo apt install apt-transport-https -y && torsocks wget https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
+          c="tcb"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while pgrep -x dnf >/dev/null 2>&1 || pgrep -x rpm >/dev/null 2>&1; do sleep .5; echo -ne "\rDNF is busy"; done && sudo dnf makecache && sudo dnf install tor torsocks -y && sudo systemctl start tor && sudo torsocks dnf install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
+
+
+* Networked Computer
+
+    * Debian/Ubuntu and its derivatives
+    
+          c="relay"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor torsocks -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
+
+    * Arch Linux and its derivatives
+
+          c="relay"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while pgrep -x pacman >/dev/null 2>&1 || pgrep -x pamac >/dev/null 2>&1; do sleep .5; echo -ne "\rPacman is busy"; done && sudo pacman -Sy --noconfirm && sudo pacman -S --noconfirm tor torsocks && sudo systemctl start tor && sudo torsocks pacman -S --noconfirm wget && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
+
+    * Fedora
+
+          c="relay"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while pgrep -x dnf >/dev/null 2>&1 || pgrep -x rpm >/dev/null 2>&1; do sleep .5; echo -ne "\rDNF is busy"; done && sudo dnf makecache && sudo dnf install tor torsocks -y && sudo systemctl start tor && sudo torsocks dnf install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
+
+    * Tails
+
+          c="tails"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
 
 The installer is fully automatic. For TCB (Source and Destination Computer) configurations, once everything has been 
 downloaded from the network, the installer will turn down the network interfaces of the system. TFC will notify you about 
@@ -288,15 +304,15 @@ the Source and Destination VMs to allocate more resources for the Argon2 key der
 
 * TFC-Source
 
-      c='qsrc'; f='4a0a8bac2001e629889e56bc7b12f20122e83101504e24f5dcf125675c9fb4ec6cd35cdd20418bccee8d739d613a07236a455a82476f5a2729d7395ebea325dc'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
+      c="qsrc"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor torsocks -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
 
 * TFC-Networker
 
-      c='qnet'; f='4a0a8bac2001e629889e56bc7b12f20122e83101504e24f5dcf125675c9fb4ec6cd35cdd20418bccee8d739d613a07236a455a82476f5a2729d7395ebea325dc'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
+      c="qnet"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor torsocks -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
 
 * TFC-Destination
 
-      c='qdst'; f='4a0a8bac2001e629889e56bc7b12f20122e83101504e24f5dcf125675c9fb4ec6cd35cdd20418bccee8d739d613a07236a455a82476f5a2729d7395ebea325dc'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
+      c="qdst"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor torsocks -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
 
 ![](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/36_copied_tfc_installation_commands.png)
 [Installer one-liners copied to TFC VMs](https://www.cs.helsinki.fi/u/oottela/wiki/qubes/36_copied_tfc_installation_commands.png)
@@ -427,9 +443,18 @@ model.
 
 ### 3. Execute the following one-liner in the terminal:
 
-* `Local testing configuration` (Debian / PureOS / *buntu / Mint / LMDE)
+* Debian/Ubuntu and its derivatives
+    
+      c="local"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install tor torsocks -y && sudo systemctl start tor && sudo torsocks apt install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
 
-      c='local'; f='4a0a8bac2001e629889e56bc7b12f20122e83101504e24f5dcf125675c9fb4ec6cd35cdd20418bccee8d739d613a07236a455a82476f5a2729d7395ebea325dc'; p='pubkey.asc'; i='install.sh'; s=$i.asc; while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep .5; echo -ne "\rAPT is busy"; done && sudo apt update && sudo apt install apt-transport-https -y && sudo apt install tor wget -y && sudo systemctl start tor && cd $HOME && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 https://raw.githubusercontent.com/maqp/tfc/master/{$p,$i,$s} -q; do sleep 1; done && sudo mv -f {$p,$i,$s} /opt/ && cd /opt/ && sudo chmod 644 {$p,$i,$s} && sudo chown root {$p,$i,$s} && if b2sum $p | grep -Eo '^\w+' | cmp -s <(echo $f); then gpg --import $p && gpg --verify $s $i && bash $i $c; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi;
+* Arch Linux and its derivatives
+
+      c="local"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while pgrep -x pacman >/dev/null 2>&1 || pgrep -x pamac >/dev/null 2>&1; do sleep .5; echo -ne "\rPacman is busy"; done && sudo pacman -Sy --noconfirm && sudo pacman -S --noconfirm tor torsocks && sudo systemctl start tor && sudo torsocks pacman -S --noconfirm wget && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
+
+* Fedora
+
+      c="local"; f="b455270ee1abaefd408cd235bdd82749c9ccfd9100ca84de8dce6bc90b632ddfdaac44169d02d2bd7e97f85ec77ef0984b061ed82c5cb36c4eb7414034b03f1d"; u="https://raw.githubusercontent.com/maqp/tfc/refs/heads/master/install/"; p="pubkey.asc"; i="install.sh"; s="${i}.asc"; while pgrep -x dnf >/dev/null 2>&1 || pgrep -x rpm >/dev/null 2>&1; do sleep .5; echo -ne "\rDNF is busy"; done && sudo dnf makecache && sudo dnf install tor torsocks -y && sudo systemctl start tor && sudo torsocks dnf install wget -y && cd "$HOME" && echo -e '\nLaunching Torsocks. Please wait...\n' && until torsocks wget -T 10 -q ${u}/{$p,$i,$s}; do sleep 1; done && sudo install -o root -g root -m 644 "$p" "$i" "$s" /opt/ && cd /opt/ && if [[ $(b2sum "$p" | cut -d' ' -f1) == "$f" ]]; then gpg --import "$p" && gpg --verify "$s" "$i" && bash "$i" "$c"; else echo "ERROR: $p has invalid BLAKE2b fingerprint"; fi
+
 
 The installer is fully automatic and will notify you when the installation completes. You can then close the installer 
 by hitting any key.
